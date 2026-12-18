@@ -17,14 +17,48 @@ export default function SiteEffects(){
     const qs=<T extends Element>(s:string,root:ParentNode=document)=>Array.from(root.querySelectorAll<T>(s));
     const q=<T extends Element>(s:string,root:ParentNode=document)=>root.querySelector<T>(s);
     const nav=q<HTMLButtonElement>('.nav-toggle');
-    if(nav){const toggle=()=>{const open=nav.getAttribute('aria-expanded')==='true';nav.setAttribute('aria-expanded',String(!open));q('#main-nav')?.classList.toggle('is-open',!open);};listen(nav,'click',toggle);}
+    if(nav){
+      const close=()=>{nav.setAttribute('aria-expanded','false');q('#main-nav')?.classList.remove('is-open')};
+      close();
+      listen(document,'keydown',e=>{if((e as KeyboardEvent).key==='Escape'&&nav.getAttribute('aria-expanded')==='true'){close();nav.focus()}});
+      listen(document,'click',e=>{if(!(e.target instanceof Element && e.target.closest('.nav-toggle')))close()});
+      qs<HTMLAnchorElement>('#studio-links a').forEach(link=>{if(link.pathname===pathname)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')});
+      const toggle=()=>{const open=nav.getAttribute('aria-expanded')==='true';nav.setAttribute('aria-expanded',String(!open));q('#main-nav')?.classList.toggle('is-open',!open);};listen(nav,'click',toggle);}
     qs<HTMLDetailsElement>('details').forEach(item=>listen(item,'toggle',()=>{if(item.open)qs<HTMLDetailsElement>('details[open]').forEach(other=>{if(other!==item)other.open=false;});}));
     qs<HTMLImageElement>('img').forEach(img=>{const fail=()=>img.classList.add('img-missing');listen(img,'error',fail);if(img.complete&&img.naturalWidth===0)fail();});
     const filters=qs<HTMLButtonElement>('.filter'), cards=qs<HTMLElement>('[data-category]'), count=q<HTMLElement>('[data-project-count]');
     const categoryOf=(button:HTMLButtonElement)=>{const declared=button.dataset.filter||button.dataset.category||'';if(declared)return declared.toLowerCase();const label=(button.textContent||'').toLowerCase();if(/all/.test(label))return'all';if(/ai/.test(label))return'ai';if(/web/.test(label))return'web';if(/mobile/.test(label))return'mobile';return(['all','ai','web','mobile','cloud'][filters.indexOf(button)]||'cloud');};
     const applyFilter=(selected:string,active:HTMLButtonElement)=>{filters.forEach(button=>{const on=button===active;button.classList.toggle('is-on',on);button.setAttribute('aria-pressed',String(on));});let visible=0;cards.forEach(card=>{card.hidden=selected!=='all'&&(card.dataset.category||'').toLowerCase()!==selected;if(!card.hidden)visible++;});if(count)count.textContent=`Showing ${visible} ${visible===1?'project':'projects'}`;};
     filters.forEach(button=>listen(button,'click',()=>applyFilter(categoryOf(button),button)));const initial=filters.find(button=>button.getAttribute('aria-pressed')==='true')||filters[0];if(initial&&cards.length)applyFilter(categoryOf(initial),initial);
-    const v5Form=q<HTMLFormElement>('form');if(v5Form)listen(v5Form,'submit',((event:SubmitEvent)=>{event.preventDefault();event.stopImmediatePropagation();if(!v5Form.reportValidity())return;const description=v5Form.querySelector<HTMLTextAreaElement>('[name="message"], [name="desc"]');if(description&&description.value.trim().length<20){description.setCustomValidity('Please describe your project in at least 20 characters.');description.reportValidity();listen(description,'input',()=>description.setCustomValidity(''),{once:true});return;}v5Form.hidden=true;const thanks=q<HTMLElement>('[data-thank-you], #thank-you');if(thanks){thanks.hidden=false;thanks.removeAttribute('hidden');}}) as EventListener);
+    const form=q<HTMLFormElement>('form'), draft=q<HTMLElement>('#draft');
+    if(form && draft){
+      const preview=draft.querySelector('textarea')!,status=draft.querySelector('p')!;
+      listen(form,'input',()=>{draft.hidden=true});
+      listen(form,'submit',event=>{
+        event.preventDefault();
+        const description=form.querySelector<HTMLTextAreaElement>('[name=message]')!;
+        if(description.value.trim().length<20){
+          description.setCustomValidity(ar?'اكتب 20 حرفًا على الأقل':'Please enter at least 20 characters.');
+          description.reportValidity();
+          listen(description,'input',()=>description.setCustomValidity(''),{once:true});
+          return;
+        }
+        const data=new FormData(form);
+        const lines=Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[id],select[id]')).map(field=>
+          (field.labels?.[0]?.textContent||field.name)+' — '+(field instanceof HTMLSelectElement?field.selectedOptions[0].text:field.value)
+        );
+        if(data.has('nda')) lines.push(ar?'أحتاج إلى اتفاقية عدم إفصاح':'NDA required');
+        preview.value=[...lines,'',description.value].join('\n');
+        draft.querySelector('a')!.href='mailto:hello@aisrtix.com?subject=Project%20enquiry&body='+encodeURIComponent(preview.value);
+        draft.hidden=false;
+        status.textContent=ar?'المسودة جاهزة ولم تُرسل بعد.':'Draft ready. No email has been sent.';
+        preview.focus();
+      });
+      listen(draft.querySelector('button')!,'click',async ()=>{
+        try{await navigator.clipboard.writeText(preview.value);status.textContent=ar?'تم النسخ':'Brief copied.'}
+        catch{preview.select();status.textContent=ar?'انسخ النص المحدد':'Copy the selected text.'}
+      });
+    }
     const languageLink=q<HTMLAnchorElement>(`a[hreflang="${ar?'en':'ar'}"]`);
     if(languageLink){const clean=pathname.replace(/^\/ar(?=\/|$)/,'')||'/';languageLink.href=ar?clean:`/ar${clean==='/'?'':clean}`;}
     const select=q<HTMLSelectElement>('#currency'); const storageKey=ar?'aisrtix-currency-ar':'aisrtix-currency'; const allowed=ar?['AED','SAR','USD']:['USD','EUR','GBP','AED','SAR','PKR'];
@@ -46,7 +80,7 @@ export default function SiteEffects(){
     qs<HTMLCanvasElement>('.fx-dots').forEach(canvas=>{const ctx=canvas.getContext('2d');if(!ctx)return;let w=0,h=0,dpr=1,active=false,frame=0,t=0,pointer={x:-999,y:-999};const draw=()=>{ctx.clearRect(0,0,w,h);for(let y=12;y<h;y+=13)for(let x=10;x<w;x+=13){const n=(Math.sin(x*.018+t*.00025)+Math.cos(y*.022-t*.0002)+Math.sin((x+y)*.009+t*.00014))/6+.5,dist=Math.hypot(pointer.x-x,pointer.y-y),glow=Math.max(0,1-dist/170)*.12;ctx.fillStyle=`rgba(255,255,255,${Math.min(.35,.18+n*.17+glow)})`;ctx.beginPath();ctx.arc(x,y,1,0,Math.PI*2);ctx.fill();}};const resize=()=>{const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw();};const loop=(now:number)=>{if(!active||document.hidden)return;t=now;draw();frame=requestAnimationFrame(loop);};const io=new IntersectionObserver(es=>{active=es.some(e=>e.isIntersecting);if(active&&!reduce&&!document.hidden)frame=requestAnimationFrame(loop);else cancelAnimationFrame(frame);});io.observe(canvas);addObserver(io);listen(canvas,'pointermove',((e:PointerEvent)=>{const r=canvas.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top};if(!active||reduce)draw();}) as EventListener,{passive:true});listen(window,'resize',resize,{passive:true});listen(document,'visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(frame);else if(active&&!reduce)frame=requestAnimationFrame(loop);});resize();if(reduce)draw();});
     const timeline=q<HTMLElement>('.timeline');if(timeline){const update=()=>{const r=timeline.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height+innerHeight*.2)));timeline.style.setProperty('--tl-progress',String(p));timeline.querySelectorAll('li').forEach((li,i)=>li.classList.toggle('tl-visible',p>(i+.35)/timeline.children.length));};listen(window,'scroll',update,{passive:true});update();}
     if(matchMedia('(hover:hover) and (pointer:fine)').matches)qs<HTMLElement>('.card,.service-list li,.price-lines,.closing form,.work-case').forEach(el=>listen(el,'pointermove',((e:PointerEvent)=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',`${e.clientX-r.left}px`);el.style.setProperty('--my',`${e.clientY-r.top}px`);el.style.setProperty('--glow','.13');}) as EventListener,{passive:true}));
-    const form=q<HTMLFormElement>('#contact-form');if(form){listen(form,'submit',((event:SubmitEvent)=>{event.preventDefault();const data=new FormData(form),name=String(data.get('name')||'').trim(),email=String(data.get('email')||'').trim(),msg=String(data.get('message')||'').trim(),status=q<HTMLElement>('.form-status',form);if(!status)return;const words=ar?{name:'يرجى إدخال اسمك.',email:'أدخل بريداً إلكترونياً صالحاً.',message:'أضف 20 حرفاً على الأقل لنفهم متطلباتك.',fallback:'سيفتح برنامج البريد لإرسال طلبك.'}:{name:'Please enter your name.',email:'Enter a valid email address.',message:'Add at least 20 characters so we can understand the brief.',fallback:'Your mail app will open with the brief.'};if(!name){status.textContent=words.name;q<HTMLInputElement>('[name="name"]',form)?.focus();return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent=words.email;q<HTMLInputElement>('[name="email"]',form)?.focus();return;}if(msg.length<20){status.textContent=words.message;q<HTMLTextAreaElement>('[name="message"]',form)?.focus();return;}const subject=encodeURIComponent('Project enquiry — Aisrtix'),body=encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCompany: ${data.get('company')||''}\nService: ${data.get('service')||''}\nBudget: ${data.get('budget')||''}\nNDA first: ${data.get('nda')?'Yes':'No'}\n\n${msg}`);status.textContent=words.fallback;window.location.href=`mailto:hello@aisrtix.com?subject=${subject}&body=${body}`;}) as EventListener);}
+
     return ()=>{cleanupVisuals();observers.forEach(o=>o.disconnect());cleanups.forEach(fn=>fn());timers.forEach(id=>{clearTimeout(id);clearInterval(id);});rafs.forEach(cancelAnimationFrame);if(navFrame)cancelAnimationFrame(navFrame);};
   },[pathname]);
   return null;

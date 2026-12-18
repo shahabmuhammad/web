@@ -3,6 +3,7 @@ import type { NextConfig } from 'next';
 const pages = ['/', '/services', '/services/product', '/services/scale', '/services/ai', '/services/mobile', '/services/web', '/ai-solutions', '/work', '/how-we-work', '/about', '/contact'];
 // The generated rules below include /services.html and /ar/services.html.
 const nextConfig: NextConfig = {
+  experimental: {globalNotFound: true},
   async redirects() {
     const generated = pages.flatMap((route) => {
       const file = route === '/' ? 'index.html' : `${route.slice(1)}.html`;
