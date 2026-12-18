@@ -1,0 +1,25 @@
+{
+  "name": "aisrtix-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "predev": "npm run import",
+    "import": "node scripts/import-static.mjs",
+    "prebuild": "npm run import",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "htmlparser2": "^10.0.0",
+    "typescript": "^5.9.3"
+  }
+}

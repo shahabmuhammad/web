@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function PageContent(){return <><section data-reveal="" className="hero compact ruled"><p data-reveal="" className="eyebrow">404 / الصفحة غير موجودة</p><h1 data-reveal="">هذه الصفحة<br /><em>سلكت مسارًا خاطئًا.</em></h1><p data-reveal="">ربما تغيّر العنوان، لكن أعمالنا ما زالت هنا.</p><Link className="button" href="/ar">العودة إلى الفهرس ↗</Link><div className="hero-visual" aria-hidden="true"></div></section></>; }
