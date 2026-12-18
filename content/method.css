@@ -1,0 +1,37 @@
+﻿.method section:not(.hero){
+  display:grid;
+  grid-template-columns:minmax(175px,24%) minmax(0,1fr);
+  gap:clamp(28px,6vw,92px);
+  padding:clamp(44px,6vw,94px) max(5%,calc((100% - 1224px)/2));
+}
+.method .section-no{display:flex;gap:12px;align-items:center;margin:6px 0;font-weight:600;color:var(--ink)}
+.method .section-no:before{content:"";width:9px;height:9px;background:var(--ac-display)}
+.method h2{font-weight:500;margin:0 0 32px;font-size:clamp(32px,4vw,58px);line-height:1.05;letter-spacing:-.045em}
+.method .steps{list-style:none;margin:0;padding:0}
+.method .steps li{display:grid;grid-template-columns:clamp(44px,5vw,80px) 1fr;row-gap:9px;padding:24px 0;border-top:1px solid var(--line)}
+.method .steps li:first-child{border:0;padding-top:0}
+.method .steps b{font:16px/2 monospace;color:var(--ac-text)}
+.method .steps strong{font-weight:500;font-size:clamp(23px,2.1vw,32px);letter-spacing:-.03em}
+.method .steps p,.method details p,.method .price-lines+p{grid-column:2;line-height:1.65;color:var(--muted);margin:0;max-width:64ch}
+.method .guarantee{margin:12px 0 0;background:var(--ac-soft);padding:22px;border-inline-start:3px solid var(--ac-display);line-height:1.6}
+.method .pricing{background:var(--white)}
+.method .currency-label{display:flex;gap:14px;align-items:center;font-size:15px;margin-bottom:24px}
+.method select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;padding:10px;min-height:44px}
+.method .price-lines p,.method summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:21px 0;margin:0;border-top:1px solid var(--line);font-size:clamp(17px,1.55vw,22px);line-height:1.35}
+.method [data-price]{font-variant-numeric:tabular-nums;color:var(--ac-text);white-space:nowrap;font-weight:600}
+.method .price-lines{margin-bottom:24px;border-bottom:1px solid var(--line)}
+.method summary{list-style:none;cursor:pointer}
+.method summary::-webkit-details-marker{display:none}
+.method summary:after{content:"+";font-size:26px;color:var(--ac-text)}
+.method details[open] summary:after{content:"−"}
+.method details p{padding-bottom:24px}
+.method summary:hover{color:var(--ac-text)}
+.method section.closing{grid-template-columns:1fr auto;align-items:center;background:var(--s1);color:var(--ink)}
+.method .closing h2{margin-bottom:12px}
+.method .closing p{color:var(--muted);margin:0;line-height:1.6}
+@media(max-width:768px){
+ .method section:not(.hero){grid-template-columns:minmax(0,1fr);gap:24px}
+ .method .price-lines p{align-items:flex-start;flex-direction:column;gap:6px;padding:16px 0}
+ .method .steps b{line-height:1.6}
+ .method .closing a{padding-inline:15px}
+}
