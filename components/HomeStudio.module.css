@@ -8,7 +8,7 @@
 .studio h1,.studio h2{font:500 clamp(56px,7.65vw,118px)/.93 Arial,sans-serif;letter-spacing:-.074em;margin:32px 0;color:inherit}
 .studio h1 b,.offer svg{color:#ef4924}
 .studio h2{font-size:clamp(36px,4.4vw,72px);line-height:1.02}
-.studio:dir(rtl) :is(h1,h2,.tag,figcaption){font-family:inherit;letter-spacing:0;line-height:1.2}
+.studio:dir(rtl) :is(h1,h2,.tag){font-family:inherit;letter-spacing:0;line-height:1.2}
 .studio p{font:400 clamp(17px,1.45vw,22px)/1.55 Arial,sans-serif;color:#43514a;max-width:48ch;margin:0 0 32px}
 .studio:dir(rtl) p{font-family:inherit}
 .studio a{color:inherit;text-decoration:none}
@@ -18,11 +18,7 @@
 .studio a:hover{color:#b53212}
 .links a:first-child:hover{background:#b53212;color:white}
 .figure{margin:0;min-width:0;position:relative}
-.figure canvas{display:block;width:100%;height:auto;aspect-ratio:3/2}
-.figure figcaption{margin-top:20px;text-align:center;font:500 clamp(26px,2.7vw,42px)/1.12 Arial,sans-serif;letter-spacing:-.045em;color:#6b746f}
-.figure figcaption span{display:block;color:#18231f;animation:rise .5s ease-out}
-.studio:dir(rtl) figcaption{line-height:1.4}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.figure canvas{display:block;width:100%;height:auto;aspect-ratio:5/4}
 .play{position:absolute;inset-inline-end:0;bottom:0;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#6b746f;cursor:pointer}
 .play:hover{color:#b53212}
 .play:focus-visible{outline:2px solid #b53212}
@@ -32,11 +28,10 @@
 .photos{gap:24px}
 .photos a{flex-wrap:wrap}
 .photos img{width:100%;aspect-ratio:1.6;object-fit:cover}
-@media(prefers-reduced-motion:reduce){.figure figcaption span{animation:none}}
 @media(max-width:800px){
 .hero,.split,.photos{grid-template-columns:100%;gap:24px}
 .hero{padding-top:38px}.studio h1{font-size:clamp(48px,14vw,92px);margin:24px 0}
-.figure{width:min(100%,470px);margin:auto;padding-bottom:44px}
+.figure{width:min(100%,470px);margin:auto}
 .links{gap:14px}.links a{font-size:14px;gap:6px}.links a:first-child{padding:14px}
 .split h2{margin-bottom:0}.offer{gap:12px}
 }

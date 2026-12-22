@@ -1,13 +1,29 @@
-// Landing animation: one outline and one orange dot. The dot reads a document, and what it
-// learned (always orange) becomes a chat answer, a workflow and an app.
+// Landing animation: one outline and one orange dot. The dot reads what a business knows, and
+// that becomes a chat answer, a workflow and an app. The words in each drawing say what the agency does for a business.
 // draw() depends only on the time, so any moment can be drawn on its own.
 
-const INK='#18231f',RED='#ef4924',PAPER='#fffdf8',LINE=6.5;
-const SCENE=3.8,MORPH=.95,COUNT=4,FIRST=.95;
+const INK='#18231f',RED='#ef4924',WORD='#cf3a14',PAPER='#fffdf8',LINE=6.5;
+const SCENE=6.6,MORPH=1.4,COUNT=4,FIRST=MORPH;
+
+const WORDS={
+  en:{
+    learn:['We teach AI','your business'],topics:['Services','Price list','Past emails','Team know-how'],
+    chat:'It answers your customers',ask:'Do you ship to Perth?',answer:'Yes, in three days.',
+    flow:['It runs','your workflow'],steps:['New order','Check stock','Send invoice','Update CRM'],
+    build:['We build it into your','website, app or CRM'],
+  },
+  ar:{
+    learn:['نعلّم الذكاء','الاصطناعي عملك'],topics:['الخدمات','قائمة الأسعار','رسائل سابقة','خبرة الفريق'],
+    chat:'يجيب عن أسئلة عملائك',ask:'هل تشحنون إلى دبي؟',answer:'نعم، خلال ثلاثة أيام.',
+    flow:['يدير','سير عملك'],steps:['طلب جديد','فحص المخزون','إرسال الفاتورة','تحديث السجل'],
+    build:['ندمجه في موقعك','أو تطبيقك أو نظامك'],
+  },
+};
+const font=(size:number,weight:number,ar:boolean)=>`${weight} ${size}px ${ar?"'IBM Plex Sans Arabic',":''}Arial,sans-serif`;
 
 type Point=[number,number];
 type Box=[x:number,y:number,w:number,h:number,hot:number]; // from the left edge, centred vertically
-type Shape={outline:Point[];boxes:Box[];dot:Point;fill:number;ticks:number};
+type Shape={outline:Point[];boxes:Box[];dot:Point;fill:number};
 
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
 const ease=(v:number)=>v<.5?4*v*v*v:1-Math.pow(2-2*v,3)/2;
@@ -35,100 +51,128 @@ function outline(...sides:Point[][]):Point[]{
     return [x,y];
   });
 }
-const PAGE=outline([[-128,-168]],[[62,-168],[128,-102]],[[128,168]],[[-128,168]]);
-const BUBBLE=outline([[-205,-140]],[[205,-140]],[[205,82],[-52,82],[-124,150],[-124,82]],[[-205,82]]);
-const LOOP=outline([[-190,-112]],[[190,-112]],[[190,112]],[[-190,112]]);
-const WINDOW=outline([[-205,-150]],[[205,-150]],[[205,150]],[[-205,150]]);
+const PAGE=outline([[-152,-205]],[[82,-205],[152,-135]],[[152,205]],[[-152,205]]);
+const BUBBLE=outline([[-232,-165]],[[232,-165]],[[232,92],[-60,92],[-140,166],[-140,92]],[[-232,92]]);
+const LOOP=outline([[-198,-140]],[[198,-140]],[[198,140]],[[-198,140]]);
+const WINDOW=outline([[-218,-190]],[[218,-190]],[[218,190]],[[-218,190]]);
 
-const READ:[number,number,number][]=[[-78,-84,76],[-78,-32,156],[-78,20,156],[-78,72,92]]; // x, y, width
-const SAY:[number,number,number][]=[[-148,-82,296],[-148,-32,246],[-148,18,112]];
-const STOPS:Point[]=[[-190,0],[-190,-112],[0,-112],[190,-112],[190,0],[190,112],[0,112],[-190,112],[-190,0]];
+const ROWS=[-36,20,76,132],ANSWER:Point=[-190,24];
+const CARDS:Point[]=[[-198,0],[0,-140],[198,0],[0,140]];
+const STOPS:Point[]=[[-198,0],[-198,-140],[0,-140],[198,-140],[198,0],[198,140],[0,140],[-198,140],[-198,0]];
 
-function shape(scene:number,u:number):Shape{
+// How far each part of a scene has got, u seconds into it.
+const learned=(u:number,row:number)=>ease(clamp((u-1.7-row*.75)/.7));
+const answered=(u:number)=>ease(clamp((u-3)/1.3));
+const ran=(u:number,card:number)=>card?step(u,1.55+card*.85,1.95+card*.85):step(u,1.4,1.8);
+
+function shape(scene:number,u:number,answerWidth:number):Shape{
+  const tucked=([x,y]:Point):Box[]=>CARDS.map(()=>[x,y,0,0,1]); // the boxes wait inside the dot
   if(scene===0){
-    const at=clamp((u-1)/1.9)*4,line=Math.min(3,Math.floor(at));
-    const swept=READ.map((_,i)=>ease(clamp((at-i)/.82)));
-    const back=ease(clamp((at-line-.82)/.18)),[x,y,w]=READ[line],next=READ[Math.min(3,line+1)];
-    const end:Point=[x+w*swept[line]+(line===3?34*swept[3]:0),y];
-    return {outline:PAGE,fill:1,ticks:0,dot:line<3?blend(end,[next[0],next[1]],back):end,
-      boxes:[2,0,1,3].map(i=>[READ[i][0],READ[i][1],READ[i][2],0,swept[i]])};
+    let y=ROWS[0];for(let i=1;i<4;i++)y=mix(y,ROWS[i],step(u,1.7+i*.75-.25,1.7+i*.75));
+    const dot:Point=[-112,y];
+    return {outline:PAGE,fill:1,dot,boxes:tucked(dot)};
   }
   if(scene===1){
-    const at=clamp((u-.95)/1.7)*3,line=Math.min(2,Math.floor(at));
-    const said=SAY.map((_,i)=>ease(clamp((at-i)/.82)));
-    const back=ease(clamp((at-line-.82)/.18)),[x,y,w]=SAY[line],next=SAY[Math.min(2,line+1)];
-    const end:Point=[x+w*said[line]+34*(line===2?1:said[line]*.9),y];
-    return {outline:BUBBLE,fill:1,ticks:0,dot:line<2?blend(end,[next[0],next[1]],back):blend([x,y],end,said[2]),
-      boxes:[2,0,1,2].map(i=>[SAY[i][0],SAY[i][1],SAY[i][2]*said[i],0,1])};
+    const dot:Point=[ANSWER[0]+14+(answerWidth+12)*answered(u),ANSWER[1]];
+    return {outline:BUBBLE,fill:1,dot,boxes:tucked(dot)};
   }
   if(scene===2){
-    // One lap in four moves, from step to step.
-    const lap=clamp((u-1)/2.3)*4,leg=Math.min(3,Math.floor(lap)),along=ease(clamp((lap-leg)/.9));
-    const [from,corner,to]=STOPS.slice(leg*2,leg*2+3),turn=(leg%2?190:112)/302; // where on the way the corner is
+    // One lap in four moves, from card to card.
+    const lap=clamp((u-1.75)/3.4)*4,leg=Math.min(3,Math.floor(lap)),along=ease(clamp(lap-leg));
+    const [from,corner,to]=STOPS.slice(leg*2,leg*2+3),turn=(leg%2?198:140)/338; // where on the way the corner is
     const dot=along<turn?blend(from,corner,along/turn):blend(corner,to,(along-turn)/(1-turn));
-    const seen=(k:number)=>k===0?step(u,.85,1.1):step(lap,k-.22,k-.02);
-    return {outline:LOOP,fill:0,ticks:1,dot,boxes:[[-190,0],[0,-112],[190,0],[0,112]].map(([x,y],k)=>[x-43,y,86,86,seen(k)])};
+    return {outline:LOOP,fill:0,dot,boxes:CARDS.map(([x,y],k)=>[x-92,y,184,76,ran(u,k)])};
   }
   const bar=(k:number,x:number,tall:number):Box=>{
-    const h=tall*step(u,.95+k*.28,1.75+k*.28);
-    return [x,104-h/2,60,h,1];
+    const h=tall*step(u,2+k*.5,3.1+k*.5);
+    return [x,158-h/2,72,h,1];
   };
-  return {outline:WINDOW,fill:1,ticks:0,dot:[-172,-121],
-    boxes:[bar(0,-128,66),[-205,-92,410,0,0],bar(2,68,154),bar(1,-30,108)]};
+  return {outline:WINDOW,fill:1,dot:[-184,-158],boxes:[bar(0,-146,50),[-218,-126,436,0,0],bar(2,74,132),bar(1,-36,88)]};
 }
 
 export function draw(c:CanvasRenderingContext2D,time:number,ar=false){
+  const words=ar?WORDS.ar:WORDS.en,m=ar?-1:1; // Arabic is mirrored, but its words are not
   const scene=Math.floor(time/SCENE)%COUNT,u=time%SCENE;
-  let now=shape(scene,u);
+  c.font=font(34,700,ar);
+  const width=c.measureText(words.answer).width;
+  let now=shape(scene,u,width),under=scene===2;
   if(u<MORPH&&time>=SCENE){
-    const from=shape((scene+COUNT-1)%COUNT,SCENE),p=ease(u/MORPH);
+    const from=shape((scene+COUNT-1)%COUNT,SCENE,width),p=ease(u/MORPH);
     now={outline:now.outline.map((v,i)=>blend(from.outline[i],v,p)),boxes:now.boxes.map((v,i)=>blend(from.boxes[i],v,p)),
-      dot:blend(from.dot,now.dot,p),fill:mix(from.fill,now.fill,p),ticks:mix(from.ticks,now.ticks,p)};
+      dot:blend(from.dot,now.dot,p),fill:mix(from.fill,now.fill,p)};
+    if(p<.5)under=scene===3;
   }
   c.save();
-  if(ar)c.scale(-1,1); // Arabic reads from the right
   c.lineJoin=c.lineCap='round';c.lineWidth=LINE;
-  c.beginPath();now.outline.forEach(([x,y])=>c.lineTo(x,y));c.closePath();
+  c.beginPath();now.outline.forEach(([x,y])=>c.lineTo(m*x,y));c.closePath();
   if(now.fill>0){c.globalAlpha=now.fill;c.fillStyle=PAPER;c.fill();c.globalAlpha=1}
   c.strokeStyle=INK;c.stroke();
+  const dot=()=>{c.beginPath();c.arc(m*now.dot[0],now.dot[1],15,0,Math.PI*2);c.fillStyle=RED;c.fill()};
+  if(under)dot(); // in the workflow the dot passes behind the cards
   for(const [x,y,w,h,hot] of now.boxes){
-    if(h<1){ // a line: orange as far as the dot has read
-      if(w<1)continue;
-      for(const [size,color] of [[w,INK],[w*hot,RED]] as const){
-        if(size<1)continue;
-        c.beginPath();c.moveTo(x,y);c.lineTo(x+size,y);c.strokeStyle=color;c.stroke();
-      }
-      continue;
-    }
-    c.beginPath();c.roundRect(x,y-h/2,w,h,Math.min(10,h/2));
+    if(w<1)continue;
+    if(h<1){c.beginPath();c.moveTo(m*x,y);c.lineTo(m*(x+w),y);c.strokeStyle=hot>.5?RED:INK;c.stroke();continue}
+    c.beginPath();c.roundRect(ar?-x-w:x,y-h/2,w,h,Math.min(10,h/2));
     c.fillStyle=PAPER;c.fill();c.strokeStyle=INK;c.stroke();
     if(hot>0){c.globalAlpha=hot;c.fillStyle=c.strokeStyle=RED;c.fill();c.stroke();c.globalAlpha=1}
   }
-  // White ticks on the finished workflow steps, drawn over the dot.
-  const ticks=()=>{for(const [x,y,w,h,hot] of now.boxes){
-    const a=now.ticks*clamp(hot*2-1);
-    if(a<=0||h<60)continue;
-    const cx=(x+w/2)*(ar?-1:1);
-    c.globalAlpha=a;c.beginPath();c.moveTo(cx-15,y);c.lineTo(cx-4,y+11);c.lineTo(cx+16,y-12);c.strokeStyle='#fff';c.stroke();
-  }c.globalAlpha=1};
-  c.beginPath();c.arc(now.dot[0],now.dot[1],16,0,Math.PI*2);c.fillStyle=RED;c.fill();
-  if(ar)c.scale(-1,1); // ticks are never mirrored
-  ticks();
+  if(!under)dot();
+
+  // Words arrive once the drawing has settled and leave just before it changes.
+  const leave=1-step(u,SCENE-.4,SCENE),first=time<SCENE;
+  c.direction=ar?'rtl':'ltr';c.textBaseline='middle';
+  const say=(text:string,x:number,y:number,size:number,weight:number,color:string,alpha:number,centre=false)=>{
+    if(alpha<=0)return;
+    c.globalAlpha=alpha*leave;c.font=font(size,weight,ar);c.textAlign=centre?'center':'start';
+    c.fillStyle=color;c.fillText(text,m*x,y);c.globalAlpha=1;
+  };
+  // Shows only the part of a word that has been reached so far.
+  const reveal=(x:number,y:number,reach:number,paint:()=>void)=>{
+    if(reach<=0)return;
+    c.save();c.beginPath();c.rect(ar?-x-reach:x,y-30,reach,60);c.clip();paint();c.restore();
+  };
+  const title=first?1:step(u,MORPH-.4,MORPH+.1);
+  if(scene===0){
+    words.learn.forEach((text,i)=>say(text,-122,-145+i*37,31,700,INK,title));
+    words.topics.forEach((text,i)=>{
+      const seen=first?1:step(u,MORPH-.2+i*.1,MORPH+.3+i*.1),y=ROWS[i];
+      say(text,-84,y,28,400,INK,seen);
+      const all=c.measureText(text).width+6,x=-86;
+      reveal(x,y,all*learned(u,i),()=>{
+        c.fillStyle=PAPER;c.fillRect(ar?-x-all:x,y-22,all,44);
+        say(text,-84,y,28,400,WORD,seen);
+      });
+    });
+  }
+  if(scene===1){
+    say(words.chat,-198,-114,32,700,INK,title);
+    say(words.ask,-198,-42,31,400,INK,step(u,1.8,2.2));
+    const all=width+4;
+    reveal(ANSWER[0]-10,ANSWER[1],all*answered(u),()=>say(words.answer,ANSWER[0]-8,ANSWER[1],34,700,WORD,1));
+  }
+  if(scene===2){
+    words.flow.forEach((text,i)=>say(text,0,-17+i*34,28,700,INK,title,true));
+    words.steps.forEach((text,i)=>{
+      const [x,y]=CARDS[i],done=ran(u,i);
+      say(text,x,y+1,26,700,INK,title*(1-done),true);
+      say(text,x,y+1,26,700,'#fff',title*done,true);
+    });
+  }
+  if(scene===3)words.build.forEach((text,i)=>say(text,-186,-84+i*39,33,700,INK,title));
   c.restore();
 }
 
-/** Runs the animation on a canvas. onScene gets the scene on show, 0 to 3. */
-export function run(canvas:HTMLCanvasElement,ar:boolean,onScene:(scene:number)=>void){
+/** Runs the animation on a canvas. */
+export function run(canvas:HTMLCanvasElement,ar:boolean){
   const c=canvas.getContext('2d');
   let time=FIRST,last=0,frame=0,playing=true,visible=true;
   const paint=()=>{
-    const width=Math.min(1400,Math.round(canvas.clientWidth*devicePixelRatio)),height=Math.round(width*2/3);
+    const width=Math.min(1400,Math.round(canvas.clientWidth*devicePixelRatio)),height=Math.round(width*.8);
     if(!c||!width)return;
     if(canvas.width!==width){canvas.width=width;canvas.height=height}
     c.setTransform(width/600,0,0,width/600,width/2,height/2);
-    c.clearRect(-300,-200,600,400);
+    c.clearRect(-300,-240,600,480);
     draw(c,time,ar);
-    onScene(Math.floor((time-MORPH*.4)/SCENE)%COUNT);
   };
   const tick=(now:number)=>{
     time+=Math.min(.1,(now-last)/1000);last=now;paint();
@@ -138,12 +182,14 @@ export function run(canvas:HTMLCanvasElement,ar:boolean,onScene:(scene:number)=>
     cancelAnimationFrame(frame);
     if(playing&&visible){last=performance.now();frame=requestAnimationFrame(tick)}else paint();
   };
+  // The page may not have loaded these weights of the Arabic font for its own text.
+  if(ar)Promise.all([400,700].map(weight=>document.fonts.load(font(30,weight,true),'ع'))).then(paint,()=>{});
   const resize=new ResizeObserver(paint);resize.observe(canvas);
   // Changes can arrive together, so only the last one says whether the canvas is in view now.
   const watch=new IntersectionObserver(entries=>{visible=entries[entries.length-1].isIntersecting;sync()});watch.observe(canvas);
   return {
     play(on:boolean){playing=on;sync()},
-    still(){playing=false;time=SCENE*2-.4;sync()}, // the finished chat answer
+    still(){playing=false;time=SCENE*2-.5;sync()}, // the finished chat answer
     stop(){cancelAnimationFrame(frame);resize.disconnect();watch.disconnect()},
   };
 }
