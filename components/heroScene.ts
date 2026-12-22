@@ -1,273 +1,134 @@
-// Landing animation: the coil is the AI. It lights up as a business's knowledge goes in,
-// then answers from it, runs a workflow, and powers the products built around it.
+// Landing animation: one outline and one orange dot. The dot reads a document, and what it
+// learned (always orange) becomes a chat answer, a workflow and an app.
 // draw() depends only on the time, so any moment can be drawn on its own.
 
-const INK='#18231f',RED='#ef4924',PAPER='#fffdf8',LINE='#18231f38',SOFT='#18231f1f';
-const STARTS=[0,5.6,11.2,16.8],TOTAL=22.4;
-const STILLS=[2.75,4.9,4.6,4.6]; // a telling moment in each scene, for when motion is off
+const INK='#18231f',RED='#ef4924',PAPER='#fffdf8',LINE=6.5;
+const SCENE=3.8,MORPH=.95,COUNT=4,FIRST=.95;
 
-const WORDS={
-  en:{
-    cards:['Documents','Price lists','Past emails','Team know-how'],
-    ask:['Can we ship to','Perth by Friday?'],reply:['Yes. Order by noon','on Wednesday.'],source:'From your shipping policy',
-    flow:['New lead comes in','CRM updated','Quote drafted','Ready for your OK'],
-    built:['Website','Dashboard','Mobile app','CRM'],
-  },
-  ar:{
-    cards:['المستندات','قوائم الأسعار','رسائل سابقة','خبرة الفريق'],
-    ask:['هل يصل الشحن إلى','دبي قبل الجمعة؟'],reply:['نعم، إذا طلبت قبل','ظهر الأربعاء.'],source:'من سياسة الشحن لديك',
-    flow:['عميل محتمل جديد','تحديث نظام العملاء','إعداد عرض السعر','بانتظار موافقتك'],
-    built:['موقع ويب','لوحة تحكم','تطبيق جوال','إدارة العملاء'],
-  },
-};
-
-type Ctx=CanvasRenderingContext2D;
 type Point=[number,number];
+type Box=[x:number,y:number,w:number,h:number,hot:number]; // from the left edge, centred vertically
+type Shape={outline:Point[];boxes:Box[];dot:Point;fill:number;ticks:number};
+
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
 const ease=(v:number)=>v<.5?4*v*v*v:1-Math.pow(2-2*v,3)/2;
 const step=(t:number,from:number,to:number)=>ease(clamp((t-from)/(to-from)));
 const mix=(a:number,b:number,p:number)=>a+(b-a)*p;
-const curve=(a:Point,b:Point,c:Point,p:number):Point=>{
-  const q=1-p;
-  return [q*q*a[0]+2*q*p*b[0]+p*p*c[0],q*q*a[1]+2*q*p*b[1]+p*p*c[1]];
-};
+const blend=<T extends number[]>(a:T,b:T,p:number)=>a.map((v,i)=>mix(v,b[i],p)) as T;
 
-// Coil position and size in each scene: x, y, scale.
-const CORE=[[116,0,.68],[-218,186,.28],[-196,0,.37],[0,-4,.33]];
+// An outline is four sides with the same number of points each, so any one can turn into any other.
+const SIDE=70;
+function outline(...sides:Point[][]):Point[]{
+  const points=sides.flatMap((side,k)=>{
+    const line=[...side,sides[(k+1)%4][0]],reach=[0];
+    for(let i=1;i<line.length;i++)reach.push(reach[i-1]+Math.hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1]));
+    return Array.from({length:SIDE},(_,n):Point=>{
+      const at=reach[reach.length-1]*n/SIDE;
+      let i=1;while(reach[i]<at)i++;
+      return blend(line[i-1],line[i],(at-reach[i-1])/(reach[i]-reach[i-1]));
+    });
+  });
+  // Averaging neighbours rounds the corners.
+  const size=points.length;
+  return points.map((_,i)=>{
+    let x=0,y=0;
+    for(let k=-3;k<=3;k++){const p=points[(i+k+size)%size];x+=p[0]/7;y+=p[1]/7}
+    return [x,y];
+  });
+}
+const PAGE=outline([[-128,-168]],[[62,-168],[128,-102]],[[128,168]],[[-128,168]]);
+const BUBBLE=outline([[-205,-140]],[[205,-140]],[[205,82],[-52,82],[-124,150],[-124,82]],[[-205,82]]);
+const LOOP=outline([[-190,-112]],[[190,-112]],[[190,112]],[[-190,112]]);
+const WINDOW=outline([[-205,-150]],[[205,-150]],[[205,150]],[[-205,150]]);
 
-// Each plate of the coil is drawn once per width and then reused, which keeps slow laptops smooth.
-const plates=new Map<number,HTMLCanvasElement>();
-const RADIUS=84,PAD=2,WIDTHS=14;
-const half=(width:number)=>4+width/WIDTHS*RADIUS;
-function plate(width:number,lit:boolean){
-  const key=width*2+(lit?1:0),known=plates.get(key);
-  if(known)return known;
-  const b=half(width),image=document.createElement('canvas'),c=image.getContext('2d')!;
-  image.width=Math.ceil((b+PAD)*4);image.height=(RADIUS+PAD)*4;
-  c.setTransform(2,0,0,2,image.width/2,image.height/2);
-  c.beginPath();c.ellipse(0,0,b,RADIUS,0,0,Math.PI*2);
-  if(lit){
-    const g=c.createLinearGradient(0,-RADIUS,0,RADIUS);
-    g.addColorStop(0,'#ffb08a');g.addColorStop(.09,'#ff5523');g.addColorStop(.5,'#df3111');g.addColorStop(.93,'#7c1907');g.addColorStop(1,'#41170e');
-    c.fillStyle=g;c.fill();c.strokeStyle='#701904';c.lineWidth=2;c.stroke();
-    c.beginPath();c.ellipse(0,0,b,RADIUS,0,Math.PI,2*Math.PI);c.strokeStyle='#ff9861';c.lineWidth=1.6;c.stroke();
-  }else{c.fillStyle='#f1eee4';c.fill();c.strokeStyle='#8d948c';c.lineWidth=1.8;c.stroke()}
-  plates.set(key,image);
-  return image;
+const READ:[number,number,number][]=[[-78,-84,76],[-78,-32,156],[-78,20,156],[-78,72,92]]; // x, y, width
+const SAY:[number,number,number][]=[[-148,-82,296],[-148,-32,246],[-148,18,112]];
+const STOPS:Point[]=[[-190,0],[-190,-112],[0,-112],[190,-112],[190,0],[190,112],[0,112],[-190,112],[-190,0]];
+
+function shape(scene:number,u:number):Shape{
+  if(scene===0){
+    const at=clamp((u-1)/1.9)*4,line=Math.min(3,Math.floor(at));
+    const swept=READ.map((_,i)=>ease(clamp((at-i)/.82)));
+    const back=ease(clamp((at-line-.82)/.18)),[x,y,w]=READ[line],next=READ[Math.min(3,line+1)];
+    const end:Point=[x+w*swept[line]+(line===3?34*swept[3]:0),y];
+    return {outline:PAGE,fill:1,ticks:0,dot:line<3?blend(end,[next[0],next[1]],back):end,
+      boxes:[2,0,1,3].map(i=>[READ[i][0],READ[i][1],READ[i][2],0,swept[i]])};
+  }
+  if(scene===1){
+    const at=clamp((u-.95)/1.7)*3,line=Math.min(2,Math.floor(at));
+    const said=SAY.map((_,i)=>ease(clamp((at-i)/.82)));
+    const back=ease(clamp((at-line-.82)/.18)),[x,y,w]=SAY[line],next=SAY[Math.min(2,line+1)];
+    const end:Point=[x+w*said[line]+34*(line===2?1:said[line]*.9),y];
+    return {outline:BUBBLE,fill:1,ticks:0,dot:line<2?blend(end,[next[0],next[1]],back):blend([x,y],end,said[2]),
+      boxes:[2,0,1,2].map(i=>[SAY[i][0],SAY[i][1],SAY[i][2]*said[i],0,1])};
+  }
+  if(scene===2){
+    // One lap in four moves, from step to step.
+    const lap=clamp((u-1)/2.3)*4,leg=Math.min(3,Math.floor(lap)),along=ease(clamp((lap-leg)/.9));
+    const [from,corner,to]=STOPS.slice(leg*2,leg*2+3),turn=(leg%2?190:112)/302; // where on the way the corner is
+    const dot=along<turn?blend(from,corner,along/turn):blend(corner,to,(along-turn)/(1-turn));
+    const seen=(k:number)=>k===0?step(u,.85,1.1):step(lap,k-.22,k-.02);
+    return {outline:LOOP,fill:0,ticks:1,dot,boxes:[[-190,0],[0,-112],[190,0],[0,112]].map(([x,y],k)=>[x-43,y,86,86,seen(k)])};
+  }
+  const bar=(k:number,x:number,tall:number):Box=>{
+    const h=tall*step(u,.95+k*.28,1.75+k*.28);
+    return [x,104-h/2,60,h,1];
+  };
+  return {outline:WINDOW,fill:1,ticks:0,dot:[-172,-121],
+    boxes:[bar(0,-128,66),[-205,-92,410,0,0],bar(2,68,154),bar(1,-30,108)]};
 }
 
-function coil(c:Ctx,x:number,y:number,scale:number,yaw:number,lit:number){
-  const pitch=.63,cp=Math.cos(pitch),sp=Math.sin(pitch),count=96;
-  const stack=Array.from({length:count},(_,i)=>{
-    const t=i*2*Math.PI/count,a=t+yaw,r=157+21*Math.cos(3*t);
-    const u=r*Math.cos(a),v=r*Math.sin(a),w=66*Math.sin(3*t);
-    const dx=-Math.sin(a),dy=Math.cos(a)*cp-1.17*Math.cos(3*t)*sp;
-    const dz=Math.cos(a)*sp+1.17*Math.cos(3*t)*cp;
-    return {u,v:v*cp-w*sp,z:v*sp+w*cp,angle:Math.atan2(dy,dx),width:WIDTHS*Math.abs(dz)/Math.hypot(dx,dy,dz),size:1+.18*Math.sin(3*t),on:clamp(lit*(count+6)/6-i/6)};
-  }).sort((a,b)=>a.z-b.z);
-  c.save();c.translate(x,y);c.scale(scale,scale);
-  const alpha=c.globalAlpha;
-  for(const p of stack){
-    c.save();c.translate(p.u,p.v);c.rotate(p.angle);
-    c.scale(p.size,p.on>0&&Math.sin(p.angle+.8)<0?-p.size:p.size);
-    for(const on of [false,true]){
-      if(on?p.on<=0:p.on>=1)continue;
-      const near=Math.round(p.width),image=plate(near,on),w=image.width/2*half(p.width)/half(near);
-      c.globalAlpha=on?alpha*p.on:alpha;
-      c.drawImage(image,-w/2,-image.height/4,w,image.height/2);
-    }
-    c.restore();
+export function draw(c:CanvasRenderingContext2D,time:number,ar=false){
+  const scene=Math.floor(time/SCENE)%COUNT,u=time%SCENE;
+  let now=shape(scene,u);
+  if(u<MORPH&&time>=SCENE){
+    const from=shape((scene+COUNT-1)%COUNT,SCENE),p=ease(u/MORPH);
+    now={outline:now.outline.map((v,i)=>blend(from.outline[i],v,p)),boxes:now.boxes.map((v,i)=>blend(from.boxes[i],v,p)),
+      dot:blend(from.dot,now.dot,p),fill:mix(from.fill,now.fill,p),ticks:mix(from.ticks,now.ticks,p)};
   }
+  c.save();
+  if(ar)c.scale(-1,1); // Arabic reads from the right
+  c.lineJoin=c.lineCap='round';c.lineWidth=LINE;
+  c.beginPath();now.outline.forEach(([x,y])=>c.lineTo(x,y));c.closePath();
+  if(now.fill>0){c.globalAlpha=now.fill;c.fillStyle=PAPER;c.fill();c.globalAlpha=1}
+  c.strokeStyle=INK;c.stroke();
+  for(const [x,y,w,h,hot] of now.boxes){
+    if(h<1){ // a line: orange as far as the dot has read
+      if(w<1)continue;
+      for(const [size,color] of [[w,INK],[w*hot,RED]] as const){
+        if(size<1)continue;
+        c.beginPath();c.moveTo(x,y);c.lineTo(x+size,y);c.strokeStyle=color;c.stroke();
+      }
+      continue;
+    }
+    c.beginPath();c.roundRect(x,y-h/2,w,h,Math.min(10,h/2));
+    c.fillStyle=PAPER;c.fill();c.strokeStyle=INK;c.stroke();
+    if(hot>0){c.globalAlpha=hot;c.fillStyle=c.strokeStyle=RED;c.fill();c.stroke();c.globalAlpha=1}
+  }
+  // White ticks on the finished workflow steps, drawn over the dot.
+  const ticks=()=>{for(const [x,y,w,h,hot] of now.boxes){
+    const a=now.ticks*clamp(hot*2-1);
+    if(a<=0||h<60)continue;
+    const cx=(x+w/2)*(ar?-1:1);
+    c.globalAlpha=a;c.beginPath();c.moveTo(cx-15,y);c.lineTo(cx-4,y+11);c.lineTo(cx+16,y-12);c.strokeStyle='#fff';c.stroke();
+  }c.globalAlpha=1};
+  c.beginPath();c.arc(now.dot[0],now.dot[1],16,0,Math.PI*2);c.fillStyle=RED;c.fill();
+  if(ar)c.scale(-1,1); // ticks are never mirrored
+  ticks();
   c.restore();
 }
 
-export function draw(c:Ctx,time:number,ar=false){
-  const words=ar?WORDS.ar:WORDS.en,m=ar?-1:1;
-  const t=((time%TOTAL)+TOTAL)%TOTAL;
-  let scene=0;while(scene<3&&t>=STARTS[scene+1])scene++;
-  const u=t-STARTS[scene],length=(STARTS[scene+1]??TOTAL)-STARTS[scene];
-  const leave=1-step(u,length-.45,length);
-
-  // Everything below is laid out left to right; m mirrors it for Arabic.
-  const box=(x:number,y:number,w:number,h:number,fill:string|null,stroke:string|null,width=2)=>{
-    c.beginPath();c.rect(m*x-w/2,y-h/2,w,h);
-    if(fill){c.fillStyle=fill;c.fill()}
-    if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
-  };
-  const text=(value:string,x:number,y:number,size:number,color=INK,weight=500,align:CanvasTextAlign='start')=>{
-    c.font=`${weight} ${size}px ${ar?"'IBM Plex Sans Arabic',":''}Arial,sans-serif`;
-    c.direction=ar?'rtl':'ltr';c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.fillText(value,m*x,y);
-  };
-  const path=(a:Point,b:Point,d:Point,to:number,color:string,width=2,start=0)=>{
-    if(to<=start)return;
-    c.beginPath();
-    for(let i=0;i<=24;i++){const [x,y]=curve(a,b,d,mix(start,to,i/24));c.lineTo(m*x,y)}
-    c.strokeStyle=color;c.lineWidth=width;c.stroke();
-  };
-  const packet=(a:Point,b:Point,d:Point,p:number)=>{
-    if(p<=0||p>=1)return;
-    const [x,y]=curve(a,b,d,p);box(x,y,15,15,RED,null);
-  };
-  const check=(x:number,y:number,p:number)=>{
-    box(x,y,32,32,p>0?RED:null,p>0?RED:LINE);
-    if(p<=0)return;
-    const cx=m*x;c.beginPath();c.moveTo(cx-8,y);c.lineTo(cx-2,y+7);c.lineTo(cx+9,y-7);
-    c.strokeStyle='#fff';c.lineWidth=3.5;c.setLineDash([26*p,40]);c.stroke();c.setLineDash([]);
-  };
-  const page=(x:number,y:number,w:number,h:number,hot:number)=>{
-    box(x,y,w,h,PAPER,INK);
-    if(hot>0){const old=c.globalAlpha;c.globalAlpha=old*hot;box(x,y,w,h,RED,RED);c.globalAlpha=old}
-    for(let i=0;i<3;i++)box(x-(i===2?w*.12:0),y-h*.22+i*h*.21,i===2?w*.36:w*.6,3,hot>.5?'#fff':'#18231f70',null);
-  };
-  const show=(alpha:number,paint:()=>void)=>{
-    if(alpha<=0)return;
-    c.save();c.globalAlpha*=clamp(alpha);paint();c.restore();
-  };
-
-  // The coil travels between scenes, always in view.
-  const from=CORE[(scene+3)%4],to=CORE[scene],move=time<STARTS[1]?1:step(u,0,.95);
-  const cx=mix(from[0],to[0],move),cy=mix(from[1],to[1],move);
-  let size=mix(from[2],to[2],move),lit=1;
-  if(scene===0){
-    lit=0;
-    for(let i=0;i<4;i++)lit+=.25*step(u,1.7+i*.72,2.5+i*.72);
-    lit=Math.max(lit,time<TOTAL?0:1-step(u,0,.8));
-  }
-  const drawCoil=()=>coil(c,m*cx,cy,size,m*(.5+t*2*Math.PI/TOTAL),lit);
-
-  if(scene===0){
-    drawCoil();
-    const wait=time<TOTAL?0:.35;
-    words.cards.forEach((label,i)=>{
-      const y=-201+i*134,go=step(u,.95+i*.72,1.95+i*.72);
-      const [x,py]=curve([-197,y],[-20,y*1.15],[cx,cy],go),k=mix(1,.12,go);
-      show(step(u,wait+i*.08,wait+.4+i*.08)*(1-step(go,.86,1)),()=>{
-        c.translate(m*x,py);c.scale(k,k);c.translate(-m*x,-py);
-        box(x,py,194,108,PAPER,go>.02?RED:INK,go>.02?3:2);
-        text(label,x-81,py-24,22);
-        box(x-8,py+9,146,5,SOFT,null);box(x-31,py+28,100,5,SOFT,null);
-      });
-      show(step(go,.9,1)*.9,()=>box(-197,y,194,108,null,SOFT));
-    });
-  }
-
-  if(scene===1){
-    show(leave,()=>{
-      const ask=step(u,.55,.95),typed=clamp((u-.8)/.9);
-      show(ask,()=>{
-        box(88,-212+14*(1-ask),384,124,INK,null);
-        const all=words.ask[0].length+words.ask[1].length,n=Math.ceil(typed*all);
-        text(words.ask[0].slice(0,n),-76,-232+14*(1-ask),32,'#fff');
-        text(words.ask[1].slice(0,Math.max(0,n-words.ask[0].length)),-76,-190+14*(1-ask),32,'#fff');
-      });
-      // It looks through the business's own files and stops at the right one.
-      const files=step(u,1.5,1.95),scan=clamp((u-1.95)/.85)*4.6,found=u>2.8;
-      show(files,()=>{
-        path([cx+30,cy-62],[cx+20,-46],[-103,-46],step(u,1.6,2),LINE);
-        for(let i=0;i<5;i++)page(-76+i*82,-46,50,66,found?(i===3?1:0):clamp(1-Math.abs(scan-i-.3)*1.6));
-      });
-      const reply=step(u,3,3.4),said=clamp((u-3.25)/.7);
-      show(reply,()=>{
-        path([170,-12],[170,20],[170,56],reply,RED,3);
-        box(84,153+14*(1-reply),392,192,PAPER,INK);
-        const all=words.reply[0].length+words.reply[1].length,n=Math.ceil(said*all);
-        text(words.reply[0].slice(0,n),-88,99,32);
-        text(words.reply[1].slice(0,Math.max(0,n-words.reply[0].length)),-88,141,32);
-      });
-      show(step(u,4,4.35),()=>{
-        box(84,196,392,2,SOFT,null);page(-77,223,22,28,1);
-        text(words.source,-54,224,23,'#b53212');
-      });
-    });
-    drawCoil();
-  }
-
-  if(scene===2){
-    const at=[.75,2.1,2.95,3.8]; // when each step lights up
-    show(leave,()=>{
-      words.flow.forEach((label,i)=>{
-        const y=-204+i*136,on=step(u,at[i],at[i]+.35),into=step(u,.35+i*.08,.75+i*.08);
-        const gate:Point=[-52,y],bend:Point=[cx+40,y],heart:Point=[cx,cy];
-        show(into,()=>path(heart,bend,gate,1,LINE,2,.2));
-        path(heart,bend,gate,i?step(u,at[i]-.6,at[i]):on,RED,3,.2);
-        if(i)packet(heart,bend,gate,step(u,at[i]-.6,at[i]));
-        else packet(gate,bend,heart,step(u,1,1.6));
-        show(into*mix(.55,1,on),()=>{
-          box(122,y,348,96,PAPER,on>0?INK:LINE);
-          check(-14,y,on);
-          text(label,22,y+1,28);
-        });
-      });
-    });
-    size*=1+.09*Math.sin(Math.PI*clamp((u-1.5)/.5));
-    drawCoil();
-  }
-
-  if(scene===3){
-    show(leave,()=>{
-      const spots:Point[]=[[-174,-190],[174,-190],[-174,150],[174,150]];
-      spots.forEach(([x,y],i)=>{
-        const s=.6+i*.5,on=step(u,s,s+.5),fill=(k:number)=>step(u,s+.4+k*.12,s+.8+k*.12);
-        const edge:Point=[x*.62,y<0?-100:62],bend:Point=[x*.2,y*.4];
-        path([cx,cy],bend,edge,on,RED,3,.25);
-        for(const k of [0,1.5])packet([cx,cy],bend,edge,clamp((u-s-.9-k)/.8));
-        show(on,()=>{
-          const w=i===2?124:236,h=i===2?200:172;
-          c.translate(m*x,y);c.scale(mix(.92,1,on),mix(.92,1,on));c.translate(-m*x,-y);
-          box(x,y,w,h,PAPER,INK);
-          if(i===0){
-            box(x,y-70,w,2,INK,null);
-            for(let k=0;k<3;k++)box(x-104+k*13,y-78,6,6,k?'#18231f60':RED,null);
-            show(fill(0),()=>{box(x-56,y-38,90,12,INK,null);box(x-68,y-17,66,12,INK,null)});
-            show(fill(1),()=>{box(x-59,y+7,84,4,LINE,null);box(x-66,y+18,70,4,LINE,null)});
-            show(fill(2),()=>box(x-73,y+48,56,24,RED,null));
-            show(fill(3),()=>{box(x+54,y+7,96,122,'#e6e2d5',null);box(x+54,y+42,96,52,INK,null);box(x+76,y-26,22,22,RED,null)});
-          }
-          if(i===1){
-            [.42,.62,.5,.78,.92].forEach((v,k)=>{
-              const tall=v*112*fill(k*.8);box(x-84+k*42,y+66-tall/2,26,tall,k===4?RED:INK,null);
-            });
-            box(x,y+67,208,2,INK,null);
-            show(fill(1),()=>{box(x-76,y-66,56,8,INK,null);box(x-84,y-50,40,5,LINE,null)});
-          }
-          if(i===2){
-            box(x,y-88,34,5,INK,null);
-            show(fill(0),()=>box(x-10,y-62,76,28,'#e6e2d5',null));
-            show(fill(1),()=>box(x+10,y-24,76,28,INK,null));
-            show(fill(2),()=>box(x-10,y+14,76,28,'#e6e2d5',null));
-            show(fill(3),()=>box(x,y+68,96,30,RED,null));
-          }
-          if(i===3)for(let k=0;k<3;k++){
-            const row=y-54+k*54;
-            show(fill(k),()=>{
-              box(x-89,row,28,28,k===1?RED:INK,null);
-              box(x-22,row-6,76,7,INK,null);box(x-32,row+8,56,5,LINE,null);
-              box(x+76,row,48,20,k===1?RED:null,k===1?RED:INK);
-            });
-            if(k)box(x,row-27,w,1.5,SOFT,null);
-          }
-        });
-        show(step(u,s+.35,s+.7),()=>text(words.built[i],x,y<0?-81:277,24,INK,500,'center'));
-      });
-    });
-    drawCoil();
-  }
-}
-
-/** Runs the animation on a canvas. onTime gets the scene (0 to 3) and how far through it is (0 to 1). */
-export function run(canvas:HTMLCanvasElement,ar:boolean,onTime:(scene:number,progress:number)=>void){
+/** Runs the animation on a canvas. onScene gets the scene on show, 0 to 3. */
+export function run(canvas:HTMLCanvasElement,ar:boolean,onScene:(scene:number)=>void){
   const c=canvas.getContext('2d');
-  let time=.35,last=0,frame=0,playing=true,visible=true;
+  let time=FIRST,last=0,frame=0,playing=true,visible=true;
   const paint=()=>{
-    const size=Math.min(1400,Math.round(canvas.clientWidth*devicePixelRatio));
-    if(!c||!size)return;
-    if(canvas.width!==size)canvas.width=canvas.height=size;
-    c.setTransform(size/600,0,0,size/600,size/2,size/2);
-    c.clearRect(-300,-300,600,600);
+    const width=Math.min(1400,Math.round(canvas.clientWidth*devicePixelRatio)),height=Math.round(width*2/3);
+    if(!c||!width)return;
+    if(canvas.width!==width){canvas.width=width;canvas.height=height}
+    c.setTransform(width/600,0,0,width/600,width/2,height/2);
+    c.clearRect(-300,-200,600,400);
     draw(c,time,ar);
-    const t=time%TOTAL;
-    let i=0;while(i<3&&t>=STARTS[i+1])i++;
-    onTime(i,playing?(t-STARTS[i])/((STARTS[i+1]??TOTAL)-STARTS[i]):1);
+    onScene(Math.floor((time-MORPH*.4)/SCENE)%COUNT);
   };
   const tick=(now:number)=>{
     time+=Math.min(.1,(now-last)/1000);last=now;paint();
@@ -279,10 +140,9 @@ export function run(canvas:HTMLCanvasElement,ar:boolean,onTime:(scene:number,pro
   };
   const resize=new ResizeObserver(paint);resize.observe(canvas);
   const watch=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});watch.observe(canvas);
-  document.fonts?.ready.then(paint);
   return {
     play(on:boolean){playing=on;sync()},
-    go(scene:number){time=STARTS[scene]+(playing?0:STILLS[scene])+(scene?0:TOTAL);sync()},
+    still(){playing=false;time=SCENE*2-.4;sync()}, // the finished chat answer
     stop(){cancelAnimationFrame(frame);resize.disconnect();watch.disconnect()},
   };
 }

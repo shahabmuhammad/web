@@ -3,36 +3,30 @@ import {useEffect,useRef,useState} from 'react';
 import {run} from './heroScene';
 import s from './HomeStudio.module.css';
 
-const SCENES=[
-  ['Learn','يتعلّم','AI that knows your business, from your own documents and experience.','ذكاء اصطناعي يعرف عملك من مستنداتك وخبرتك.'],
-  ['Answer','يجيب','Ask it a question and get an answer from your own files.','اسأله، فيجيبك من ملفاتك.'],
-  ['Automate','يؤتمت','It does the repeated steps, and you approve the result.','ينجز الخطوات المتكررة، وأنت توافق على النتيجة.'],
-  ['Build','يبني','We build the website, dashboard, app or CRM around it.','ونطوّر حوله الموقع أو لوحة التحكم أو التطبيق أو نظام العملاء.'],
+const LINES=[
+  ['learned by AI.','يتعلّمها الذكاء الاصطناعي.'],
+  ['answering questions.','تجيب عن الأسئلة.'],
+  ['running workflows.','تدير سير العمل.'],
+  ['built into apps and sites.','داخل تطبيقاتك ومواقعك.'],
 ];
 
 export default function HeroFlow({ar}:{ar:boolean}){
-  const canvas=useRef<HTMLCanvasElement>(null),bars=useRef<HTMLDivElement>(null);
-  const film=useRef<ReturnType<typeof run>|null>(null);
+  const canvas=useRef<HTMLCanvasElement>(null),film=useRef<ReturnType<typeof run>|null>(null);
   const [scene,setScene]=useState(0),[playing,setPlaying]=useState(true);
   useEffect(()=>{
-    const f=film.current=run(canvas.current!,ar,(now,progress)=>{
-      setScene(now);
-      bars.current?.querySelectorAll('i').forEach((bar,i)=>{bar.style.transform=`scaleX(${i===now?progress:0})`});
-    });
-    // Visitors who ask for less motion get still scenes, and can press Play.
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){setPlaying(false);f.play(false);f.go(0)}
+    const f=film.current=run(canvas.current!,ar,setScene);
+    // Visitors who ask for less motion get a still picture, and can press play.
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){setPlaying(false);f.still()}
     return f.stop;
   },[ar]);
   function toggle(){film.current?.play(!playing);setPlaying(!playing)}
   return <figure className={s.figure}>
     <canvas ref={canvas} role="img" aria-label={ar
-      ?'رسم متحرك: تدخل مستندات الشركة وخبرتها إلى الذكاء الاصطناعي، فيجيب عن الأسئلة منها، وينجز خطوات العمل، ويشغّل موقعًا ولوحة تحكم وتطبيقًا ونظام عملاء.'
-      :'Animation: a business’s documents and know-how go into an AI, which answers questions from them, runs a workflow, and powers a website, dashboard, mobile app and CRM.'}/>
-    <div className={s.steps} ref={bars}>{SCENES.map(([en,arabic],i)=>
-      <button type="button" key={en} aria-current={i===scene?'step':undefined} onClick={()=>film.current?.go(i)}>{ar?arabic:en}<i/></button>)}
-    </div>
-    <figcaption><span>{SCENES[scene][ar?3:2]}</span>
-      <button type="button" className={s.play} onClick={toggle}>{playing?(ar?'إيقاف':'Pause'):(ar?'تشغيل':'Play')}</button>
-    </figcaption>
+      ?'رسم متحرك: يقرأ الذكاء الاصطناعي مستندًا، فتتحول المعرفة إلى إجابة في محادثة، ثم إلى سير عمل، ثم إلى تطبيق.'
+      :'Animation: AI reads a document, and that knowledge becomes a chat answer, then a workflow, then an app.'}/>
+    <figcaption aria-hidden="true">{ar?'معرفتك،':'Your knowledge,'}<span key={scene}>{LINES[scene][ar?1:0]}</span></figcaption>
+    <button type="button" className={s.play} onClick={toggle} aria-label={playing?(ar?'إيقاف الحركة':'Pause animation'):(ar?'تشغيل الحركة':'Play animation')}>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d={playing?'M2 1h3v12H2zM9 1h3v12H9z':'M3 1l9 6-9 6z'}/></svg>
+    </button>
   </figure>;
 }
