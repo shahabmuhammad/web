@@ -1,5 +1,5 @@
 ﻿import Link from 'next/link';
-import Coil from './Coil';
+import HeroFlow from './HeroFlow';
 import s from './HomeStudio.module.css';
 
 const offers=[
@@ -23,7 +23,7 @@ export default function Studio({ar=false}:{ar?:boolean}){
         <p>{t('We build web and mobile products, connect AI to the tools you use, and keep your software running in the cloud.','نطوّر تطبيقات الويب والجوال، وندمج الذكاء الاصطناعي في أدواتك، وندير تشغيل برمجياتك على السحابة.')}</p>
         <div className={s.links}><Link href={path('contact')}>{t('Start a project','ابدأ مشروعك')} {arrow}</Link><Link href={path('work')}>{t('Explore our work','تصفّح أعمالنا')} {arrow}</Link></div>
       </div>
-      <Coil ar={ar}/>
+      <HeroFlow ar={ar}/>
     </div>
     <div id="services" className={s.split}>
       <div><div className={s.tag}>{t('Expertise','خبراتنا')}</div><h2>{t('What we build','ما نطوّره')}</h2></div>

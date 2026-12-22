@@ -18,9 +18,19 @@
 .studio a:hover{color:#b53212}
 .links a:first-child:hover{background:#b53212;color:white}
 .figure{margin:0;min-width:0;position:relative}
-.figure canvas{display:block;width:100%;height:auto;aspect-ratio:1;cursor:grab;touch-action:pan-y;background:radial-gradient(#18231f25 .9px,transparent 1px) center/20px 20px}
-.figure canvas:active{cursor:grabbing}
-.figure figcaption{justify-content:space-between;color:#49524e;border-top:1px solid #18231f50;padding-top:12px;font-size:11px}
+.figure canvas{display:block;width:100%;height:auto;aspect-ratio:1;background:radial-gradient(#18231f25 .9px,transparent 1px) center/20px 20px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.steps button,.play{font:600 12px/1.6 monospace;text-transform:uppercase;letter-spacing:.06em;color:#49524e;background:none;border:0;padding:12px 0;cursor:pointer;text-align:start}
+.studio:dir(rtl) :is(.steps button,.play){font-family:inherit;font-size:14px;letter-spacing:0}
+.steps button{position:relative;border-top:2px solid #18231f30}
+.steps button i{position:absolute;top:-2px;inset-inline:0;height:2px;background:#ef4924;transform:scaleX(0);transform-origin:left}
+.studio:dir(rtl) .steps i{transform-origin:right}
+.steps button:hover,.play:hover{color:#b53212}
+.steps button[aria-current]{color:#18231f}
+.steps button:focus-visible,.play:focus-visible{outline:2px solid #b53212;outline-offset:2px}
+.figure figcaption{justify-content:space-between;align-items:flex-start;font:400 17px/1.45 Arial,sans-serif;text-transform:none;letter-spacing:0;color:#18231f;min-height:50px}
+.studio:dir(rtl) figcaption{line-height:1.6}
+.play{flex:none;padding:3px 0 12px}
 .split,.work{border-top:1px solid #18231f80;padding:clamp(48px,6vw,90px) 0;align-items:start}
 .offer,.photos a{display:flex;align-items:center;gap:18px;padding:20px 0;font-size:clamp(19px,2vw,32px);letter-spacing:-.025em;border-bottom:1px solid #18231f40}
 .offer span,.photos span{margin-inline-start:auto}
@@ -33,4 +43,5 @@
 .figure{width:min(100%,470px);margin:auto}
 .links{gap:14px}.links a{font-size:14px;gap:6px}.links a:first-child{padding:14px}
 .split h2{margin-bottom:0}.offer{gap:12px}
+.figure figcaption{font-size:16px}.steps button{font-size:11px;letter-spacing:.02em}
 }
