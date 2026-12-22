@@ -35,29 +35,46 @@ const curve=(a:Point,b:Point,c:Point,p:number):Point=>{
 // Coil position and size in each scene: x, y, scale.
 const CORE=[[116,0,.68],[-218,186,.28],[-196,0,.37],[0,-4,.33]];
 
+// Each plate of the coil is drawn once per width and then reused, which keeps slow laptops smooth.
+const plates=new Map<number,HTMLCanvasElement>();
+const RADIUS=84,PAD=2,WIDTHS=14;
+const half=(width:number)=>4+width/WIDTHS*RADIUS;
+function plate(width:number,lit:boolean){
+  const key=width*2+(lit?1:0),known=plates.get(key);
+  if(known)return known;
+  const b=half(width),image=document.createElement('canvas'),c=image.getContext('2d')!;
+  image.width=Math.ceil((b+PAD)*4);image.height=(RADIUS+PAD)*4;
+  c.setTransform(2,0,0,2,image.width/2,image.height/2);
+  c.beginPath();c.ellipse(0,0,b,RADIUS,0,0,Math.PI*2);
+  if(lit){
+    const g=c.createLinearGradient(0,-RADIUS,0,RADIUS);
+    g.addColorStop(0,'#ffb08a');g.addColorStop(.09,'#ff5523');g.addColorStop(.5,'#df3111');g.addColorStop(.93,'#7c1907');g.addColorStop(1,'#41170e');
+    c.fillStyle=g;c.fill();c.strokeStyle='#701904';c.lineWidth=2;c.stroke();
+    c.beginPath();c.ellipse(0,0,b,RADIUS,0,Math.PI,2*Math.PI);c.strokeStyle='#ff9861';c.lineWidth=1.6;c.stroke();
+  }else{c.fillStyle='#f1eee4';c.fill();c.strokeStyle='#8d948c';c.lineWidth=1.8;c.stroke()}
+  plates.set(key,image);
+  return image;
+}
+
 function coil(c:Ctx,x:number,y:number,scale:number,yaw:number,lit:number){
   const pitch=.63,cp=Math.cos(pitch),sp=Math.sin(pitch),count=96;
-  const plates=Array.from({length:count},(_,i)=>{
+  const stack=Array.from({length:count},(_,i)=>{
     const t=i*2*Math.PI/count,a=t+yaw,r=157+21*Math.cos(3*t);
     const u=r*Math.cos(a),v=r*Math.sin(a),w=66*Math.sin(3*t);
     const dx=-Math.sin(a),dy=Math.cos(a)*cp-1.17*Math.cos(3*t)*sp;
     const dz=Math.cos(a)*sp+1.17*Math.cos(3*t)*cp;
-    return {u,v:v*cp-w*sp,z:v*sp+w*cp,angle:Math.atan2(dy,dx),ratio:Math.abs(dz)/Math.hypot(dx,dy,dz),radius:84+15*Math.sin(3*t),on:clamp(lit*(count+6)/6-i/6)};
+    return {u,v:v*cp-w*sp,z:v*sp+w*cp,angle:Math.atan2(dy,dx),width:WIDTHS*Math.abs(dz)/Math.hypot(dx,dy,dz),size:1+.18*Math.sin(3*t),on:clamp(lit*(count+6)/6-i/6)};
   }).sort((a,b)=>a.z-b.z);
-  const line=Math.max(1.5,.8/scale);
   c.save();c.translate(x,y);c.scale(scale,scale);
   const alpha=c.globalAlpha;
-  for(const p of plates){
-    const a=p.radius,b=4+p.ratio*a;
+  for(const p of stack){
     c.save();c.translate(p.u,p.v);c.rotate(p.angle);
-    c.beginPath();c.ellipse(0,0,b,a,0,0,Math.PI*2);
-    if(p.on<1){c.fillStyle='#f1eee4';c.fill();c.strokeStyle='#8d948c';c.lineWidth=line;c.stroke()}
-    if(p.on>0){
-      c.globalAlpha=alpha*p.on;c.scale(1,Math.sin(p.angle+.8)<0?-1:1);
-      const g=c.createLinearGradient(0,-a,0,a);
-      g.addColorStop(0,'#ffb08a');g.addColorStop(.09,'#ff5523');g.addColorStop(.5,'#df3111');g.addColorStop(.93,'#7c1907');g.addColorStop(1,'#41170e');
-      c.fillStyle=g;c.fill();c.strokeStyle='#701904';c.lineWidth=line;c.stroke();
-      c.beginPath();c.ellipse(0,0,b,a,0,Math.PI,2*Math.PI);c.strokeStyle='#ff9861';c.lineWidth=line*.8;c.stroke();
+    c.scale(p.size,p.on>0&&Math.sin(p.angle+.8)<0?-p.size:p.size);
+    for(const on of [false,true]){
+      if(on?p.on<=0:p.on>=1)continue;
+      const near=Math.round(p.width),image=plate(near,on),w=image.width/2*half(p.width)/half(near);
+      c.globalAlpha=on?alpha*p.on:alpha;
+      c.drawImage(image,-w/2,-image.height/4,w,image.height/2);
     }
     c.restore();
   }
@@ -77,7 +94,7 @@ export function draw(c:Ctx,time:number,ar=false){
     if(fill){c.fillStyle=fill;c.fill()}
     if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
   };
-  const text=(value:string,x:number,y:number,size:number,color=INK,weight=600,align:CanvasTextAlign='start')=>{
+  const text=(value:string,x:number,y:number,size:number,color=INK,weight=500,align:CanvasTextAlign='start')=>{
     c.font=`${weight} ${size}px ${ar?"'IBM Plex Sans Arabic',":''}Arial,sans-serif`;
     c.direction=ar?'rtl':'ltr';c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.fillText(value,m*x,y);
   };
@@ -230,7 +247,7 @@ export function draw(c:Ctx,time:number,ar=false){
             if(k)box(x,row-27,w,1.5,SOFT,null);
           }
         });
-        show(step(u,s+.35,s+.7),()=>text(words.built[i],x,y<0?-81:277,24,INK,600,'center'));
+        show(step(u,s+.35,s+.7),()=>text(words.built[i],x,y<0?-81:277,24,INK,500,'center'));
       });
     });
     drawCoil();
