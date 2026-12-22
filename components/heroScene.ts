@@ -139,7 +139,8 @@ export function run(canvas:HTMLCanvasElement,ar:boolean,onScene:(scene:number)=>
     if(playing&&visible){last=performance.now();frame=requestAnimationFrame(tick)}else paint();
   };
   const resize=new ResizeObserver(paint);resize.observe(canvas);
-  const watch=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});watch.observe(canvas);
+  // Changes can arrive together, so only the last one says whether the canvas is in view now.
+  const watch=new IntersectionObserver(entries=>{visible=entries[entries.length-1].isIntersecting;sync()});watch.observe(canvas);
   return {
     play(on:boolean){playing=on;sync()},
     still(){playing=false;time=SCENE*2-.4;sync()}, // the finished chat answer
