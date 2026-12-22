@@ -9,7 +9,7 @@ const WORDS={
   en:{
     learn:['We teach AI','your business'],topics:['Services','Price list','Past emails','Team know-how'],
     chat:'It answers your customers',ask:'Do you ship to Perth?',answer:'Yes, in three days.',
-    flow:['It runs','your workflow'],steps:['New order','Check stock','Send invoice','Update CRM'],
+    flow:['It runs your','workflow'],steps:['New order','Check stock','Send invoice','Update CRM'],
     build:['We build it into your','website, app or CRM'],
   },
   ar:{
