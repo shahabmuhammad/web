@@ -7,7 +7,7 @@
       "description": "This Aisrtix page could not be found. Return to the homepage or contact the team.",
       "type": "website"
     },
-    "canonical": "https://aisrtix.com/404.html",
+    "canonical": "https://aisrtix.com/404",
     "hreflang": [
       {
         "lang": "en",
@@ -23,14 +23,14 @@
     ]
   },
   "about": {
-    "title": "About Us — AISRTIX",
-    "description": "AISRTIX builds production software, AI solutions and cloud systems for growing businesses.",
+    "title": "About Us — Aisrtix",
+    "description": "Aisrtix builds web products and AI agents for growing businesses, connects them to existing tools, and supports them after launch.",
     "og": {
-      "title": "About Us — AISRTIX",
-      "description": "AISRTIX builds production software, AI solutions and cloud systems for growing businesses.",
+      "title": "About Us — Aisrtix",
+      "description": "Aisrtix builds web products and AI agents for growing businesses, connects them to existing tools, and supports them after launch.",
       "type": "website"
     },
-    "canonical": "https://aisrtix.com/about.html",
+    "canonical": "https://aisrtix.com/about",
     "hreflang": [
       {
         "lang": "en",
@@ -46,14 +46,14 @@
     ]
   },
   "ai-solutions": {
-    "title": "AI Solutions — AISRTIX",
-    "description": "AISRTIX builds production software, AI solutions and cloud systems for growing businesses.",
+    "title": "AI Agent Development, AI Chatbots & Workflow Automation — Aisrtix",
+    "description": "AI chatbot development, AI sales and CRM agents, workflow automation, document assistants and multi-agent systems, with human approval and monitoring built in.",
     "og": {
-      "title": "AI Solutions — AISRTIX",
-      "description": "AISRTIX builds production software, AI solutions and cloud systems for growing businesses.",
+      "title": "AI Agent Development, AI Chatbots & Workflow Automation — Aisrtix",
+      "description": "AI chatbot development, AI sales and CRM agents, workflow automation, document assistants and multi-agent systems, with human approval and monitoring built in.",
       "type": "website"
     },
-    "canonical": "https://aisrtix.com/ai-solutions.html",
+    "canonical": "https://aisrtix.com/ai-solutions",
     "hreflang": [
       {
         "lang": "en",
@@ -69,14 +69,14 @@
     ]
   },
   "contact": {
-    "title": "Contact — AISRTIX",
-    "description": "AISRTIX builds production software, AI solutions and cloud systems for growing businesses.",
+    "title": "Start a Project — Aisrtix",
+    "description": "Tell us what you need: a new build, a project to fix or finish, an AI agent or automation, or ongoing support.",
     "og": {
-      "title": "Contact — AISRTIX",
-      "description": "AISRTIX builds production software, AI solutions and cloud systems for growing businesses.",
+      "title": "Start a Project — Aisrtix",
+      "description": "Tell us what you need: a new build, a project to fix or finish, an AI agent or automation, or ongoing support.",
       "type": "website"
     },
-    "canonical": "https://aisrtix.com/contact.html",
+    "canonical": "https://aisrtix.com/contact",
     "hreflang": [
       {
         "lang": "en",
@@ -92,14 +92,14 @@
     ]
   },
   "how-we-work": {
-    "title": "How we work — Aisrtix",
-    "description": "A one-week discovery, fixed quote, two-week sprints, launch plan and direct support from the engineers who build your system.",
+    "title": "How We Work & Pricing — Aisrtix",
+    "description": "A short call, a fixed plan, a small first milestone, regular demos, launch with documentation and training, then ongoing support.",
     "og": {
-      "title": "How we work — Aisrtix",
-      "description": "A one-week discovery, fixed quote, two-week sprints, launch plan and direct support from the engineers who build your system.",
+      "title": "How We Work & Pricing — Aisrtix",
+      "description": "A short call, a fixed plan, a small first milestone, regular demos, launch with documentation and training, then ongoing support.",
       "type": "website"
     },
-    "canonical": "https://aisrtix.com/how-we-work.html",
+    "canonical": "https://aisrtix.com/how-we-work",
     "hreflang": [
       {
         "lang": "en",
@@ -115,14 +115,14 @@
     ]
   },
   "index": {
-    "title": "AISRTIX — From idea to production, with AI",
-    "description": "AISRTIX builds production software, AI solutions and cloud systems for growing businesses.",
+    "title": "Web Development & AI Agent Development — Aisrtix",
+    "description": "We build custom web apps and AI agents that connect to your CRM, calendar and business tools, and we stay to keep them running.",
     "og": {
-      "title": "AISRTIX — From idea to production, with AI",
-      "description": "AISRTIX builds production software, AI solutions and cloud systems for growing businesses.",
+      "title": "Web Development & AI Agent Development — Aisrtix",
+      "description": "We build custom web apps and AI agents that connect to your CRM, calendar and business tools, and we stay to keep them running.",
       "type": "website"
     },
-    "canonical": "https://aisrtix.com/index.html",
+    "canonical": "https://aisrtix.com/",
     "hreflang": [
       {
         "lang": "en",
@@ -137,130 +137,15 @@
       "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
     ]
   },
-  "services/ai": {
-    "title": "AI engineering, RAG & fine-tuning — Aisrtix",
-    "description": "Production-minded RAG, agents and fine-tuning with evaluation sets, access controls, guardrails and cost-per-query visibility.",
-    "og": {
-      "title": "AI engineering, RAG & fine-tuning — Aisrtix",
-      "description": "Production-minded RAG, agents and fine-tuning with evaluation sets, access controls, guardrails and cost-per-query visibility.",
-      "type": "website"
-    },
-    "canonical": "https://aisrtix.com/services/ai.html",
-    "hreflang": [
-      {
-        "lang": "en",
-        "href": "https://aisrtix.com/services/ai"
-      },
-      {
-        "lang": "x-default",
-        "href": "https://aisrtix.com/services/ai"
-      }
-    ],
-    "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Aisrtix\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
-    ]
-  },
-  "services/mobile": {
-    "title": "Mobile engineering — Aisrtix",
-    "description": "Mobile engineering delivered by senior engineers. Scope, implementation and handover owned by the same small team.",
-    "og": {
-      "title": "Mobile engineering — Aisrtix",
-      "description": "Mobile engineering delivered by senior engineers. Scope, implementation and handover owned by the same small team.",
-      "type": "website"
-    },
-    "canonical": "https://aisrtix.com/services/mobile.html",
-    "hreflang": [
-      {
-        "lang": "en",
-        "href": "https://aisrtix.com/services/mobile"
-      },
-      {
-        "lang": "x-default",
-        "href": "https://aisrtix.com/services/mobile"
-      }
-    ],
-    "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Aisrtix\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
-    ]
-  },
-  "services/product": {
-    "title": "Product engineering — Aisrtix",
-    "description": "Product engineering delivered by senior engineers. Scope, implementation and handover owned by the same small team.",
-    "og": {
-      "title": "Product engineering — Aisrtix",
-      "description": "Product engineering delivered by senior engineers. Scope, implementation and handover owned by the same small team.",
-      "type": "website"
-    },
-    "canonical": "https://aisrtix.com/services/product.html",
-    "hreflang": [
-      {
-        "lang": "en",
-        "href": "https://aisrtix.com/services/product"
-      },
-      {
-        "lang": "x-default",
-        "href": "https://aisrtix.com/services/product"
-      }
-    ],
-    "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Aisrtix\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
-    ]
-  },
-  "services/scale": {
-    "title": "Scale & performance — Aisrtix",
-    "description": "Scale & performance delivered by senior engineers. Scope, implementation and handover owned by the same small team.",
-    "og": {
-      "title": "Scale & performance — Aisrtix",
-      "description": "Scale & performance delivered by senior engineers. Scope, implementation and handover owned by the same small team.",
-      "type": "website"
-    },
-    "canonical": "https://aisrtix.com/services/scale.html",
-    "hreflang": [
-      {
-        "lang": "en",
-        "href": "https://aisrtix.com/services/scale"
-      },
-      {
-        "lang": "x-default",
-        "href": "https://aisrtix.com/services/scale"
-      }
-    ],
-    "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Aisrtix\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
-    ]
-  },
-  "services/web": {
-    "title": "Web & WordPress — Aisrtix",
-    "description": "Web & WordPress delivered by senior engineers. Scope, implementation and handover owned by the same small team.",
-    "og": {
-      "title": "Web & WordPress — Aisrtix",
-      "description": "Web & WordPress delivered by senior engineers. Scope, implementation and handover owned by the same small team.",
-      "type": "website"
-    },
-    "canonical": "https://aisrtix.com/services/web.html",
-    "hreflang": [
-      {
-        "lang": "en",
-        "href": "https://aisrtix.com/services/web"
-      },
-      {
-        "lang": "x-default",
-        "href": "https://aisrtix.com/services/web"
-      }
-    ],
-    "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Aisrtix\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
-    ]
-  },
   "services": {
-    "title": "Services — AISRTIX",
-    "description": "AISRTIX builds production software, AI solutions and cloud systems for growing businesses.",
+    "title": "Custom Web App Development, Integrations & Website Maintenance — Aisrtix",
+    "description": "Custom web app, SaaS and MVP development, CRM and API integration, fixing or finishing existing web apps, portals, business websites and ongoing maintenance.",
     "og": {
-      "title": "Services — AISRTIX",
-      "description": "AISRTIX builds production software, AI solutions and cloud systems for growing businesses.",
+      "title": "Custom Web App Development, Integrations & Website Maintenance — Aisrtix",
+      "description": "Custom web app, SaaS and MVP development, CRM and API integration, fixing or finishing existing web apps, portals, business websites and ongoing maintenance.",
       "type": "website"
     },
-    "canonical": "https://aisrtix.com/services.html",
+    "canonical": "https://aisrtix.com/services",
     "hreflang": [
       {
         "lang": "en",
@@ -276,14 +161,14 @@
     ]
   },
   "work": {
-    "title": "Our Work — AISRTIX",
-    "description": "AISRTIX builds production software, AI solutions and cloud systems for growing businesses.",
+    "title": "Our Work — Aisrtix",
+    "description": "Selected web and AI projects by Aisrtix. Ask us for examples close to your own project.",
     "og": {
-      "title": "Our Work — AISRTIX",
-      "description": "AISRTIX builds production software, AI solutions and cloud systems for growing businesses.",
+      "title": "Our Work — Aisrtix",
+      "description": "Selected web and AI projects by Aisrtix. Ask us for examples close to your own project.",
       "type": "website"
     },
-    "canonical": "https://aisrtix.com/work.html",
+    "canonical": "https://aisrtix.com/work",
     "hreflang": [
       {
         "lang": "en",

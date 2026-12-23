@@ -31,7 +31,7 @@ export function Header(){
 
 export function Footer(){
   return <footer className="studio-foot"><div className="studio-width">
-    <Link href="/contact" className="foot-inquiry">Discuss your project<Arrow/></Link>
+    <Link href="/contact" className="foot-inquiry">Start a project<Arrow/></Link>
     <div className="foot-base"><Wordmark/><nav aria-label="Footer">{links.map(([path,label])=><Link key={path} href={path}>{label}</Link>)}</nav>
       <small dir="ltr">© AISRTIX 2026</small>
     </div>

@@ -31,3 +31,10 @@
 .links{gap:14px}.links a{font-size:14px;gap:6px}.links a:first-child{padding:14px}
 .split h2{margin-bottom:0}.offer{gap:12px}
 }
+.paths{display:grid;gap:8px}
+.path{border-bottom:1px solid #18231f40;padding-bottom:20px}
+.path .offer{border:0;padding-bottom:8px}
+.path p{font-size:clamp(16px,1.2vw,18px);margin:0 0 12px}
+.path ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.path li a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #18231f40;border-radius:999px;font-size:15px}
+.studio a:focus-visible{outline:2px solid #b53212;outline-offset:3px}

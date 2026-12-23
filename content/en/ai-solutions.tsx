@@ -1,168 +1,40 @@
-import Link from 'next/link';
+import { PageHero, Pills, ServiceBlock, ServiceSchema, Section, Grid, Card, Flow, Closing, Button } from '../../components/blocks';
+import { aiServices, bridge } from '../../lib/services';
+
+const safeguards: [string, string][] = [
+  ['People approve what matters', 'Sending a quote, changing a booking or updating money-related records waits for a person to approve.'],
+  ['Answers from your content', 'Assistants answer from your own pages and documents, and say so when they do not know.'],
+  ['Clear limits', 'Each agent can only use the tools and data it needs for its job.'],
+  ['Logs and alerts', 'Every action is recorded. If something fails, your team is told.'],
+  ['Tested on real examples', 'We check answers against real questions before launch and keep checking after.'],
+  ['Documented and handed over', 'You get notes on how it works and training for the people who use it.'],
+];
+
 export default function PageContent(){return <>
-<section aria-labelledby="page-title" style={{position: "relative", overflow: "hidden", backgroundColor: "var(--neutral)", backgroundImage: "linear-gradient(180deg, transparent 40%, var(--neutral) 100%), repeating-linear-gradient(90deg, var(--color-rgba-255-255-255-0) 0 92px, var(--color-rgba-255-255-255-3) 92px 184px), linear-gradient(90deg, var(--s1) 0%, var(--s2) 22%, var(--s3) 42%, var(--s4) 60%, var(--s5) 67%, var(--s6) 79%, var(--s7) 90%, var(--s1) 100%)", padding: "168px 0 88px"} as import('react').CSSProperties} data-reveal="">
-<div style={{maxWidth: "1272px", margin: "0 auto", padding: "0 24px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "24px"} as import('react').CSSProperties} className="dc-row">
-<h1 id="page-title" style={{margin: "0", maxWidth: "1080px", fontSize: "clamp(44px, 5.4vw, 76px)", lineHeight: "0.98", fontWeight: "600", letterSpacing: "-0.03em", textWrap: "balance"} as import('react').CSSProperties}>AI that cuts costs and <span className="it" style={{color: "var(--ac-display)", fontSize: "1.1em"} as import('react').CSSProperties}>does the repetitive work.</span></h1>
-<p style={{margin: "0", maxWidth: "720px", fontSize: "clamp(17px, 1.5vw, 20.736px)", lineHeight: "1.45", color: "var(--muted)"} as import('react').CSSProperties}>We integrate AI into the systems and processes you already have — agents, RAG, LLM features and automation — and measure whether it actually saves time and money.</p>
-<nav aria-label="On this page" style={{display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "8px", paddingTop: "4px"} as import('react').CSSProperties} className="dc-row">
-<a className="pill" href="#agents">AI Agents</a>
-<a className="pill" href="#rag">RAG</a>
-<a className="pill" href="#llm">LLM Integration</a>
-<a className="pill" href="#fine-tuning">Fine-Tuning</a>
-<a className="pill" href="#automation">Automation</a>
-</nav>
-</div>
-</section>
+<PageHero title="AI agents and automation" accent="that do real work." intro="We build AI assistants and agents that answer customers, follow up leads, book appointments and update your systems. They work within limits you set, and people approve the important steps.">
+  <Pills label="AI services" items={[...aiServices.map(s => [`#${s.id}`, s.name] as [string, string]), ['#add-ai', 'Add AI to your product']]}/>
+</PageHero>
 
-<section aria-labelledby="save-title" style={{background: "var(--white)", padding: "112px 0"} as import('react').CSSProperties} data-reveal="">
-<div style={{maxWidth: "1272px", margin: "0 auto", padding: "0 24px", display: "flex", flexDirection: "column", gap: "48px"} as import('react').CSSProperties} className="dc-row">
-<div style={{display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "16px"} as import('react').CSSProperties} className="dc-row">
-<h2 id="save-title" style={{margin: "0", fontSize: "clamp(36px, 4.2vw, 60px)", lineHeight: "1.05", fontWeight: "600", letterSpacing: "-0.03em"} as import('react').CSSProperties}>Less repeated work. <span className="it">Lower costs.</span></h2>
-<p style={{margin: "0", maxWidth: "620px", fontSize: "18px", lineHeight: "1.6", color: "var(--muted)"} as import('react').CSSProperties}>The best first AI projects target work your team repeats every day. Typical starting points:</p>
-</div>
-<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(270px, 100%), 1fr))", gap: "16px"} as import('react').CSSProperties} className="dc-grid">
-<div style={{padding: "28px", borderRadius: "28px", background: "var(--neutral)", display: "flex", flexDirection: "column", gap: "12px"} as import('react').CSSProperties} className="dc-row"><h3 style={{margin: "0", fontSize: "20px", lineHeight: "1.3", fontWeight: "600", letterSpacing: "-0.02em"} as import('react').CSSProperties}>Routine questions answered automatically</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "var(--muted)"} as import('react').CSSProperties}>An assistant handles common requests around the clock and hands complex cases to your team.</p></div>
-<div style={{padding: "28px", borderRadius: "28px", background: "var(--neutral)", display: "flex", flexDirection: "column", gap: "12px"} as import('react').CSSProperties} className="dc-row"><h3 style={{margin: "0", fontSize: "20px", lineHeight: "1.3", fontWeight: "600", letterSpacing: "-0.02em"} as import('react').CSSProperties}>No more manual data entry</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "var(--muted)"} as import('react').CSSProperties}>Invoices, forms and emails read, extracted and entered into your systems.</p></div>
-<div style={{padding: "28px", borderRadius: "28px", background: "var(--neutral)", display: "flex", flexDirection: "column", gap: "12px"} as import('react').CSSProperties} className="dc-row"><h3 style={{margin: "0", fontSize: "20px", lineHeight: "1.3", fontWeight: "600", letterSpacing: "-0.02em"} as import('react').CSSProperties}>Answers in seconds, not hours</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "var(--muted)"} as import('react').CSSProperties}>Staff ask questions and get answers from your own documents, with sources.</p></div>
-<div style={{padding: "28px", borderRadius: "28px", background: "var(--ink)", color: "var(--white)", display: "flex", flexDirection: "column", gap: "12px"} as import('react').CSSProperties} className="dc-row"><h3 style={{margin: "0", fontSize: "20px", lineHeight: "1.3", fontWeight: "600", letterSpacing: "-0.02em"} as import('react').CSSProperties}>Reports that write themselves</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "var(--color-c9c9cf)"} as import('react').CSSProperties}>Agents gather data across tools and produce the weekly report for you.</p></div>
-</div>
-</div>
-</section>
+<Section id="how-agents-work" tone="neutral" title="What an AI agent" accent="actually does." intro="An AI agent is software that can take steps for you, not just chat. Here is one example: a sales agent handling a new enquiry.">
+  <Flow label="Example: how an AI sales agent handles a new enquiry" steps={[
+    ['Enquiry arrives', 'From your website, email or WhatsApp, at any hour.'],
+    ['Agent qualifies', 'Asks the questions you set, such as budget and timing.'],
+    ['Meeting booked', 'Offers free slots and books one into your calendar.'],
+    ['CRM updated', 'Creates the contact with notes from the conversation.'],
+    ['Person approves', 'Your team checks the follow-up message before it is sent.'],
+  ]}/>
+</Section>
 
-<section aria-labelledby="cmp-title" style={{background: "var(--neutral)", padding: "112px 0"} as import('react').CSSProperties} data-reveal="">
-<div style={{maxWidth: "1272px", margin: "0 auto", padding: "0 24px", display: "flex", flexDirection: "column", gap: "40px"} as import('react').CSSProperties} className="dc-row">
-<div style={{display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "24px"} as import('react').CSSProperties} className="dc-row">
-<h2 id="cmp-title" style={{margin: "0", fontSize: "clamp(36px, 4.2vw, 60px)", lineHeight: "1.05", fontWeight: "600", letterSpacing: "-0.03em"} as import('react').CSSProperties}>Choosing the <span className="it">right approach.</span></h2>
-<p style={{margin: "0", maxWidth: "440px", fontSize: "18px", lineHeight: "1.6", color: "var(--muted)"} as import('react').CSSProperties}>Most solutions combine two or three of these. Fine-tuning is the exception, not the default.</p>
-</div>
-<div style={{overflowX: "auto", background: "var(--white)", borderRadius: "28px"} as import('react').CSSProperties}>
-<table className="cmp" style={{width: "100%", minWidth: "760px", borderCollapse: "collapse"} as import('react').CSSProperties}>
-<thead><tr><th scope="col">Approach</th><th scope="col">Best for</th><th scope="col">What it needs</th><th scope="col">Keep in mind</th></tr></thead>
-<tbody>
-<tr><th scope="row">LLM integration</th><td>Summarising, drafting, classifying and extracting inside an existing app</td><td>A well-defined task and good examples</td><td>Relies on the model's general knowledge</td></tr>
-<tr><th scope="row">RAG</th><td>Answers drawn from your own, changing documents and data</td><td>Accessible content and tuned retrieval</td><td>Quality depends on your source content</td></tr>
-<tr><th scope="row">AI agents</th><td>Multi-step tasks that take action across your tools</td><td>APIs or tools, permissions, clear success criteria</td><td>Needs guardrails, logs and human approval for sensitive steps</td></tr>
-<tr><th scope="row"><span style={{color: "var(--ac-text)"} as import('react').CSSProperties}>Fine-tuning</span></th><td>Consistent format or tone, specialised language, narrow high-volume tasks</td><td>Quality examples and an evaluation set</td><td>Adds cost and upkeep; pair with RAG for facts</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-</section>
+{aiServices.map((s, i) => <ServiceBlock key={s.id} s={s} n={i + 1} tone={i % 2 ? 'neutral' : 'white'}/>)}
 
-<section id="agents" aria-labelledby="agents-title" style={{background: "var(--black)", color: "var(--white)", padding: "112px 0"} as import('react').CSSProperties} data-reveal="">
-<div style={{maxWidth: "1272px", margin: "0 auto", padding: "0 24px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(480px, 100%), 1fr))", gap: "48px 64px", alignItems: "center"} as import('react').CSSProperties} className="dc-grid">
-<div style={{display: "flex", flexDirection: "column", gap: "20px"} as import('react').CSSProperties} className="dc-row">
-<h2 id="agents-title" style={{margin: "0", fontSize: "clamp(32px, 3.2vw, 44px)", lineHeight: "1.05", fontWeight: "600", letterSpacing: "-0.03em"} as import('react').CSSProperties}>Agents that take action, <span className="it" style={{color: "var(--ac-display)"} as import('react').CSSProperties}>with you in control.</span></h2>
-<p style={{margin: "0", fontSize: "18px", lineHeight: "1.6", color: "var(--dark-muted)"} as import('react').CSSProperties}>An agent plans steps and calls tools — your APIs, databases and business apps — to finish a task your team would otherwise do by hand. We give agents narrow permissions, full logging and human approval wherever a mistake would be costly.</p>
-<ul style={{margin: "0", padding: "0", listStyle: "none", display: "flex", flexWrap: "wrap", gap: "8px", fontSize: "13px", color: "var(--color-e4e4e7)"} as import('react').CSSProperties} className="dc-row" dir="ltr"><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--color-rgba-255-255-255-08)"} as import('react').CSSProperties}>Tool calling</li><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--color-rgba-255-255-255-08)"} as import('react').CSSProperties}>MCP integrations</li><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--color-rgba-255-255-255-08)"} as import('react').CSSProperties}>LangGraph workflows</li><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--color-rgba-255-255-255-08)"} as import('react').CSSProperties}>Multi-agent systems</li>
-</ul></div>
-<div role="img" aria-label="Example agent run: a new customer email triggers the agent, which searches the knowledge base, looks up the order in the CRM, drafts a reply, waits for human approval, then sends and logs." style={{background: "var(--dark)", border: "1px solid var(--color-rgba-255-255-255-08)", borderRadius: "28px", padding: "28px", display: "flex", flexDirection: "column", gap: "4px", fontSize: "14px"} as import('react').CSSProperties} className="dc-row">
-<span style={{fontSize: "12px", fontWeight: "600", letterSpacing: ".14em", color: "var(--color-a1a1aa)", paddingBottom: "12px"} as import('react').CSSProperties}>AGENT RUN · SUPPORT INQUIRY</span>
-<div style={{display: "flex", gap: "14px", alignItems: "center", padding: "12px 0", borderBottom: "1px solid var(--color-rgba-255-255-255-06)"} as import('react').CSSProperties} className="dc-row"><span style={{width: "24px", color: "var(--color-a1a1aa)"} as import('react').CSSProperties}>01</span><span>New customer email arrives</span></div>
-<div style={{display: "flex", gap: "14px", alignItems: "center", padding: "12px 0", borderBottom: "1px solid var(--color-rgba-255-255-255-06)"} as import('react').CSSProperties} className="dc-row"><span style={{width: "24px", color: "var(--color-a1a1aa)"} as import('react').CSSProperties}>02</span><span>Search knowledge base</span><span style={{marginLeft: "auto", color: "var(--color-4ade80)"} as import('react').CSSProperties}>Done</span></div>
-<div style={{display: "flex", gap: "14px", alignItems: "center", padding: "12px 0", borderBottom: "1px solid var(--color-rgba-255-255-255-06)"} as import('react').CSSProperties} className="dc-row"><span style={{width: "24px", color: "var(--color-a1a1aa)"} as import('react').CSSProperties}>03</span><span>Look up order in CRM</span><span style={{marginLeft: "auto", color: "var(--color-4ade80)"} as import('react').CSSProperties}>Done</span></div>
-<div style={{display: "flex", gap: "14px", alignItems: "center", padding: "12px 0", borderBottom: "1px solid var(--color-rgba-255-255-255-06)"} as import('react').CSSProperties} className="dc-row"><span style={{width: "24px", color: "var(--color-a1a1aa)"} as import('react').CSSProperties}>04</span><span>Draft reply, update ticket</span><span style={{marginLeft: "auto", color: "var(--color-4ade80)"} as import('react').CSSProperties}>Done</span></div>
-<div style={{display: "flex", gap: "14px", alignItems: "center", padding: "14px", margin: "8px -14px", borderRadius: "14px", background: "color-mix(in srgb, var(--ac) 14%, transparent)", border: "1px solid color-mix(in srgb, var(--ac) 45%, transparent)"} as import('react').CSSProperties} className="dc-row"><span style={{width: "24px", color: "var(--ac-dark)"} as import('react').CSSProperties}>05</span><span>Awaiting human approval</span><span style={{marginLeft: "auto", color: "var(--ac-dark)"} as import('react').CSSProperties}>Review</span></div>
-<div style={{display: "flex", gap: "14px", alignItems: "center", padding: "12px 0", color: "var(--color-a1a1aa)"} as import('react').CSSProperties} className="dc-row"><span style={{width: "24px"} as import('react').CSSProperties}>06</span><span>Send and log to weekly report</span></div>
-</div>
-</div>
-</section>
+<Section id="add-ai" tone="neutral" title={bridge.title} intro={bridge.text} aside={<Button>Add AI to my product</Button>}>
+  <Grid min={220}>{bridge.items.map(x => <Card key={x} title={x}/>)}</Grid>
+</Section>
 
-<section id="rag" aria-labelledby="rag-title" style={{background: "var(--white)", padding: "112px 0"} as import('react').CSSProperties} data-reveal="">
-<div style={{maxWidth: "1272px", margin: "0 auto", padding: "0 24px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(480px, 100%), 1fr))", gap: "48px 64px", alignItems: "center"} as import('react').CSSProperties} className="dc-grid">
-<div role="img" aria-label="RAG pipeline. Indexing: documents are chunked, embedded and stored in a vector database. Query: a question retrieves the best matches, which the model uses to answer with citations." style={{background: "var(--ink)", color: "var(--white)", borderRadius: "28px", padding: "28px", display: "flex", flexDirection: "column", gap: "24px", fontSize: "13px"} as import('react').CSSProperties} className="dc-row">
-<div style={{display: "flex", flexDirection: "column", gap: "12px"} as import('react').CSSProperties} className="dc-row"><span style={{fontSize: "12px", fontWeight: "600", letterSpacing: ".14em", color: "var(--color-a1a1aa)"} as import('react').CSSProperties}>INDEXING · WHEN CONTENT CHANGES</span>
-<div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px"} as import('react').CSSProperties} className="dc-row"><span style={{padding: "9px 14px", borderRadius: "9999px", border: "1px solid var(--color-rgba-255-255-255-18)"} as import('react').CSSProperties}>documents</span><span style={{color: "var(--color-5c5c66)"} as import('react').CSSProperties}>→</span><span style={{padding: "9px 14px", borderRadius: "9999px", border: "1px solid var(--color-rgba-255-255-255-18)"} as import('react').CSSProperties}>chunk</span><span style={{color: "var(--color-5c5c66)"} as import('react').CSSProperties}>→</span><span style={{padding: "9px 14px", borderRadius: "9999px", border: "1px solid var(--color-rgba-255-255-255-18)"} as import('react').CSSProperties}>embed</span><span style={{color: "var(--color-5c5c66)"} as import('react').CSSProperties}>→</span><span style={{padding: "9px 14px", borderRadius: "9999px", background: "color-mix(in srgb, var(--ac) 18%, transparent)", border: "1px solid color-mix(in srgb, var(--ac) 50%, transparent)"} as import('react').CSSProperties}>vector db</span></div></div>
-<div style={{height: "1px", background: "var(--color-rgba-255-255-255-08)"} as import('react').CSSProperties}></div>
-<div style={{display: "flex", flexDirection: "column", gap: "12px"} as import('react').CSSProperties} className="dc-row"><span style={{fontSize: "12px", fontWeight: "600", letterSpacing: ".14em", color: "var(--color-a1a1aa)"} as import('react').CSSProperties}>QUERY · EVERY QUESTION</span>
-<div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px"} as import('react').CSSProperties} className="dc-row"><span style={{padding: "9px 14px", borderRadius: "9999px", border: "1px solid var(--color-rgba-255-255-255-18)"} as import('react').CSSProperties}>question</span><span style={{color: "var(--color-5c5c66)"} as import('react').CSSProperties}>→</span><span style={{padding: "9px 14px", borderRadius: "9999px", background: "color-mix(in srgb, var(--ac) 18%, transparent)", border: "1px solid color-mix(in srgb, var(--ac) 50%, transparent)"} as import('react').CSSProperties}>retrieve</span><span style={{color: "var(--color-5c5c66)"} as import('react').CSSProperties}>→</span><span style={{padding: "9px 14px", borderRadius: "9999px", border: "1px solid var(--color-rgba-255-255-255-18)"} as import('react').CSSProperties}>llm + context</span><span style={{color: "var(--color-5c5c66)"} as import('react').CSSProperties}>→</span><span style={{padding: "9px 14px", borderRadius: "9999px", background: "var(--ac)", color: "var(--ac-on)"} as import('react').CSSProperties}>answer + citations</span></div></div>
-</div>
-<div style={{display: "flex", flexDirection: "column", gap: "20px"} as import('react').CSSProperties} className="dc-row">
-<h2 id="rag-title" style={{margin: "0", fontSize: "clamp(32px, 3.2vw, 44px)", lineHeight: "1.05", fontWeight: "600", letterSpacing: "-0.03em"} as import('react').CSSProperties}>Answers grounded in <span className="it">what your business knows.</span></h2>
-<p style={{margin: "0", fontSize: "18px", lineHeight: "1.6", color: "var(--muted)"} as import('react').CSSProperties}>Retrieval-Augmented Generation looks up the most relevant passages from your documents and data, then asks the model to answer using that context. Answers cite sources and stay current as your content changes — no retraining required.</p>
-<ul style={{margin: "0", padding: "0", listStyle: "none", display: "flex", flexWrap: "wrap", gap: "8px", fontSize: "13px", fontWeight: "500"} as import('react').CSSProperties} className="dc-row"><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--neutral)"} as import('react').CSSProperties}>Document processing</li><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--neutral)"} as import('react').CSSProperties}>Semantic search</li><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--neutral)"} as import('react').CSSProperties}>Vector databases</li><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--neutral)"} as import('react').CSSProperties}>Retrieval tuning</li></ul>
-</div>
-</div>
-</section>
+<Section id="reliability" title="AI you can" accent="rely on." intro="AI makes mistakes. We design for that, so a wrong answer is caught before it reaches a customer.">
+  <Grid min={260}>{safeguards.map(([t, d]) => <Card key={t} title={t} tone="neutral">{d}</Card>)}</Grid>
+</Section>
 
-<section id="llm" aria-labelledby="llm-title" style={{background: "var(--neutral)", padding: "112px 0"} as import('react').CSSProperties} data-reveal="">
-<div style={{maxWidth: "1272px", margin: "0 auto", padding: "0 24px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(480px, 100%), 1fr))", gap: "48px 64px", alignItems: "center"} as import('react').CSSProperties} className="dc-grid">
-<div style={{display: "flex", flexDirection: "column", gap: "20px"} as import('react').CSSProperties} className="dc-row">
-<h2 id="llm-title" style={{margin: "0", fontSize: "clamp(32px, 3.2vw, 44px)", lineHeight: "1.05", fontWeight: "600", letterSpacing: "-0.03em"} as import('react').CSSProperties}>Make the software you already have <span className="it">smarter.</span></h2>
-<p style={{margin: "0", fontSize: "18px", lineHeight: "1.6", color: "var(--muted)"} as import('react').CSSProperties}>We add AI features — assistants, smart search, summaries, automated support, data extraction — to your existing product through your backend, so keys, data access and costs stay under your control. No rebuild.</p>
-<ul style={{margin: "0", padding: "0", listStyle: "none", display: "flex", flexWrap: "wrap", gap: "8px", fontSize: "13px", fontWeight: "500"} as import('react').CSSProperties} className="dc-row"><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--white)"} as import('react').CSSProperties}>LLM APIs</li><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--white)"} as import('react').CSSProperties}>AI-powered search</li><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--white)"} as import('react').CSSProperties}>Recommendations</li><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--white)"} as import('react').CSSProperties}>Existing DBs &amp; APIs</li></ul>
-</div>
-<div role="img" aria-label="Integration architecture: your existing app calls your backend, which adds an AI service layer connected to an LLM API and to your existing database and APIs." style={{background: "var(--ink)", color: "var(--white)", borderRadius: "28px", padding: "28px", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px", fontSize: "14px"} as import('react').CSSProperties} className="dc-grid">
-<div style={{gridColumn: "1 / -1", padding: "16px 18px", borderRadius: "18px", border: "1px solid var(--color-rgba-255-255-255-16)", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px"} as import('react').CSSProperties} className="dc-row"><span>Your existing app</span><span style={{padding: "5px 12px", borderRadius: "9999px", background: "var(--ac)", color: "var(--ac-on)", fontSize: "13px"} as import('react').CSSProperties}>+ AI assistant</span></div>
-<div style={{gridColumn: "1 / -1", padding: "16px 18px", borderRadius: "18px", border: "1px solid var(--color-rgba-255-255-255-16)"} as import('react').CSSProperties}>Your backend</div>
-<div style={{padding: "16px 18px", borderRadius: "18px", background: "color-mix(in srgb, var(--ac) 16%, transparent)", border: "1px solid color-mix(in srgb, var(--ac) 50%, transparent)"} as import('react').CSSProperties}>AI service layer<br /><span style={{fontSize: "13px", color: "var(--color-c9c9cf)"} as import('react').CSSProperties}>prompts · guardrails · logs</span></div>
-<div style={{padding: "16px 18px", borderRadius: "18px", border: "1px solid var(--color-rgba-255-255-255-16)"} as import('react').CSSProperties}>Your DB &amp; APIs<br /><span style={{fontSize: "13px", color: "var(--color-c9c9cf)"} as import('react').CSSProperties}>unchanged</span></div>
-<div style={{gridColumn: "1 / -1", padding: "12px 18px", borderRadius: "18px", border: "1px dashed var(--color-rgba-255-255-255-3)", color: "var(--color-c9c9cf)"} as import('react').CSSProperties}>LLM API provider</div>
-</div>
-</div>
-</section>
-
-<section id="fine-tuning" aria-labelledby="ft-title" style={{background: "var(--white)", padding: "112px 0"} as import('react').CSSProperties} data-reveal="">
-<div style={{maxWidth: "1272px", margin: "0 auto", padding: "0 24px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(480px, 100%), 1fr))", gap: "48px 64px", alignItems: "center"} as import('react').CSSProperties} className="dc-grid">
-<div role="img" aria-label="Decision flow: if prompting and RAG meet the quality bar, ship it. If not, and the gap is style, format or a narrow task, fine-tune and evaluate. Otherwise improve data and retrieval." style={{background: "var(--ink)", color: "var(--white)", borderRadius: "28px", padding: "28px", display: "flex", flexDirection: "column", gap: "12px", fontSize: "14px", lineHeight: "1.45"} as import('react').CSSProperties} className="dc-row">
-<div style={{padding: "16px 18px", borderRadius: "18px", border: "1px solid var(--color-rgba-255-255-255-16)"} as import('react').CSSProperties}>Do prompting + RAG meet the quality bar?</div>
-<div style={{display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px"} as import('react').CSSProperties} className="dc-grid">
-<div style={{padding: "16px 18px", borderRadius: "18px", background: "var(--color-rgba-74-222-128-12)", border: "1px solid var(--color-rgba-74-222-128-4)"} as import('react').CSSProperties}><span style={{color: "var(--color-4ade80)", fontWeight: "600"} as import('react').CSSProperties}>Yes →</span> ship it</div>
-<div style={{padding: "16px 18px", borderRadius: "18px", border: "1px solid var(--color-rgba-255-255-255-16)"} as import('react').CSSProperties}><span style={{color: "var(--color-a1a1aa)", fontWeight: "600"} as import('react').CSSProperties}>No →</span> is the gap style, format or a narrow task?</div>
-</div>
-<div style={{display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px"} as import('react').CSSProperties} className="dc-grid">
-<div style={{padding: "16px 18px", borderRadius: "18px", border: "1px solid var(--color-rgba-255-255-255-16)"} as import('react').CSSProperties}><span style={{color: "var(--color-a1a1aa)", fontWeight: "600"} as import('react').CSSProperties}>No →</span> improve data &amp; retrieval</div>
-<div style={{padding: "16px 18px", borderRadius: "18px", background: "color-mix(in srgb, var(--ac) 16%, transparent)", border: "1px solid color-mix(in srgb, var(--ac) 50%, transparent)"} as import('react').CSSProperties}><span style={{color: "var(--ac-dark)", fontWeight: "600"} as import('react').CSSProperties}>Yes →</span> fine-tune, then evaluate</div>
-</div>
-</div>
-<div style={{display: "flex", flexDirection: "column", gap: "20px"} as import('react').CSSProperties} className="dc-row">
-<h2 id="ft-title" style={{margin: "0", fontSize: "clamp(32px, 3.2vw, 44px)", lineHeight: "1.05", fontWeight: "600", letterSpacing: "-0.03em"} as import('react').CSSProperties}>Fine-tune only when it <span className="it">earns its place.</span></h2>
-<p style={{margin: "0", fontSize: "18px", lineHeight: "1.6", color: "var(--muted)"} as import('react').CSSProperties}>Fine-tuning adapts a model's behaviour — tone, format, domain vocabulary — using your examples. It's powerful for the right problem and unnecessary for many others. We start with prompt engineering and RAG, measure against an evaluation set, and fine-tune only where the results justify the cost.</p>
-<ul style={{margin: "0", padding: "0", listStyle: "none", display: "flex", flexWrap: "wrap", gap: "8px", fontSize: "13px", fontWeight: "500"} as import('react').CSSProperties} className="dc-row"><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--neutral)"} as import('react').CSSProperties}>Prompt engineering</li><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--neutral)"} as import('react').CSSProperties}>AI evaluation</li><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--neutral)"} as import('react').CSSProperties}>Model customization</li><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--neutral)"} as import('react').CSSProperties}>Model deployment</li></ul>
-</div>
-</div>
-</section>
-
-<section id="automation" aria-labelledby="auto-title" style={{background: "var(--black)", color: "var(--white)", padding: "112px 0"} as import('react').CSSProperties} data-reveal="">
-<div style={{maxWidth: "1272px", margin: "0 auto", padding: "0 24px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(480px, 100%), 1fr))", gap: "48px 64px", alignItems: "center"} as import('react').CSSProperties} className="dc-grid">
-<div style={{display: "flex", flexDirection: "column", gap: "20px"} as import('react').CSSProperties} className="dc-row">
-<h2 id="auto-title" style={{margin: "0", fontSize: "clamp(32px, 3.2vw, 44px)", lineHeight: "1.05", fontWeight: "600", letterSpacing: "-0.03em"} as import('react').CSSProperties}>Automate the routine. <span className="it" style={{color: "var(--ac-display)"} as import('react').CSSProperties}>Escalate the exceptions.</span></h2>
-<p style={{margin: "0", fontSize: "18px", lineHeight: "1.6", color: "var(--dark-muted)"} as import('react').CSSProperties}>Automate the repetitive tasks that drain your team’s time and energy. We connect the tools you already use to capture invoice details, sort requests and draft replies. Your team reviews exceptions and spends more time solving problems for customers.</p>
-<ul style={{margin: "0", padding: "0", listStyle: "none", display: "flex", flexWrap: "wrap", gap: "8px", fontSize: "13px", color: "var(--color-e4e4e7)"} as import('react').CSSProperties} className="dc-row"><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--color-rgba-255-255-255-08)"} as import('react').CSSProperties}>Document intake</li><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--color-rgba-255-255-255-08)"} as import('react').CSSProperties}>System integration</li><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--color-rgba-255-255-255-08)"} as import('react').CSSProperties}>Scheduled reports</li><li style={{padding: "6px 12px", borderRadius: "9999px", background: "var(--color-rgba-255-255-255-08)"} as import('react').CSSProperties}>Human review queues</li></ul>
-</div>
-<div role="img" aria-label="Automation flow: an invoice arrives, data is extracted and validated, then the system is updated; low-confidence items go to a human review queue." style={{background: "var(--dark)", border: "1px solid var(--color-rgba-255-255-255-08)", borderRadius: "28px", padding: "28px", display: "flex", flexDirection: "column", gap: "12px", fontSize: "14px"} as import('react').CSSProperties} className="dc-row">
-<div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px"} as import('react').CSSProperties} className="dc-row"><span style={{padding: "10px 14px", borderRadius: "9999px", border: "1px solid var(--color-rgba-255-255-255-18)"} as import('react').CSSProperties}>Invoice arrives</span><span style={{color: "var(--color-5c5c66)"} as import('react').CSSProperties}>→</span><span style={{padding: "10px 14px", borderRadius: "9999px", background: "color-mix(in srgb, var(--ac) 18%, transparent)", border: "1px solid color-mix(in srgb, var(--ac) 50%, transparent)"} as import('react').CSSProperties}>Extract</span><span style={{color: "var(--color-5c5c66)"} as import('react').CSSProperties}>→</span><span style={{padding: "10px 14px", borderRadius: "9999px", border: "1px solid var(--color-rgba-255-255-255-18)"} as import('react').CSSProperties}>Validate</span></div>
-<div style={{display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px"} as import('react').CSSProperties} className="dc-grid">
-<div style={{padding: "16px 18px", borderRadius: "18px", background: "var(--color-rgba-74-222-128-12)", border: "1px solid var(--color-rgba-74-222-128-4)"} as import('react').CSSProperties}><span style={{color: "var(--color-4ade80)", fontWeight: "600"} as import('react').CSSProperties}>Confident →</span><br />update ERP + notify</div>
-<div style={{padding: "16px 18px", borderRadius: "18px", border: "1px dashed var(--color-rgba-255-255-255-3)"} as import('react').CSSProperties}><span style={{color: "var(--color-fbbf77)", fontWeight: "600"} as import('react').CSSProperties}>Uncertain →</span><br />human review queue</div>
-</div>
-</div>
-</div>
-</section>
-
-<section aria-labelledby="rel-title" style={{background: "var(--neutral)", padding: "112px 0"} as import('react').CSSProperties} data-reveal="">
-<div style={{maxWidth: "1272px", margin: "0 auto", padding: "0 24px", display: "flex", flexDirection: "column", gap: "48px"} as import('react').CSSProperties} className="dc-row">
-<div style={{display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "16px"} as import('react').CSSProperties} className="dc-row">
-<h2 id="rel-title" style={{margin: "0", fontSize: "clamp(36px, 4.2vw, 60px)", lineHeight: "1.05", fontWeight: "600", letterSpacing: "-0.03em"} as import('react').CSSProperties}>AI you can <span className="it">depend on in production.</span></h2>
-</div>
-<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: "16px"} as import('react').CSSProperties} className="dc-grid">
-<div style={{padding: "28px", borderRadius: "28px", background: "var(--white)", display: "flex", flexDirection: "column", gap: "10px"} as import('react').CSSProperties} className="dc-row"><h3 style={{margin: "0", fontSize: "20px", fontWeight: "600", letterSpacing: "-0.02em"} as import('react').CSSProperties}>Evaluation</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "var(--muted)"} as import('react').CSSProperties}>Test sets built from real examples, so quality is measured, not guessed.</p></div>
-<div style={{padding: "28px", borderRadius: "28px", background: "var(--white)", display: "flex", flexDirection: "column", gap: "10px"} as import('react').CSSProperties} className="dc-row"><h3 style={{margin: "0", fontSize: "20px", fontWeight: "600", letterSpacing: "-0.02em"} as import('react').CSSProperties}>Guardrails</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "var(--muted)"} as import('react').CSSProperties}>Scoped permissions, input checks and output validation.</p></div>
-<div style={{padding: "28px", borderRadius: "28px", background: "var(--white)", display: "flex", flexDirection: "column", gap: "10px"} as import('react').CSSProperties} className="dc-row"><h3 style={{margin: "0", fontSize: "20px", fontWeight: "600", letterSpacing: "-0.02em"} as import('react').CSSProperties}>Human in the loop</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "var(--muted)"} as import('react').CSSProperties}>Approval steps where an error would be costly or hard to undo.</p></div>
-<div style={{padding: "28px", borderRadius: "28px", background: "var(--white)", display: "flex", flexDirection: "column", gap: "10px"} as import('react').CSSProperties} className="dc-row"><h3 style={{margin: "0", fontSize: "20px", fontWeight: "600", letterSpacing: "-0.02em"} as import('react').CSSProperties}>Cost monitoring</h3><p style={{margin: "0", fontSize: "15px", lineHeight: "1.6", color: "var(--muted)"} as import('react').CSSProperties}>Logs, usage and cost tracking after launch, so savings stay savings.</p></div>
-</div>
-</div>
-</section>
-
-<section aria-labelledby="cta-title" style={{background: "var(--white)", padding: "112px 0"} as import('react').CSSProperties} data-reveal="">
-<div style={{maxWidth: "1272px", margin: "0 auto", padding: "0 24px"} as import('react').CSSProperties}>
-<div style={{borderRadius: "28px", background: "var(--ac)", color: "var(--ac-on)", padding: "clamp(40px, 5vw, 64px)", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "28px"} as import('react').CSSProperties} className="dc-row">
-<div style={{display: "flex", flexDirection: "column", gap: "10px", maxWidth: "680px"} as import('react').CSSProperties} className="dc-row">
-<h2 id="cta-title" style={{margin: "0", fontSize: "clamp(30px, 3.4vw, 48px)", lineHeight: "1.02", fontWeight: "650", letterSpacing: "-0.045em"} as import('react').CSSProperties}>Which work could AI take <span className="it">off your plate?</span></h2>
-<p style={{margin: "0", fontSize: "18px", lineHeight: "1.6"} as import('react').CSSProperties}>Bring the process. We'll tell you what AI can realistically automate — and what it would take.</p>
-</div>
-<Link className="btn" href="/contact" style={{background: "var(--white)", color: "var(--ink)"} as import('react').CSSProperties}>Discuss Your Idea<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></Link>
-</div>
-</div>
-</section>
+<Closing title="Which work could AI take off your plate?" accent="Bring us the process." text="We will tell you what AI can realistically handle, what should stay with a person, and what it would take."/>
+<ServiceSchema services={aiServices} url="https://aisrtix.com/ai-solutions"/>
 </>; }

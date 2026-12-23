@@ -1,8 +1,8 @@
 export default function PageContent(){return <>
 <section aria-labelledby="page-title" style={{position: "relative", overflow: "hidden", backgroundColor: "var(--neutral)", backgroundImage: "linear-gradient(180deg, transparent 40%, var(--neutral) 100%), repeating-linear-gradient(90deg, var(--color-rgba-255-255-255-0) 0 92px, var(--color-rgba-255-255-255-3) 92px 184px), linear-gradient(90deg, var(--s1) 0%, var(--s2) 22%, var(--s3) 42%, var(--s4) 60%, var(--s5) 67%, var(--s6) 79%, var(--s7) 90%, var(--s1) 100%)", padding: "168px 0 72px"} as import('react').CSSProperties} data-reveal="">
 <div style={{maxWidth: "1272px", margin: "0 auto", padding: "0 24px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "22px"} as import('react').CSSProperties} className="dc-row">
-<h1 id="page-title" style={{margin: "0", maxWidth: "980px", fontSize: "clamp(44px, 5.4vw, 76px)", lineHeight: "0.98", fontWeight: "600", letterSpacing: "-0.03em", textWrap: "balance"} as import('react').CSSProperties}>Tell us what <span className="it" style={{color: "var(--ac-display)", fontSize: "1.1em"} as import('react').CSSProperties}>you're building.</span></h1>
-<p style={{margin: "0", maxWidth: "640px", fontSize: "clamp(17px, 1.5vw, 20.736px)", lineHeight: "1.45", color: "var(--muted)"} as import('react').CSSProperties}>An idea, a prototype that needs to go to production, or a process you want AI to take over — a few details are enough to start.</p>
+<h1 id="page-title" style={{margin: "0", maxWidth: "980px", fontSize: "clamp(44px, 5.4vw, 76px)", lineHeight: "0.98", fontWeight: "600", letterSpacing: "-0.03em", textWrap: "balance"} as import('react').CSSProperties}>Tell us what <span className="it" style={{color: "var(--ac-display)", fontSize: "1.1em"} as import('react').CSSProperties}>you need.</span></h1>
+<p style={{margin: "0", maxWidth: "640px", fontSize: "clamp(17px, 1.5vw, 20.736px)", lineHeight: "1.45", color: "var(--muted)"} as import('react').CSSProperties}>A new build, a project to fix or finish, or work you want AI to take over. A few lines are enough to start.</p>
 </div>
 </section>
 
@@ -13,9 +13,9 @@ export default function PageContent(){return <>
 <div style={{padding: "28px", borderRadius: "28px", background: "var(--white)", display: "flex", flexDirection: "column", gap: "20px"} as import('react').CSSProperties} className="dc-row">
 <h2 style={{margin: "0", fontSize: "22px", fontWeight: "600", letterSpacing: "-0.02em"} as import('react').CSSProperties}>What happens next</h2>
 <ol style={{margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "18px"} as import('react').CSSProperties} className="dc-row">
-<li style={{display: "flex", gap: "14px"} as import('react').CSSProperties} className="dc-row"><span style={{flex: "none", display: "inline-flex", width: "32px", height: "32px", borderRadius: "50%", background: "var(--ac)", color: "var(--ac-on)", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>1</span><div style={{display: "flex", flexDirection: "column", gap: "4px"} as import('react').CSSProperties} className="dc-row"><strong style={{fontSize: "16px"} as import('react').CSSProperties}>We review your inquiry</strong><span style={{fontSize: "15px", lineHeight: "1.55", color: "var(--muted)"} as import('react').CSSProperties}>and reply with any questions.</span></div></li>
-<li style={{display: "flex", gap: "14px"} as import('react').CSSProperties} className="dc-row"><span style={{flex: "none", display: "inline-flex", width: "32px", height: "32px", borderRadius: "50%", background: "var(--ac)", color: "var(--ac-on)", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>2</span><div style={{display: "flex", flexDirection: "column", gap: "4px"} as import('react').CSSProperties} className="dc-row"><strong style={{fontSize: "16px"} as import('react').CSSProperties}>Discovery call</strong><span style={{fontSize: "15px", lineHeight: "1.55", color: "var(--muted)"} as import('react').CSSProperties}>We learn your goals, systems and constraints.</span></div></li>
-<li style={{display: "flex", gap: "14px"} as import('react').CSSProperties} className="dc-row"><span style={{flex: "none", display: "inline-flex", width: "32px", height: "32px", borderRadius: "50%", background: "var(--ac)", color: "var(--ac-on)", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>3</span><div style={{display: "flex", flexDirection: "column", gap: "4px"} as import('react').CSSProperties} className="dc-row"><strong style={{fontSize: "16px"} as import('react').CSSProperties}>Written proposal</strong><span style={{fontSize: "15px", lineHeight: "1.55", color: "var(--muted)"} as import('react').CSSProperties}>Approach, scope, milestones and estimate.</span></div></li>
+<li style={{display: "flex", gap: "14px"} as import('react').CSSProperties} className="dc-row"><span style={{flex: "none", display: "inline-flex", width: "32px", height: "32px", borderRadius: "50%", background: "var(--ac)", color: "var(--ac-on)", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>1</span><div style={{display: "flex", flexDirection: "column", gap: "4px"} as import('react').CSSProperties} className="dc-row"><strong style={{fontSize: "16px"} as import('react').CSSProperties}>We read your message</strong><span style={{fontSize: "15px", lineHeight: "1.55", color: "var(--muted)"} as import('react').CSSProperties}>and reply by email with questions or a suggested next step.</span></div></li>
+<li style={{display: "flex", gap: "14px"} as import('react').CSSProperties} className="dc-row"><span style={{flex: "none", display: "inline-flex", width: "32px", height: "32px", borderRadius: "50%", background: "var(--ac)", color: "var(--ac-on)", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>2</span><div style={{display: "flex", flexDirection: "column", gap: "4px"} as import('react').CSSProperties} className="dc-row"><strong style={{fontSize: "16px"} as import('react').CSSProperties}>Discovery call</strong><span style={{fontSize: "15px", lineHeight: "1.55", color: "var(--muted)"} as import('react').CSSProperties}>A short call about the problem and the tools you use.</span></div></li>
+<li style={{display: "flex", gap: "14px"} as import('react').CSSProperties} className="dc-row"><span style={{flex: "none", display: "inline-flex", width: "32px", height: "32px", borderRadius: "50%", background: "var(--ac)", color: "var(--ac-on)", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>3</span><div style={{display: "flex", flexDirection: "column", gap: "4px"} as import('react').CSSProperties} className="dc-row"><strong style={{fontSize: "16px"} as import('react').CSSProperties}>A written plan</strong><span style={{fontSize: "15px", lineHeight: "1.55", color: "var(--muted)"} as import('react').CSSProperties}>Scope, first milestone and a fixed price for the first stage.</span></div></li>
 </ol>
 </div>
 <a id="schedule" href="mailto:hello@aisrtix.com" dir="ltr">hello@aisrtix.com</a></aside>
@@ -42,18 +42,18 @@ export default function PageContent(){return <>
 </div>
 </div>
 <div style={{display: "flex", flexDirection: "column", gap: "8px"} as import('react').CSSProperties} className="dc-row">
-<label htmlFor="f-company" style={{fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>Company name <span style={{fontWeight: "400", color: "var(--muted)"} as import('react').CSSProperties}>(optional)</span></label>
-<input name="company" id="f-company" className="input" type="text" autoComplete="organization" defaultValue="" />
+<label htmlFor="f-tools" style={{fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>Current tools <span style={{fontWeight: "400", color: "var(--muted)"} as import('react').CSSProperties}>(optional)</span></label>
+<input name="tools" id="f-tools" className="input" type="text" defaultValue="" placeholder="e.g. WordPress, HubSpot, Google Sheets, WhatsApp" />
 </div>
 <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: "22px"} as import('react').CSSProperties} className="dc-grid">
 <div style={{display: "flex", flexDirection: "column", gap: "8px"} as import('react').CSSProperties} className="dc-row">
-<label htmlFor="f-service" style={{fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>Service required *</label>
+<label htmlFor="f-service" style={{fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>What do you need? *</label>
 <select name="service" id="f-service" className="input" required defaultValue="" aria-invalid="false">
-<option value="">Select a service</option>
-<option value="production">Vibe to Production</option>
-<option value="ai">AI Integration &amp; Automation</option>
-<option value="software">Custom Software (web / mobile)</option>
-<option value="cloud">Cloud &amp; DevOps</option>
+<option value="">Select one</option>
+<option value="new-build">A new build</option>
+<option value="fix">Fix or finish an existing project</option>
+<option value="ai">An AI agent or automation</option>
+<option value="support">Ongoing support</option>
 <option value="unsure">Not sure yet</option>
 </select>
 
@@ -72,8 +72,8 @@ export default function PageContent(){return <>
 </div>
 </div>
 <div style={{display: "flex", flexDirection: "column", gap: "8px"} as import('react').CSSProperties} className="dc-row">
-<label htmlFor="f-desc" style={{fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>Project description *</label>
-<textarea name="message" required id="f-desc" className="input" minLength={20} defaultValue="" aria-invalid="false" placeholder="What do you want to build, automate or take to production? Mention any existing systems involved."></textarea>
+<label htmlFor="f-desc" style={{fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>Message *</label>
+<textarea name="message" required id="f-desc" className="input" minLength={20} defaultValue="" aria-invalid="false" placeholder="What is the problem, and what would a good result look like?"></textarea>
 <div style={{display: "flex", justifyContent: "space-between", gap: "12px"} as import('react').CSSProperties} className="dc-row">
 
 <span id="f-desc-hint" style={{marginLeft: "auto", fontSize: "13px", color: "var(--muted)"} as import('react').CSSProperties}></span>

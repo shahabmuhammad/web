@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next';
 
-const pages = ['/', '/services', '/services/product', '/services/scale', '/services/ai', '/services/mobile', '/services/web', '/ai-solutions', '/work', '/how-we-work', '/about', '/contact'];
+const pages = ['/', '/services', '/ai-solutions', '/work', '/how-we-work', '/about', '/contact'];
 const nextConfig: NextConfig = {
   experimental: {globalNotFound: true},
   async redirects() {
@@ -12,7 +12,13 @@ const nextConfig: NextConfig = {
         { source: `/ar${file}`, destination: route, permanent: true },
       ];
     });
+    // The old service detail pages were folded into /services and /ai-solutions.
+    const moved = [
+      ['/services/product', '/services#web-apps'], ['/services/web', '/services#websites'],
+      ['/services/scale', '/services#rescue'], ['/services/mobile', '/services#also'], ['/services/ai', '/ai-solutions'],
+    ].flatMap(([from, to]) => [from, `${from}.html`, `/ar${from}.html`].map((source) => ({ source, destination: to, permanent: true })));
     return [
+      ...moved,
       ...html,
       { source: '/ar', destination: '/', permanent: true },
       { source: '/ar/:path*', destination: '/:path*', permanent: true },
