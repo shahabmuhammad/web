@@ -82,12 +82,26 @@ function shape(scene:number,u:number,answerWidth:number):Shape{
   return {outline:WINDOW,fill:1,dot:[-184,-158],boxes:[bar(0,-146,50),[-218,-126,436,0,0],bar(2,74,132),bar(1,-36,88)]};
 }
 
+// Work that comes out the same on every frame is done once.
+let answerWidth=0;
+const paths=new Map<Point[],Path2D>();
+function trace(points:Point[],keep:boolean){
+  let path=paths.get(points);
+  if(!path){
+    path=new Path2D();
+    for(const [x,y] of points)path.lineTo(x,y);
+    path.closePath();
+    if(keep)paths.set(points,path);
+  }
+  return path;
+}
+
 export function draw(c:CanvasRenderingContext2D,time:number){
   const scene=Math.floor(time/SCENE)%COUNT,u=time%SCENE;
-  c.font=font(34,700);
-  const width=c.measureText(WORDS.answer).width;
+  if(!answerWidth){c.font=font(34,700);answerWidth=c.measureText(WORDS.answer).width}
+  const width=answerWidth,morphing=u<MORPH&&time>=SCENE;
   let now=shape(scene,u,width),under=scene===2;
-  if(u<MORPH&&time>=SCENE){
+  if(morphing){
     const from=shape((scene+COUNT-1)%COUNT,SCENE,width),p=ease(u/MORPH);
     now={outline:now.outline.map((v,i)=>blend(from.outline[i],v,p)),boxes:now.boxes.map((v,i)=>blend(from.boxes[i],v,p)),
       dot:blend(from.dot,now.dot,p),fill:mix(from.fill,now.fill,p)};
@@ -95,9 +109,9 @@ export function draw(c:CanvasRenderingContext2D,time:number){
   }
   c.save();
   c.lineJoin=c.lineCap='round';c.lineWidth=LINE;
-  c.beginPath();now.outline.forEach(([x,y])=>c.lineTo(x,y));c.closePath();
-  if(now.fill>0){c.globalAlpha=now.fill;c.fillStyle=PAPER;c.fill();c.globalAlpha=1}
-  c.strokeStyle=INK;c.stroke();
+  const path=trace(now.outline,!morphing);
+  if(now.fill>0){c.globalAlpha=now.fill;c.fillStyle=PAPER;c.fill(path);c.globalAlpha=1}
+  c.strokeStyle=INK;c.stroke(path);
   const dot=()=>{c.beginPath();c.arc(now.dot[0],now.dot[1],15,0,Math.PI*2);c.fillStyle=RED;c.fill()};
   if(under)dot(); // in the workflow the dot passes behind the cards
   for(const [x,y,w,h,hot] of now.boxes){
@@ -156,7 +170,7 @@ export function draw(c:CanvasRenderingContext2D,time:number){
 /** Runs the animation on a canvas. */
 export function run(canvas:HTMLCanvasElement){
   const c=canvas.getContext('2d');
-  let time=FIRST,last=0,frame=0,playing=true,visible=true;
+  let time=FIRST,last=0,frame=0,timer=0,playing=true,visible=true,ready=document.readyState==='complete';
   const paint=()=>{
     const width=Math.min(1400,Math.round(canvas.clientWidth*devicePixelRatio)),height=Math.round(width*.8);
     if(!c||!width)return;
@@ -171,14 +185,17 @@ export function run(canvas:HTMLCanvasElement){
   };
   const sync=()=>{
     cancelAnimationFrame(frame);
-    if(playing&&visible){last=performance.now();frame=requestAnimationFrame(tick)}else paint();
+    if(playing&&visible&&ready){last=performance.now();frame=requestAnimationFrame(tick)}else paint();
   };
   const resize=new ResizeObserver(paint);resize.observe(canvas);
   // Changes can arrive together, so only the last one says whether the canvas is in view now.
   const watch=new IntersectionObserver(entries=>{visible=entries[entries.length-1].isIntersecting;sync()});watch.observe(canvas);
+  // The first picture shows at once. It starts to move after the page has loaded, so it never slows the loading.
+  const begin=()=>{timer=window.setTimeout(()=>{ready=true;sync()},1000)};
+  if(!ready)addEventListener('load',begin,{once:true});
   return {
     play(on:boolean){playing=on;sync()},
     still(){playing=false;time=SCENE*2-.5;sync()}, // the finished chat answer
-    stop(){cancelAnimationFrame(frame);resize.disconnect();watch.disconnect()},
+    stop(){cancelAnimationFrame(frame);clearTimeout(timer);removeEventListener('load',begin);resize.disconnect();watch.disconnect()},
   };
 }

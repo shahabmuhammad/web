@@ -1,4 +1,5 @@
 ﻿import Link from 'next/link';
+import Headline from './Headline';
 import HeroFlow from './HeroFlow';
 import s from './HomeStudio.module.css';
 import { CTA_LABEL } from './blocks';
@@ -10,13 +11,15 @@ const paths: [string, string, string, string, [string, string][]][] = [
   [['AI chat assistants','/ai-solutions#chat-assistants'],['Workflow automation','/ai-solutions#workflow-automation'],['AI sales and CRM agents','/ai-solutions#sales-agents']]],
 ];
 
+const projects=[['Water Me Right','/images/project-water-me-right'],['StatClash','/images/project-statclash']];
+
 export default function Studio(){
  const arrow=<span aria-hidden="true">↗</span>;
  return <div className={s.studio}>
   <div className={s.wrap}>
     <div className={s.hero}>
       <div>
-        <h1 id="hero-title">Software that<br/>works with<br/>your tools<b>.</b></h1>
+        <Headline/>
         <p>We build web apps and AI agents that connect to the systems your business already uses. After launch, we stay to keep them running.</p>
         <div className={s.links}><Link href="/contact">{CTA_LABEL} {arrow}</Link><Link href="#paths">See what we build {arrow}</Link></div>
       </div>
@@ -32,7 +35,7 @@ export default function Studio(){
     </div>
     <div id="work" className={s.work}>
       <h2>Selected projects</h2>
-      <div className={s.photos}>{['Water Me Right','StatClash'].map((name,i)=><Link href="/work" key={name}><img src={'/images/project-'+(i?'statclash':'water-me-right')+'.jpg'} alt={name+' project screenshot'}/>{name} {arrow}</Link>)}</div>
+      <div className={s.photos}>{projects.map(([name,file])=><Link href="/work" key={name}><img src={`${file}-800.webp`} srcSet={`${file}-480.webp 480w, ${file}-800.webp 800w, ${file}-1248.webp 1248w`} sizes="(max-width:800px) 90vw, 44vw" width={1248} height={832} loading="lazy" decoding="async" alt={name+' project screenshot'}/>{name} {arrow}</Link>)}</div>
     </div>
   </div>
  </div>
