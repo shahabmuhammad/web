@@ -30,35 +30,6 @@ export default function SiteEffects(){
     const categoryOf=(button:HTMLButtonElement)=>{const declared=button.dataset.filter||button.dataset.category||'';if(declared)return declared.toLowerCase();const label=(button.textContent||'').toLowerCase();if(/all/.test(label))return'all';if(/ai/.test(label))return'ai';if(/web/.test(label))return'web';if(/mobile/.test(label))return'mobile';return(['all','ai','web','mobile','cloud'][filters.indexOf(button)]||'cloud');};
     const applyFilter=(selected:string,active:HTMLButtonElement)=>{filters.forEach(button=>{const on=button===active;button.classList.toggle('is-on',on);button.setAttribute('aria-pressed',String(on));});let visible=0;cards.forEach(card=>{card.hidden=selected!=='all'&&(card.dataset.category||'').toLowerCase()!==selected;if(!card.hidden)visible++;});if(count)count.textContent=`Showing ${visible} ${visible===1?'project':'projects'}`;};
     filters.forEach(button=>listen(button,'click',()=>applyFilter(categoryOf(button),button)));const initial=filters.find(button=>button.getAttribute('aria-pressed')==='true')||filters[0];if(initial&&cards.length)applyFilter(categoryOf(initial),initial);
-    const form=q<HTMLFormElement>('form'), draft=q<HTMLElement>('#draft');
-    if(form && draft){
-      const preview=draft.querySelector('textarea')!,status=draft.querySelector('p')!;
-      listen(form,'input',()=>{draft.hidden=true});
-      listen(form,'submit',event=>{
-        event.preventDefault();
-        const description=form.querySelector<HTMLTextAreaElement>('[name=message]')!;
-        if(description.value.trim().length<20){
-          description.setCustomValidity('Please enter at least 20 characters.');
-          description.reportValidity();
-          listen(description,'input',()=>description.setCustomValidity(''),{once:true});
-          return;
-        }
-        const data=new FormData(form);
-        const lines=Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[id],select[id]')).map(field=>
-          (field.labels?.[0]?.textContent||field.name)+' — '+(field instanceof HTMLSelectElement?field.selectedOptions[0].text:field.value)
-        );
-        if(data.has('nda')) lines.push('NDA required');
-        preview.value=[...lines,'',description.value].join('\n');
-        draft.querySelector('a')!.href='mailto:hello@aisrtix.com?subject=Project%20enquiry&body='+encodeURIComponent(preview.value);
-        draft.hidden=false;
-        status.textContent='Draft ready. No email has been sent.';
-        preview.focus();
-      });
-      listen(draft.querySelector('button')!,'click',async ()=>{
-        try{await navigator.clipboard.writeText(preview.value);status.textContent='Brief copied.'}
-        catch{preview.select();status.textContent='Copy the selected text.'}
-      });
-    }
     const select=q<HTMLSelectElement>('#currency'); const storageKey='aisrtix-currency'; const allowed=['USD','EUR','GBP','AED','SAR','PKR'];
     let currency=''; try{currency=localStorage.getItem(storageKey)||'';}catch{}
     if(!allowed.includes(currency)){const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'';currency=zone==='Asia/Dubai'?'AED':zone==='Asia/Riyadh'?'SAR':zone==='Europe/London'?'GBP':zone.startsWith('Europe/')?'EUR':zone==='Asia/Karachi'?'PKR':'USD';}
