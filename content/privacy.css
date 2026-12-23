@@ -1,0 +1,9 @@
+.privacy section:not(.hero){padding-block:clamp(36px,4vw,60px)}
+.privacy h2{font-size:clamp(28px,2.8vw,40px);margin:0}
+.privacy section:not(.hero)>div{max-width:68ch;font-size:17px;line-height:1.65}
+.privacy section:not(.hero)>div>:first-child{margin-top:0}
+.privacy section:not(.hero)>div>:last-child{margin-bottom:0}
+.privacy ul{padding-inline-start:20px}
+.privacy li{padding:4px 0}
+.privacy a{overflow-wrap:anywhere;text-underline-offset:4px}
+.privacy .updated{font-size:15px;margin-bottom:0}
