@@ -17,7 +17,7 @@ export default function Studio(){
   <div className={s.wrap}>
     <div className={s.hero}>
       <div>
-        <h1 id="hero-title">From first<br/>prototype<br/>to launch<b>.</b></h1>
+        <h1 id="hero-title">From<br/>prototype<br/>to launch<b>.</b></h1>
         <p>We build web and mobile products, connect AI to the tools you use, and keep your software running in the cloud.</p>
         <div className={s.links}><Link href={path('contact')}>Start a project {arrow}</Link><Link href={path('work')}>Explore our work {arrow}</Link></div>
       </div>
