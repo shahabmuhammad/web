@@ -7,7 +7,7 @@ npm i
 npm run dev
 ```
 
-The static bilingual pages in `../site` are the content source. Run `npm run import` after updating them; `prebuild` runs the importer automatically. It generates page components and metadata in `content/`, copies the stylesheet to `app/globals.css`, and copies static assets to `public/`.
+The static English pages in `../site` are the content source. Run `npm run import` after updating them; `prebuild` runs the importer automatically. It generates page components and metadata in `content/`, copies the stylesheet to `app/globals.css`, and copies static assets to `public/`.
 
 ## Deploy
 
