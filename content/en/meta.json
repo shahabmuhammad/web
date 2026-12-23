@@ -137,6 +137,29 @@
       "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
     ]
   },
+  "privacy": {
+    "title": "Privacy — Aisrtix",
+    "description": "What the Aisrtix website collects, where it goes, how long it is kept and how to ask about your details.",
+    "og": {
+      "title": "Privacy — Aisrtix",
+      "description": "What the Aisrtix website collects, where it goes, how long it is kept and how to ask about your details.",
+      "type": "website"
+    },
+    "canonical": "https://aisrtix.com/privacy",
+    "hreflang": [
+      {
+        "lang": "en",
+        "href": "https://aisrtix.com/privacy"
+      },
+      {
+        "lang": "x-default",
+        "href": "https://aisrtix.com/privacy"
+      }
+    ],
+    "jsonLd": [
+      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
+    ]
+  },
   "services": {
     "title": "Custom Web App Development, Integrations & Website Maintenance — Aisrtix",
     "description": "Custom web app, SaaS and MVP development, CRM and API integration, fixing or finishing existing web apps, portals, business websites and ongoing maintenance.",
