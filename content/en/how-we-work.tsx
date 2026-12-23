@@ -4,11 +4,9 @@ import '../method.css';
 
 export default function PageContent(){return <div className="method">
 <section data-reveal="" className="hero compact ruled">
-<p className="eyebrow">HOW WE WORK / CLEAR BEFORE CLEVER</p><h1>Small commitments.<br /><em>Visible progress.</em></h1>
+<h1>Small commitments.<br /><em>Visible progress.</em></h1>
 <p>You know who is doing the work, what the next decision is and what it costs to continue.</p></section>
-<section data-reveal="" className="ruled process">
-<aside className="side-panel">
-<p className="section-no">§01 / FIVE STEPS</p></aside><div>
+<section data-reveal="" className="ruled process" aria-label="Five steps"><div>
 <ol className="steps timeline">
 <li><b>01</b><strong>Discovery week</strong>
 <p>Understand users, constraints and risk. The output is a written scope and decision log.</p></li>
@@ -22,9 +20,7 @@ export default function PageContent(){return <div className="method">
 <p>Keep system context with the builders who shipped it.</p></li></ol>
 <p className="guarantee">First week risk-free: if discovery does not give you a useful plan, stop there. We waive the discovery fee.</p></div></section>
 <section data-reveal="" className="ruled pricing">
-<aside className="side-panel">
-<p className="section-no">§02 / ENGAGEMENTS</p></aside><div>
-<h2>Choose the shape<br />that fits the risk.</h2>
+<h2>Choose the shape<br />that fits the risk.</h2><div>
 <label className="currency-label" htmlFor="currency">Display currency <select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option><option>SAR</option><option>PKR</option></select></label><div className="price-lines">
 <p><span>Discovery · fixed, 1 week</span><span dir="ltr" data-price="discovery">{formatPrice(PRICES.discovery, "USD")}</span></p>
 <p><span>Product MVP · from</span><span dir="ltr" data-price="mvp">{formatPrice(PRICES.mvp, "USD")}</span></p>
@@ -34,9 +30,7 @@ export default function PageContent(){return <div className="method">
 <p><span>Advisory · per hour, from</span><span dir="ltr" data-price="hourly">{formatPrice(PRICES.hourly, "USD")}</span></p></div>
 <p>Invoices follow agreed milestones. Currency and payment method are set in the proposal.</p></div></section>
 <section data-reveal="" className="ruled faq">
-<aside className="side-panel">
-<p className="section-no">§03 / FAQ</p></aside><div>
-<h2>Delivery, risk<br />and ownership.</h2>
+<h2>Delivery, risk<br />and ownership.</h2><div>
 <details><summary>What is included in the discovery week?</summary>
 <p>Interviews with the decision makers, a review of relevant code or data, a written scope, risks and a fixed quote for the next phase.</p></details>
 <details><summary>Can we stop after discovery?</summary>
