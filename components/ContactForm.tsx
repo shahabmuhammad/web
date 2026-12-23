@@ -113,6 +113,7 @@ export default function ContactForm(){
 </div>}
 <div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px", paddingTop: "4px"}} className="dc-row">
 <button type="submit" className="btn btn-red" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send request'}</button>
+<p className="form-privacy">How we handle your details: <a href="/privacy" target="_blank" rel="noopener">privacy page (opens in a new tab)</a></p>
 </div>
 </form>;
 }
