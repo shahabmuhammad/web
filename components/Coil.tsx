@@ -2,7 +2,7 @@
 import {useRef,useEffect} from 'react';
 import s from './HomeStudio.module.css';
 
-export default function Coil({ar}:{ar:boolean}){
+export default function Coil(){
   const ref=useRef<HTMLCanvasElement>(null);
   useEffect(()=>{
     const el=ref.current!, c=el.getContext('2d');
@@ -49,6 +49,6 @@ export default function Coil({ar}:{ar:boolean}){
     el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);el.addEventListener('lostpointercapture',up);el.addEventListener('keydown',key);
     return ()=>{ro.disconnect();el.removeEventListener('pointerdown',down);el.removeEventListener('pointermove',move);el.removeEventListener('lostpointercapture',up);el.removeEventListener('keydown',key)}
   },[]);
-  return <figure className={s.figure}><canvas ref={ref} tabIndex={0} role="img" aria-label={ar?'مجسم حلقي ثلاثي الأبعاد. اسحب أو استخدم الأسهم للتدوير':'3D loop. Drag or use arrow keys to rotate'}/><figcaption><span dir="ltr">FIG. 01 / HELIX</span><span>{ar?'اسحب للتدوير':'Drag to rotate'} ↔</span></figcaption></figure>
+  return <figure className={s.figure}><canvas ref={ref} tabIndex={0} role="img" aria-label="3D loop. Drag or use arrow keys to rotate"/><figcaption><span dir="ltr">FIG. 01 / HELIX</span><span>Drag to rotate ↔</span></figcaption></figure>
 }
 

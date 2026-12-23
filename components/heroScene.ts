@@ -6,20 +6,12 @@ const INK='#18231f',RED='#ef4924',WORD='#cf3a14',PAPER='#fffdf8',LINE=6.5;
 const SCENE=6.6,MORPH=1.4,COUNT=4,FIRST=MORPH;
 
 const WORDS={
-  en:{
-    learn:['We teach AI','your business'],topics:['Services','Price list','Past emails','Team know-how'],
-    chat:'It answers your customers',ask:'Do you ship to Perth?',answer:'Yes, in three days.',
-    flow:['It runs your','workflow'],steps:['New order','Check stock','Send invoice','Update CRM'],
-    build:['We build it into your','website, app or CRM'],
-  },
-  ar:{
-    learn:['نعلّم الذكاء','الاصطناعي عملك'],topics:['الخدمات','قائمة الأسعار','رسائل سابقة','خبرة الفريق'],
-    chat:'يجيب عن أسئلة عملائك',ask:'هل تشحنون إلى دبي؟',answer:'نعم، خلال ثلاثة أيام.',
-    flow:['يدير','سير عملك'],steps:['طلب جديد','فحص المخزون','إرسال الفاتورة','تحديث السجل'],
-    build:['ندمجه في موقعك','أو تطبيقك أو نظامك'],
-  },
+  learn:['We teach AI','your business'],topics:['Services','Price list','Past emails','Team know-how'],
+  chat:'It answers your customers',ask:'Do you ship to Perth?',answer:'Yes, in three days.',
+  flow:['It runs your','workflow'],steps:['New order','Check stock','Send invoice','Update CRM'],
+  build:['We build it into your','website, app or CRM'],
 };
-const font=(size:number,weight:number,ar:boolean)=>`${weight} ${size}px ${ar?"'IBM Plex Sans Arabic',":''}Arial,sans-serif`;
+const font=(size:number,weight:number)=>`${weight} ${size}px Arial,sans-serif`;
 
 type Point=[number,number];
 type Box=[x:number,y:number,w:number,h:number,hot:number]; // from the left edge, centred vertically
@@ -90,11 +82,10 @@ function shape(scene:number,u:number,answerWidth:number):Shape{
   return {outline:WINDOW,fill:1,dot:[-184,-158],boxes:[bar(0,-146,50),[-218,-126,436,0,0],bar(2,74,132),bar(1,-36,88)]};
 }
 
-export function draw(c:CanvasRenderingContext2D,time:number,ar=false){
-  const words=ar?WORDS.ar:WORDS.en,m=ar?-1:1; // Arabic is mirrored, but its words are not
+export function draw(c:CanvasRenderingContext2D,time:number){
   const scene=Math.floor(time/SCENE)%COUNT,u=time%SCENE;
-  c.font=font(34,700,ar);
-  const width=c.measureText(words.answer).width;
+  c.font=font(34,700);
+  const width=c.measureText(WORDS.answer).width;
   let now=shape(scene,u,width),under=scene===2;
   if(u<MORPH&&time>=SCENE){
     const from=shape((scene+COUNT-1)%COUNT,SCENE,width),p=ease(u/MORPH);
@@ -104,15 +95,15 @@ export function draw(c:CanvasRenderingContext2D,time:number,ar=false){
   }
   c.save();
   c.lineJoin=c.lineCap='round';c.lineWidth=LINE;
-  c.beginPath();now.outline.forEach(([x,y])=>c.lineTo(m*x,y));c.closePath();
+  c.beginPath();now.outline.forEach(([x,y])=>c.lineTo(x,y));c.closePath();
   if(now.fill>0){c.globalAlpha=now.fill;c.fillStyle=PAPER;c.fill();c.globalAlpha=1}
   c.strokeStyle=INK;c.stroke();
-  const dot=()=>{c.beginPath();c.arc(m*now.dot[0],now.dot[1],15,0,Math.PI*2);c.fillStyle=RED;c.fill()};
+  const dot=()=>{c.beginPath();c.arc(now.dot[0],now.dot[1],15,0,Math.PI*2);c.fillStyle=RED;c.fill()};
   if(under)dot(); // in the workflow the dot passes behind the cards
   for(const [x,y,w,h,hot] of now.boxes){
     if(w<1)continue;
-    if(h<1){c.beginPath();c.moveTo(m*x,y);c.lineTo(m*(x+w),y);c.strokeStyle=hot>.5?RED:INK;c.stroke();continue}
-    c.beginPath();c.roundRect(ar?-x-w:x,y-h/2,w,h,Math.min(10,h/2));
+    if(h<1){c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);c.strokeStyle=hot>.5?RED:INK;c.stroke();continue}
+    c.beginPath();c.roundRect(x,y-h/2,w,h,Math.min(10,h/2));
     c.fillStyle=PAPER;c.fill();c.strokeStyle=INK;c.stroke();
     if(hot>0){c.globalAlpha=hot;c.fillStyle=c.strokeStyle=RED;c.fill();c.stroke();c.globalAlpha=1}
   }
@@ -120,50 +111,50 @@ export function draw(c:CanvasRenderingContext2D,time:number,ar=false){
 
   // Words arrive once the drawing has settled and leave just before it changes.
   const leave=1-step(u,SCENE-.4,SCENE),first=time<SCENE;
-  c.direction=ar?'rtl':'ltr';c.textBaseline='middle';
+  c.direction='ltr';c.textBaseline='middle';
   const say=(text:string,x:number,y:number,size:number,weight:number,color:string,alpha:number,centre=false)=>{
     if(alpha<=0)return;
-    c.globalAlpha=alpha*leave;c.font=font(size,weight,ar);c.textAlign=centre?'center':'start';
-    c.fillStyle=color;c.fillText(text,m*x,y);c.globalAlpha=1;
+    c.globalAlpha=alpha*leave;c.font=font(size,weight);c.textAlign=centre?'center':'start';
+    c.fillStyle=color;c.fillText(text,x,y);c.globalAlpha=1;
   };
   // Shows only the part of a word that has been reached so far.
   const reveal=(x:number,y:number,reach:number,paint:()=>void)=>{
     if(reach<=0)return;
-    c.save();c.beginPath();c.rect(ar?-x-reach:x,y-30,reach,60);c.clip();paint();c.restore();
+    c.save();c.beginPath();c.rect(x,y-30,reach,60);c.clip();paint();c.restore();
   };
   const title=first?1:step(u,MORPH-.4,MORPH+.1);
   if(scene===0){
-    words.learn.forEach((text,i)=>say(text,-122,-145+i*37,31,700,INK,title));
-    words.topics.forEach((text,i)=>{
+    WORDS.learn.forEach((text,i)=>say(text,-122,-145+i*37,31,700,INK,title));
+    WORDS.topics.forEach((text,i)=>{
       const seen=first?1:step(u,MORPH-.2+i*.1,MORPH+.3+i*.1),y=ROWS[i];
       say(text,-84,y,28,400,INK,seen);
       const all=c.measureText(text).width+6,x=-86;
       reveal(x,y,all*learned(u,i),()=>{
-        c.fillStyle=PAPER;c.fillRect(ar?-x-all:x,y-22,all,44);
+        c.fillStyle=PAPER;c.fillRect(x,y-22,all,44);
         say(text,-84,y,28,400,WORD,seen);
       });
     });
   }
   if(scene===1){
-    say(words.chat,-198,-114,32,700,INK,title);
-    say(words.ask,-198,-42,31,400,INK,step(u,1.8,2.2));
+    say(WORDS.chat,-198,-114,32,700,INK,title);
+    say(WORDS.ask,-198,-42,31,400,INK,step(u,1.8,2.2));
     const all=width+4;
-    reveal(ANSWER[0]-10,ANSWER[1],all*answered(u),()=>say(words.answer,ANSWER[0]-8,ANSWER[1],34,700,WORD,1));
+    reveal(ANSWER[0]-10,ANSWER[1],all*answered(u),()=>say(WORDS.answer,ANSWER[0]-8,ANSWER[1],34,700,WORD,1));
   }
   if(scene===2){
-    words.flow.forEach((text,i)=>say(text,0,-17+i*34,28,700,INK,title,true));
-    words.steps.forEach((text,i)=>{
+    WORDS.flow.forEach((text,i)=>say(text,0,-17+i*34,28,700,INK,title,true));
+    WORDS.steps.forEach((text,i)=>{
       const [x,y]=CARDS[i],done=ran(u,i);
       say(text,x,y+1,26,700,INK,title*(1-done),true);
       say(text,x,y+1,26,700,'#fff',title*done,true);
     });
   }
-  if(scene===3)words.build.forEach((text,i)=>say(text,-186,-84+i*39,33,700,INK,title));
+  if(scene===3)WORDS.build.forEach((text,i)=>say(text,-186,-84+i*39,33,700,INK,title));
   c.restore();
 }
 
 /** Runs the animation on a canvas. */
-export function run(canvas:HTMLCanvasElement,ar:boolean){
+export function run(canvas:HTMLCanvasElement){
   const c=canvas.getContext('2d');
   let time=FIRST,last=0,frame=0,playing=true,visible=true;
   const paint=()=>{
@@ -172,7 +163,7 @@ export function run(canvas:HTMLCanvasElement,ar:boolean){
     if(canvas.width!==width){canvas.width=width;canvas.height=height}
     c.setTransform(width/600,0,0,width/600,width/2,height/2);
     c.clearRect(-300,-240,600,480);
-    draw(c,time,ar);
+    draw(c,time);
   };
   const tick=(now:number)=>{
     time+=Math.min(.1,(now-last)/1000);last=now;paint();
@@ -182,8 +173,6 @@ export function run(canvas:HTMLCanvasElement,ar:boolean){
     cancelAnimationFrame(frame);
     if(playing&&visible){last=performance.now();frame=requestAnimationFrame(tick)}else paint();
   };
-  // The page may not have loaded these weights of the Arabic font for its own text.
-  if(ar)Promise.all([400,700].map(weight=>document.fonts.load(font(30,weight,true),'ع'))).then(paint,()=>{});
   const resize=new ResizeObserver(paint);resize.observe(canvas);
   // Changes can arrive together, so only the last one says whether the canvas is in view now.
   const watch=new IntersectionObserver(entries=>{visible=entries[entries.length-1].isIntersecting;sync()});watch.observe(canvas);
