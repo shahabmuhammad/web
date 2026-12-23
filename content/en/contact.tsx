@@ -1,3 +1,4 @@
+import ContactForm from '../../components/ContactForm';
 export default function PageContent(){return <>
 <section aria-labelledby="page-title" style={{position: "relative", overflow: "hidden", backgroundColor: "var(--neutral)", backgroundImage: "linear-gradient(180deg, transparent 40%, var(--neutral) 100%), repeating-linear-gradient(90deg, var(--color-rgba-255-255-255-0) 0 92px, var(--color-rgba-255-255-255-3) 92px 184px), linear-gradient(90deg, var(--s1) 0%, var(--s2) 22%, var(--s3) 42%, var(--s4) 60%, var(--s5) 67%, var(--s6) 79%, var(--s7) 90%, var(--s1) 100%)", padding: "168px 0 72px"} as import('react').CSSProperties} data-reveal="">
 <div style={{maxWidth: "1272px", margin: "0 auto", padding: "0 24px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "22px"} as import('react').CSSProperties} className="dc-row">
@@ -23,70 +24,7 @@ export default function PageContent(){return <>
 <div style={{flex: "1.5 1 560px", minWidth: "0", background: "var(--white)", borderRadius: "28px", padding: "clamp(24px, 4vw, 48px)", boxShadow: "0 30px 60px -30px var(--color-rgba-17-17-17-18)"} as import('react').CSSProperties}>
 
 
-<form aria-labelledby="form-title" style={{display: "flex", flexDirection: "column", gap: "22px"} as import('react').CSSProperties} className="dc-row">
-<div style={{display: "flex", flexDirection: "column", gap: "6px"} as import('react').CSSProperties} className="dc-row">
-<h2 id="form-title" style={{margin: "0", fontSize: "28.84px", lineHeight: "1.3", fontWeight: "600", letterSpacing: "-0.025em"} as import('react').CSSProperties}>Project inquiry</h2>
-<p style={{margin: "0", fontSize: "14px", color: "var(--muted)"} as import('react').CSSProperties}>Fields marked * are required.</p>
-</div>
-
-<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: "22px"} as import('react').CSSProperties} className="dc-grid">
-<div style={{display: "flex", flexDirection: "column", gap: "8px"} as import('react').CSSProperties} className="dc-row">
-<label htmlFor="f-name" style={{fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>Full name *</label>
-<input name="name" required id="f-name" className="input" type="text" autoComplete="name" defaultValue="" aria-invalid="false" placeholder="Jane Smith" />
-
-</div>
-<div style={{display: "flex", flexDirection: "column", gap: "8px"} as import('react').CSSProperties} className="dc-row">
-<label htmlFor="f-email" style={{fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>Business email *</label>
-<input name="email" required id="f-email" className="input" type="email" autoComplete="email" defaultValue="" aria-invalid="false" placeholder="jane@company.com" />
-
-</div>
-</div>
-<div style={{display: "flex", flexDirection: "column", gap: "8px"} as import('react').CSSProperties} className="dc-row">
-<label htmlFor="f-tools" style={{fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>Current tools <span style={{fontWeight: "400", color: "var(--muted)"} as import('react').CSSProperties}>(optional)</span></label>
-<input name="tools" id="f-tools" className="input" type="text" defaultValue="" placeholder="e.g. WordPress, HubSpot, Google Sheets, WhatsApp" />
-</div>
-<div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: "22px"} as import('react').CSSProperties} className="dc-grid">
-<div style={{display: "flex", flexDirection: "column", gap: "8px"} as import('react').CSSProperties} className="dc-row">
-<label htmlFor="f-service" style={{fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>What do you need? *</label>
-<select name="service" id="f-service" className="input" required defaultValue="" aria-invalid="false">
-<option value="">Select one</option>
-<option value="new-build">A new build</option>
-<option value="fix">Fix or finish an existing project</option>
-<option value="ai">An AI agent or automation</option>
-<option value="support">Ongoing support</option>
-<option value="unsure">Not sure yet</option>
-</select>
-
-</div>
-<div style={{display: "flex", flexDirection: "column", gap: "8px"} as import('react').CSSProperties} className="dc-row">
-<label htmlFor="f-budget" style={{fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>Estimated budget *</label>
-<select name="budget" id="f-budget" className="input" required defaultValue="" aria-invalid="false">
-<option value="">Select a range</option>
-<option value="b1">Under $10,000</option>
-<option value="b2">$10,000 – $25,000</option>
-<option value="b3">$25,000 – $50,000</option>
-<option value="b4">$50,000+</option>
-<option value="unsure">Not sure yet</option>
-</select>
-
-</div>
-</div>
-<div style={{display: "flex", flexDirection: "column", gap: "8px"} as import('react').CSSProperties} className="dc-row">
-<label htmlFor="f-desc" style={{fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>Message *</label>
-<textarea name="message" required id="f-desc" className="input" minLength={20} defaultValue="" aria-invalid="false" placeholder="What is the problem, and what would a good result look like?"></textarea>
-<div style={{display: "flex", justifyContent: "space-between", gap: "12px"} as import('react').CSSProperties} className="dc-row">
-
-<span id="f-desc-hint" style={{marginLeft: "auto", fontSize: "13px", color: "var(--muted)"} as import('react').CSSProperties}></span>
-</div>
-</div>
-<div style={{display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px", paddingTop: "4px"} as import('react').CSSProperties} className="dc-row">
-<button type="submit" className="btn btn-red">Prepare draft</button><p>Review your draft, then send it from your email app.</p>
-</div>
-<input type="hidden" name="country" defaultValue="" /><label className="nda-field"><input type="checkbox" name="nda" value="yes" /> I need an NDA before sharing project details</label><div id="draft" hidden>
-<textarea aria-label="Draft" className="input" readOnly/>
-<button className="btn btn-white" type="button">Copy brief</button>
-<a className="btn btn-red" href="mailto:hello@aisrtix.com">Open email app</a>
-<p role="status"></p></div></form>
+<ContactForm/>
 
 </div>
 </div>
