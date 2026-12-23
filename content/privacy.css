@@ -7,3 +7,4 @@
 .privacy li{padding:4px 0}
 .privacy a{overflow-wrap:anywhere;text-underline-offset:4px}
 .privacy .updated{font-size:15px;margin-bottom:0}
+.privacy .hero>*{max-width:1224px}
