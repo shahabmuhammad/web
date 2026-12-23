@@ -242,3 +242,4 @@ main section[style] .btn svg{transform:rotate(-45deg)}
 .form-sent h2{margin:0;font-size:28px;font-weight:600;letter-spacing:-.025em}
 .form-error:focus,.form-sent:focus{outline:none}
 form .btn:disabled{opacity:.6;cursor:progress}
+.form-privacy{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
