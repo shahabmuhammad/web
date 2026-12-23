@@ -12,7 +12,10 @@ export default function HeroFlow(){
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){setPlaying(false);f.still()}
     return f.stop;
   },[]);
-  function toggle(){film.current?.play(!playing);setPlaying(!playing)}
+  function toggle(){
+    film.current?.play(!playing);setPlaying(!playing);
+    dispatchEvent(new CustomEvent('hero-motion',{detail:!playing})); // the headline stops and starts with it
+  }
   return <figure className={s.figure}>
     <canvas ref={canvas} role="img" aria-label="Animation: we teach AI your business. It answers your customers and runs your workflow, and we build it into your website, app or CRM."/>
     <button type="button" className={s.play} onClick={toggle} aria-label={playing?'Pause animation':'Play animation'}>
