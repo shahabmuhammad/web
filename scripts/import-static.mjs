@@ -30,11 +30,11 @@ function cleanHref(href, lang, slug) {
   dest=dest.replace(/\.html$/,'');
   if (dest==='/index') dest='/';
   if (dest.endsWith('/index')) dest=dest.slice(0,-5)||'/';
-  return `${lang==='ar' && !dest.startsWith('/ar')?`/ar${dest==='/'?'':dest}`:dest}${hash}`;
+  return `${dest}${hash}`;
 }
 function cleanAsset(src,lang,slug) {
   if(!src||/^(?:[a-z]+:|\/\/|\/|data:|#)/i.test(src)) return src;
-  const file=lang==='ar'?`ar/${slug}.html`:`${slug}.html`;
+  const file=`${slug}.html`;
   const dest=path.posix.normalize(path.posix.join('/',path.posix.dirname(file),src.split(/[?#]/)[0]));
   return `${dest.startsWith('/')?dest:`/${dest}`}${src.includes('?')?`?${src.split('?')[1].split('#')[0]}`:''}${src.includes('#')?`#${src.split('#').pop()}`:''}`;
 }
@@ -44,19 +44,14 @@ function render(node, lang, slug, inSvg=false) {
   if (!node.name) return (node.children||[]).map(n=>render(n,lang,slug)).join('');
   let tag=node.name; const svg=inSvg||tag==='svg'; const attrs=[];
   for (const [raw,val] of Object.entries(node.attribs||{})) {
-    if(lang==='ar'&&node.attribs?.hreflang==='ar'&&(raw==='hreflang'||raw==='lang')) { attrs.push(`${raw==='hreflang'?'hrefLang':'lang'}="en"`); continue; }
     if(raw==='onsubmit'||raw==='onchange'||raw==='oninput'||raw==='onclick') continue;
     if(raw==='onerror') continue;
     if(raw==='aria-current'&&val==='') continue;
     if(raw==='aria-invalid'&&val==='') { attrs.push(`aria-invalid="false"`); continue; }
     if (raw==='style') { attrs.push(`style=${styleExpression(val)}`); continue; }
     if (raw==='href' && tag==='a') {
-      const targetLang=node.attribs?.hreflang||node.attribs?.lang;
-      let cleaned=cleanHref(val,lang,slug);
-      if(lang==='ar'&&targetLang==='ar') cleaned=slug==='index'?'/':`/${slug}`;
-      if(targetLang==='en'&&lang==='ar') cleaned=cleanHref(val,'en',slug);
-      if(targetLang==='ar'&&lang==='en') cleaned=cleanHref(val,'ar',slug);
-      if (/^\/(?:ar(?:\/|$))?(?:[^?#]+)?$/.test(cleaned) && !/^(?:https?:)?\/\//.test(val)) { tag='Link'; attrs.push(`href="${escAttr(cleaned)}"`); continue; }
+      const cleaned=cleanHref(val,lang,slug);
+      if (/^\/(?:[^?#]+)?$/.test(cleaned) && !/^(?:https?:)?\/\//.test(val)) { tag='Link'; attrs.push(`href="${escAttr(cleaned)}"`); continue; }
       attrs.push(`href="${escAttr(cleaned)}"`); continue;
     }
     if(raw==='src'&&tag==='img') { const asset=cleanAsset(val,lang,slug); attrs.push(`src="${escAttr(asset.replace(/^\/(?:\.\.\/)*images\//,'/images/'))}"`);continue; }
@@ -88,17 +83,17 @@ function getMeta(doc) {
 }
 async function writeFile(file, content) { await fs.mkdir(path.dirname(file),{recursive:true}); await fs.writeFile(file,content,'utf8'); if(content.includes('???')||content.includes('\uFFFD')) throw new Error(`Invalid replacement characters in ${file}`); }
 const inputs=[];
-for(const lang of ['en','ar']) {
-  const dir=lang==='ar'?path.join(source,'ar'):source;
-  async function scan(folder,base='') { for(const entry of await fs.readdir(folder,{withFileTypes:true})) { if(entry.isDirectory()){if(lang==='en'&&entry.name==='ar'&&!base)continue;await scan(path.join(folder,entry.name),base?`${base}/${entry.name}`:entry.name);continue;} if(entry.isFile()&&entry.name.endsWith('.html')) inputs.push({lang,file:path.join(folder,entry.name),slug:[base,entry.name.replace(/\.html$/,'')].filter(Boolean).join('/')}); } }
+for(const lang of ['en']) {
+  const dir=source;
+  async function scan(folder,base='') { for(const entry of await fs.readdir(folder,{withFileTypes:true})) { if(entry.isDirectory()){if(entry.name==='ar'&&!base)continue; await scan(path.join(folder,entry.name),base?`${base}/${entry.name}`:entry.name);continue;} if(entry.isFile()&&entry.name.endsWith('.html')) inputs.push({lang,file:path.join(folder,entry.name),slug:[base,entry.name.replace(/\.html$/,'')].filter(Boolean).join('/')}); } }
   await scan(dir);
 }
-const metadata={en:{},ar:{}};
-const shells={en:{},ar:{}};
-for (const stale of [path.join(root,'app','(en)','ar'),path.join(root,'app','(en)','index'),path.join(root,'app','ar','index')]) {
+const metadata={en:{}};
+const shells={en:{}};
+for (const stale of [path.join(root,'app','(en)','index')]) {
   await fs.rm(stale,{recursive:true,force:true});
 }
-for (const lang of ['en','ar']) await fs.rm(path.join(root,'content',lang),{recursive:true,force:true});
+for (const lang of ['en']) await fs.rm(path.join(root,'content',lang),{recursive:true,force:true});
 for(const item of inputs) {
   const html=await fs.readFile(item.file,'utf8'); const doc=parseDocument(html,{decodeEntities:true});
   const mains=findAll(find(doc,'body')||doc,'main'); const main=mains.length>1&&mains[0].attribs?.id==='main'?mains.at(-1):mains[0]; if(!main) throw new Error(`No main element in ${item.file}`);
@@ -110,7 +105,7 @@ for(const item of inputs) {
   metadata[item.lang][key]=getMeta(doc);
   const pageMeta=metadata[item.lang][key];
   if(!pageMeta.jsonLd.length) pageMeta.jsonLd=[JSON.stringify({ '@context':'https://schema.org', '@type':'WebPage', name:pageMeta.title, description:pageMeta.description })];
-  pageMeta.hreflang=pageMeta.hreflang.map(x=>{const target=x.lang==='ar'?'ar':'en';const clean=cleanHref(x.href,target,item.slug);return {...x,href:new URL(clean,'https://aisrtix.com').href};});
+  pageMeta.hreflang=pageMeta.hreflang.filter(x=>x.lang!=='ar').map(x=>{const clean=cleanHref(x.href,'en',item.slug);return {...x,href:new URL(clean,'https://aisrtix.com').href};});
   if(pageMeta.canonical) pageMeta.canonical=new URL(cleanHref(pageMeta.canonical,item.lang,item.slug),'https://aisrtix.com').href;
   // Preserve source-level shell markup as metadata while rendering a route-aware shell from the app.
   const header=bodyShell(doc,'header'), footer=bodyShell(doc,'footer',true);
@@ -118,7 +113,7 @@ for(const item of inputs) {
   metadata[item.lang][key].footerHtml=footer?(footer.children||[]).map(n=>render(n,item.lang,key)).join(''):'';
   if(key==='index'||key==='ai-solutions') shells[item.lang]={header:header?render(header,item.lang,key):'<header />',footer:footer?render(footer,item.lang,key):''};
 }
-for(const lang of ['en','ar']) {
+for(const lang of ['en']) {
   await writeFile(path.join(root,'content',lang,'meta.json'),JSON.stringify(metadata[lang],null,2)+'\n');
   const h=shells[lang].header||'<header />', f=shells[lang].footer||'';
   const linkImport=/<Link\b/.test(h+f)?"import Link from 'next/link';\n":"";
@@ -127,7 +122,7 @@ for(const lang of ['en','ar']) {
   for(const slug of routeSlugs) {
     const segment=slug==='index'?'':`/${slug}`;
     const routeParts=slug==='index'?[]:slug.split('/').filter(Boolean);
-    const appDir=lang==='en'?path.join(root,'app','(en)',...routeParts):path.join(root,'app','ar',...routeParts);
+    const appDir=path.join(root,'app','(en)',...routeParts);
     const relativeContent=path.relative(appDir,path.join(root,'content',lang,`${slug}.tsx`)).replaceAll('\\','/').replace(/\.tsx$/,'');
     const relativeMeta=path.relative(appDir,path.join(root,'content',lang,'meta.json')).replaceAll('\\','/');
     const importContent=relativeContent.startsWith('.')?relativeContent:`./${relativeContent}`;

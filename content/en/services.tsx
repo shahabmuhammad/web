@@ -2,7 +2,6 @@ import Link from 'next/link';
 export default function PageContent(){return <>
 <section aria-labelledby="page-title" style={{position: "relative", overflow: "hidden", backgroundColor: "var(--neutral)", backgroundImage: "linear-gradient(180deg, transparent 40%, var(--neutral) 100%), repeating-linear-gradient(90deg, var(--color-rgba-255-255-255-0) 0 92px, var(--color-rgba-255-255-255-3) 92px 184px), linear-gradient(90deg, var(--s1) 0%, var(--s2) 22%, var(--s3) 42%, var(--s4) 60%, var(--s5) 67%, var(--s6) 79%, var(--s7) 90%, var(--s1) 100%)", padding: "168px 0 88px"} as import('react').CSSProperties} data-reveal="">
 <div style={{maxWidth: "1272px", margin: "0 auto", padding: "0 24px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "24px"} as import('react').CSSProperties} className="dc-row">
-<p style={{margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "var(--ac-text)"} as import('react').CSSProperties}>Our Services</p>
 <h1 id="page-title" style={{margin: "0", maxWidth: "1000px", fontSize: "clamp(44px, 5.4vw, 76px)", lineHeight: "0.98", fontWeight: "600", letterSpacing: "-0.03em", textWrap: "balance"} as import('react').CSSProperties}>Everything it takes to go from idea <span className="it" style={{color: "var(--ac-display)", fontSize: "1.1em"} as import('react').CSSProperties}>to production.</span></h1>
 <p style={{margin: "0", maxWidth: "700px", fontSize: "clamp(17px, 1.5vw, 20.736px)", lineHeight: "1.45", color: "var(--muted)"} as import('react').CSSProperties}>Production engineering, AI integration, custom software and cloud — from one team. Start with one, or bring us the whole problem.</p>
 <nav aria-label="Service areas" style={{display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "8px", paddingTop: "4px"} as import('react').CSSProperties} className="dc-row">
@@ -133,7 +132,6 @@ export default function PageContent(){return <>
 <section aria-labelledby="how-title" style={{background: "var(--neutral)", padding: "112px 0"} as import('react').CSSProperties} data-reveal="">
 <div style={{maxWidth: "1272px", margin: "0 auto", padding: "0 24px", display: "flex", flexDirection: "column", gap: "48px"} as import('react').CSSProperties} className="dc-row">
 <div style={{display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "16px"} as import('react').CSSProperties} className="dc-row">
-<p style={{margin: "0", fontSize: "12px", fontWeight: "600", letterSpacing: ".14em", textTransform: "uppercase", color: "var(--ac-text)"} as import('react').CSSProperties}>How we work</p>
 <h2 id="how-title" style={{margin: "0", fontSize: "clamp(36px, 4.2vw, 60px)", lineHeight: "1.05", fontWeight: "600", letterSpacing: "-0.03em"} as import('react').CSSProperties}>A partnership you can <span className="it">plan around.</span></h2>
 </div>
 <div style={{display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: "16px"} as import('react').CSSProperties} className="dc-grid">

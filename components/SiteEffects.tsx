@@ -13,7 +13,7 @@ export default function SiteEffects(){
     const later=(fn:()=>void,ms:number)=>{const id=window.setTimeout(fn,ms);timers.push(id);return id;};
     const every=(fn:()=>void,ms:number)=>{const id=window.setInterval(fn,ms);timers.push(id);};
     const addObserver=(io:IntersectionObserver)=>observers.push(io);
-    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, lang=document.documentElement.lang, ar=lang==='ar';
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const qs=<T extends Element>(s:string,root:ParentNode=document)=>Array.from(root.querySelectorAll<T>(s));
     const q=<T extends Element>(s:string,root:ParentNode=document)=>root.querySelector<T>(s);
     const nav=q<HTMLButtonElement>('.nav-toggle');
@@ -38,7 +38,7 @@ export default function SiteEffects(){
         event.preventDefault();
         const description=form.querySelector<HTMLTextAreaElement>('[name=message]')!;
         if(description.value.trim().length<20){
-          description.setCustomValidity(ar?'اكتب 20 حرفًا على الأقل':'Please enter at least 20 characters.');
+          description.setCustomValidity('Please enter at least 20 characters.');
           description.reportValidity();
           listen(description,'input',()=>description.setCustomValidity(''),{once:true});
           return;
@@ -47,29 +47,25 @@ export default function SiteEffects(){
         const lines=Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[id],select[id]')).map(field=>
           (field.labels?.[0]?.textContent||field.name)+' — '+(field instanceof HTMLSelectElement?field.selectedOptions[0].text:field.value)
         );
-        if(data.has('nda')) lines.push(ar?'أحتاج إلى اتفاقية عدم إفصاح':'NDA required');
+        if(data.has('nda')) lines.push('NDA required');
         preview.value=[...lines,'',description.value].join('\n');
         draft.querySelector('a')!.href='mailto:hello@aisrtix.com?subject=Project%20enquiry&body='+encodeURIComponent(preview.value);
         draft.hidden=false;
-        status.textContent=ar?'المسودة جاهزة ولم تُرسل بعد.':'Draft ready. No email has been sent.';
+        status.textContent='Draft ready. No email has been sent.';
         preview.focus();
       });
       listen(draft.querySelector('button')!,'click',async ()=>{
-        try{await navigator.clipboard.writeText(preview.value);status.textContent=ar?'تم النسخ':'Brief copied.'}
-        catch{preview.select();status.textContent=ar?'انسخ النص المحدد':'Copy the selected text.'}
+        try{await navigator.clipboard.writeText(preview.value);status.textContent='Brief copied.'}
+        catch{preview.select();status.textContent='Copy the selected text.'}
       });
     }
-    const languageLink=q<HTMLAnchorElement>(`a[hreflang="${ar?'en':'ar'}"]`);
-    if(languageLink){const clean=pathname.replace(/^\/ar(?=\/|$)/,'')||'/';languageLink.href=ar?clean:`/ar${clean==='/'?'':clean}`;}
-    const select=q<HTMLSelectElement>('#currency'); const storageKey=ar?'aisrtix-currency-ar':'aisrtix-currency'; const allowed=ar?['AED','SAR','USD']:['USD','EUR','GBP','AED','SAR','PKR'];
+    const select=q<HTMLSelectElement>('#currency'); const storageKey='aisrtix-currency'; const allowed=['USD','EUR','GBP','AED','SAR','PKR'];
     let currency=''; try{currency=localStorage.getItem(storageKey)||'';}catch{}
-    if(!allowed.includes(currency)){const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'';currency=ar?'AED':zone==='Asia/Dubai'?'AED':zone==='Asia/Riyadh'?'SAR':zone==='Europe/London'?'GBP':zone.startsWith('Europe/')?'EUR':zone==='Asia/Karachi'?'PKR':'USD';}
-    let activeSelect=select;
-    if(ar&&!activeSelect&&q('.price-lines')){const label=document.createElement('label');label.className='currency-label';label.htmlFor='currency';label.append(document.createTextNode('العملة '));activeSelect=document.createElement('select');activeSelect.id='currency';activeSelect.setAttribute('aria-label','العملة');['AED','SAR','USD'].forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=code;activeSelect!.append(o);});label.append(activeSelect);q('.price-lines')?.before(label);}
+    if(!allowed.includes(currency)){const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'';currency=zone==='Asia/Dubai'?'AED':zone==='Asia/Riyadh'?'SAR':zone==='Europe/London'?'GBP':zone.startsWith('Europe/')?'EUR':zone==='Asia/Karachi'?'PKR':'USD';}
     const renderPrices=()=>qs<HTMLElement>('[data-price]').forEach(el=>{const key=el.dataset.price||'';if(PRICES[key]!==undefined)el.textContent=formatPrice(PRICES[key],currency);});
-    if(activeSelect){activeSelect.value=currency;listen(activeSelect,'change',()=>{currency=activeSelect!.value;try{localStorage.setItem(storageKey,currency);}catch{}renderPrices();});} renderPrices();
+    if(select){select.value=currency;listen(select,'change',()=>{currency=select!.value;try{localStorage.setItem(storageKey,currency);}catch{}renderPrices();});} renderPrices();
     qs<HTMLTableElement>('table').forEach(table=>{const labels=qs('thead th',table).map(x=>x.textContent?.trim()||'');qs<HTMLTableRowElement>('tbody tr',table).forEach(row=>Array.from(row.cells).forEach((cell,i)=>{if(labels[i])cell.dataset.label=labels[i];}));});
-    const clocks=q<HTMLElement>('[data-clocks]'); if(clocks){const fmt=(z:string)=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:z}).format(new Date());const tick=()=>{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';clocks.textContent=ar?`توقيتك ${fmt(z)} · توقيتنا ${fmt('Asia/Karachi')} · 4 ساعات تداخل مع لندن`:`Your time ${fmt(z)} · Our time ${fmt('Asia/Karachi')} · 4h overlap with London`;};tick();every(tick,60000);}
+    const clocks=q<HTMLElement>('[data-clocks]'); if(clocks){const fmt=(z:string)=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:z}).format(new Date());const tick=()=>{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';clocks.textContent=`Your time ${fmt(z)} · Our time ${fmt('Asia/Karachi')} · 4h overlap with London`;};tick();every(tick,60000);}
     const reveal=qs<HTMLElement>('[data-reveal]'); const showAll=()=>reveal.forEach(el=>el.classList.add('is-visible'));
     if(reduce||!('IntersectionObserver'in window))showAll();else{const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){(e.target as HTMLElement).classList.add('is-visible');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -10% 0px'});reveal.forEach((el,i)=>{el.style.setProperty('--i',String(i%6));io.observe(el);});addObserver(io);later(showAll,3000);}
     const header=q<HTMLElement>('.site-header'); let navFrame=0; const onScroll=()=>{if(navFrame)return;navFrame=requestAnimationFrame(()=>{header?.classList.toggle('is-scrolled',scrollY>40);navFrame=0;});};listen(window,'scroll',onScroll,{passive:true});onScroll();

@@ -1,11 +1,11 @@
 ﻿.method section:not(.hero){
   display:grid;
-  grid-template-columns:minmax(175px,24%) minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);
   gap:clamp(28px,6vw,92px);
   padding:clamp(44px,6vw,94px) max(5%,calc((100% - 1224px)/2));
 }
-.method .section-no{display:flex;gap:12px;align-items:center;margin:6px 0;font-weight:600;color:var(--ink)}
-.method .section-no:before{content:"";width:9px;height:9px;background:var(--ac-display)}
+/* No heading beside the steps, so they take the full width */
+.method section.process{grid-template-columns:minmax(0,1fr)}
 .method h2{font-weight:500;margin:0 0 32px;font-size:clamp(32px,4vw,58px);line-height:1.05;letter-spacing:-.045em}
 .method .steps{list-style:none;margin:0;padding:0}
 .method .steps li{display:grid;grid-template-columns:clamp(44px,5vw,80px) 1fr;row-gap:9px;padding:24px 0;border-top:1px solid var(--line)}

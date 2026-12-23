@@ -1,16 +1,12 @@
 ﻿.studio{background:#f7f5ee;color:#18231f;font-family:Arial,sans-serif}
-.studio:dir(rtl){font-family:'IBM Plex Sans Arabic',Arial,sans-serif}
 .wrap{width:min(90%,1340px);margin:auto}
 .hero,.split,.photos{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%}
 .hero{padding:clamp(48px,5vw,82px) 0}
-.tag{display:flex;gap:12px;align-items:center;font:600 12px/1.6 monospace;text-transform:uppercase;letter-spacing:.08em}
-.tag:before{content:"";width:10px;height:10px;background:#ef4924}
 .studio h1,.studio h2{font:500 clamp(56px,7.65vw,118px)/.93 Arial,sans-serif;letter-spacing:-.074em;margin:32px 0;color:inherit}
 .studio h1 b,.offer svg{color:#ef4924}
 .studio h2{font-size:clamp(36px,4.4vw,72px);line-height:1.02}
-.studio:dir(rtl) :is(h1,h2,.tag){font-family:inherit;letter-spacing:0;line-height:1.2}
+.studio .hero h1,.studio .split h2,.studio .work h2{margin-top:0}
 .studio p{font:400 clamp(17px,1.45vw,22px)/1.55 Arial,sans-serif;color:#43514a;max-width:48ch;margin:0 0 32px}
-.studio:dir(rtl) p{font-family:inherit}
 .studio a{color:inherit;text-decoration:none}
 .links{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px}
 .links a{display:flex;align-items:center;gap:14px;font-size:16px;font-weight:600;padding:13px 0;border-bottom:1px solid}
