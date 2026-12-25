@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { BUDGETS, FALLBACK_EMAIL, LIMITS, SERVICES } from '../lib/contact';
+import { useFormTracking } from '../lib/useFormTracking';
 
 type State = 'idle' | 'sending' | 'sent' | 'failed' | 'busy' | 'fields';
 const FIELD_NAMES: Record<string, string> = { name: 'full name', email: 'business email', tools: 'current tools', service: 'what you need', budget: 'budget', message: 'message' };
@@ -14,6 +15,7 @@ export default function ContactForm(){
   const [state, setState] = useState<State>('idle');
   const [badFields, setBadFields] = useState<string[]>([]);
   const [sentTo, setSentTo] = useState('');
+  const tracking = useFormTracking(form, 'contact');
 
   useEffect(() => { opened.current = Date.now(); }, []);
   useEffect(() => { if (state !== 'idle' && state !== 'sending') result.current?.focus(); }, [state]);
@@ -44,20 +46,26 @@ export default function ContactForm(){
       });
       const answer = await response.json() as { ok?: boolean; error?: string; fields?: string[] };
       if (response.ok && answer.ok) {
+        tracking.submitted();
         setSentTo(text('email').trim());
         setState('sent');
       } else if (answer.error === 'fields') {
+        tracking.failed('fields', answer.fields || []);
         setBadFields(answer.fields || []);
         setState('fields');
-      } else setState(answer.error === 'busy' ? 'busy' : 'failed');
+      } else {
+        tracking.failed(answer.error || 'unknown');
+        setState(answer.error === 'busy' ? 'busy' : 'failed');
+      }
     } catch {
+      tracking.failed('network');
       setState('failed');
     }
   }
 
   if (state === 'sent') return <div ref={result} tabIndex={-1} role="status" className="form-sent">
     <h2>Your request was sent.</h2>
-    <p>Thank you. We&apos;ll reply to <strong>{sentTo}</strong>.</p>
+    <p>Thank you. We&apos;ll reply to <strong className="ph-no-capture">{sentTo}</strong>.</p>
   </div>;
 
   return <form ref={form} onSubmit={submit} aria-labelledby="form-title" style={{display: "flex", flexDirection: "column", gap: "22px"}} className="dc-row">

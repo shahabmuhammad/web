@@ -12,3 +12,7 @@ The static English pages in `../site` are the content source. Run `npm run impor
 ## Deploy
 
 Connect this directory to Vercel or run `vercel --prod` from it. Production builds import the latest static source before Next.js builds the site.
+
+## Analytics
+
+PostHog (EU) runs on aisrtix.com only, after the visitor answers the cookie banner. The code is in `lib/analytics.ts` and `lib/useFormTracking.ts`. To test elsewhere, set `NEXT_PUBLIC_POSTHOG_FORCE=1`. To leave our own visits out, open `https://aisrtix.com/?team=1` once in each browser. Update the privacy page whenever this changes.
