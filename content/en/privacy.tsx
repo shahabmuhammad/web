@@ -1,3 +1,4 @@
+import { ChangeChoice } from '../../components/Analytics';
 import { FALLBACK_EMAIL } from '../../lib/contact';
 import '../method.css';
 import '../privacy.css';
@@ -7,7 +8,7 @@ export default function PageContent(){return <div className="method privacy">
 <section className="hero compact ruled" data-reveal="">
 <h1>Your details, <em>in plain words.</em></h1>
 <p>What this website collects, where it goes and how to ask us about it.</p>
-<p className="updated">Last updated <time dateTime="2026-12-23">December 23, 2026</time></p></section>
+<p className="updated">Last updated <time dateTime="2026-12-25">December 25, 2026</time></p></section>
 <section className="ruled" data-reveal="">
 <h2>What you send us</h2><div>
 <p>When you use the form on our contact page, we receive:</p>
@@ -32,9 +33,15 @@ export default function PageContent(){return <div className="method privacy">
 <section className="ruled" data-reveal="">
 <h2>Stopping spam</h2><div>
 <p>When you send the form, our server checks how long the page was open and how many requests came from your IP address in the last ten minutes. Neither is saved with your request.</p></div></section>
-<section className="ruled" data-reveal="">
+<section className="ruled" id="cookies" data-reveal="">
 <h2>Cookies and tracking</h2><div>
-<p>We don&apos;t set cookies, and this website has no analytics or advertising trackers.</p>
+<p>We use <strong>PostHog</strong> to learn how people use this website. It stores the data on servers in the European Union. Nothing is sent to PostHog until you answer the cookie banner.</p>
+<ul>
+<li><strong>If you say yes,</strong> PostHog sets cookies so we can tell when the same browser comes back. We see the pages you open, how long you stay, what you click, where you came from, your browser type and approximate location. We may also watch a recording of your visit.</li>
+<li><strong>If you say no,</strong> PostHog sets no cookies and records no video. We still count page views and clicks, without knowing who you are.</li>
+</ul>
+<p>On the contact form we see which fields were filled in and whether the form was sent. We never send PostHog what you type, and it is hidden in recordings. We have no advertising trackers. See <a href="https://posthog.com/privacy">PostHog&apos;s privacy policy</a>.</p>
+<p><ChangeChoice/></p>
 <p>If you change the currency on our Process page, your browser remembers that choice on your device. It is not sent to us.</p></div></section>
 <section className="ruled" data-reveal="">
 <h2>How long we keep it</h2><div>

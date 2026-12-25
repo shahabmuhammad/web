@@ -1,0 +1,9 @@
+.banner{position:fixed;z-index:60;inset-inline-end:20px;bottom:20px;width:min(420px,calc(100vw - 40px));box-sizing:border-box;padding:18px 20px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.banner p{margin:0 0 14px;font-size:15px;line-height:1.5}
+.banner a{color:inherit;text-underline-offset:3px}
+.banner div{display:flex;gap:10px}
+.banner button,.change{min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.banner button{flex:1}
+.banner button:hover,.change:hover{background:var(--ink);color:var(--surface)}
+@media (max-width:480px){.banner{inset-inline:12px;bottom:12px;width:auto;padding:14px 16px}.banner p{font-size:14px;margin-bottom:12px}}
+@media print{.banner{display:none}}
