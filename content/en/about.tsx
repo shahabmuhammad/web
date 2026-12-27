@@ -15,7 +15,7 @@ const skills: [string, string][] = [
 ];
 
 export default function PageContent(){return <>
-<PageHero title="Web and AI engineering" accent="that lasts." intro="Aisrtix builds web products and AI agents for growing businesses, connects them to the tools those businesses already use, and stays to keep them running.">
+<PageHero title="Web and AI engineering" accent="that lasts." intro="AISRTIX builds web products and AI agents for growing businesses, connects them to the tools those businesses already use, and stays to keep them running.">
   <Button/>
 </PageHero>
 

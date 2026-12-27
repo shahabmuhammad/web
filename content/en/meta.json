@@ -1,11 +1,21 @@
 {
   "404": {
-    "title": "Not found — Aisrtix",
-    "description": "This Aisrtix page could not be found. Return to the homepage or contact the team.",
+    "title": "Page not found | AISRTIX",
+    "description": "This AISRTIX page could not be found. Return to the home page or contact the team.",
     "og": {
-      "title": "Not found — Aisrtix",
-      "description": "This Aisrtix page could not be found. Return to the homepage or contact the team.",
-      "type": "website"
+      "title": "Page not found | AISRTIX",
+      "description": "This AISRTIX page could not be found. Return to the home page or contact the team.",
+      "type": "website",
+      "siteName": "AISRTIX",
+      "url": "https://aisrtix.com/404",
+      "images": [
+        {
+          "url": "https://aisrtix.com/opengraph-image",
+          "width": 1200,
+          "height": 630,
+          "alt": "AISRTIX: web development and AI agents"
+        }
+      ]
     },
     "canonical": "https://aisrtix.com/404",
     "hreflang": [
@@ -18,17 +28,25 @@
         "href": "https://aisrtix.com/404"
       }
     ],
-    "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Aisrtix\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
-    ]
+    "jsonLd": []
   },
   "about": {
-    "title": "About Us — Aisrtix",
-    "description": "Aisrtix builds web products and AI agents for growing businesses, connects them to existing tools, and supports them after launch.",
+    "title": "About AISRTIX | Web and AI Engineering",
+    "description": "AISRTIX builds web products and AI agents for growing businesses, connects them to the tools they already use, and supports them after launch.",
     "og": {
-      "title": "About Us — Aisrtix",
-      "description": "Aisrtix builds web products and AI agents for growing businesses, connects them to existing tools, and supports them after launch.",
-      "type": "website"
+      "title": "About AISRTIX | Web and AI Engineering",
+      "description": "AISRTIX builds web products and AI agents for growing businesses, connects them to the tools they already use, and supports them after launch.",
+      "type": "website",
+      "siteName": "AISRTIX",
+      "url": "https://aisrtix.com/about",
+      "images": [
+        {
+          "url": "https://aisrtix.com/opengraph-image",
+          "width": 1200,
+          "height": 630,
+          "alt": "AISRTIX: web development and AI agents"
+        }
+      ]
     },
     "canonical": "https://aisrtix.com/about",
     "hreflang": [
@@ -42,16 +60,26 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://aisrtix.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"About\",\"item\":\"https://aisrtix.com/about\"}]}"
     ]
   },
   "ai-solutions": {
-    "title": "AI Agent Development, AI Chatbots & Workflow Automation — Aisrtix",
-    "description": "AI chatbot development, AI sales and CRM agents, workflow automation, document assistants and multi-agent systems, with human approval and monitoring built in.",
+    "title": "AI Agents, Chatbots & Workflow Automation | AISRTIX",
+    "description": "AI chat assistants, sales and CRM agents, workflow automation and document assistants, with human approval and monitoring built in.",
     "og": {
-      "title": "AI Agent Development, AI Chatbots & Workflow Automation — Aisrtix",
-      "description": "AI chatbot development, AI sales and CRM agents, workflow automation, document assistants and multi-agent systems, with human approval and monitoring built in.",
-      "type": "website"
+      "title": "AI Agents, Chatbots & Workflow Automation | AISRTIX",
+      "description": "AI chat assistants, sales and CRM agents, workflow automation and document assistants, with human approval and monitoring built in.",
+      "type": "website",
+      "siteName": "AISRTIX",
+      "url": "https://aisrtix.com/ai-solutions",
+      "images": [
+        {
+          "url": "https://aisrtix.com/opengraph-image",
+          "width": 1200,
+          "height": 630,
+          "alt": "AISRTIX: web development and AI agents"
+        }
+      ]
     },
     "canonical": "https://aisrtix.com/ai-solutions",
     "hreflang": [
@@ -65,16 +93,26 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://aisrtix.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"AI solutions\",\"item\":\"https://aisrtix.com/ai-solutions\"}]}"
     ]
   },
   "contact": {
-    "title": "Start a Project — Aisrtix",
-    "description": "Tell us what you need: a new build, a project to fix or finish, an AI agent or automation, or ongoing support.",
+    "title": "Contact AISRTIX | Start a Project",
+    "description": "Tell us what you need: a new build, a project to fix or finish, an AI agent or automation, or ongoing support. We reply by email.",
     "og": {
-      "title": "Start a Project — Aisrtix",
-      "description": "Tell us what you need: a new build, a project to fix or finish, an AI agent or automation, or ongoing support.",
-      "type": "website"
+      "title": "Contact AISRTIX | Start a Project",
+      "description": "Tell us what you need: a new build, a project to fix or finish, an AI agent or automation, or ongoing support. We reply by email.",
+      "type": "website",
+      "siteName": "AISRTIX",
+      "url": "https://aisrtix.com/contact",
+      "images": [
+        {
+          "url": "https://aisrtix.com/opengraph-image",
+          "width": 1200,
+          "height": 630,
+          "alt": "AISRTIX: web development and AI agents"
+        }
+      ]
     },
     "canonical": "https://aisrtix.com/contact",
     "hreflang": [
@@ -88,16 +126,26 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://aisrtix.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Contact\",\"item\":\"https://aisrtix.com/contact\"}]}"
     ]
   },
   "how-we-work": {
-    "title": "How We Work & Pricing — Aisrtix",
-    "description": "A short call, a fixed plan, a small first milestone, regular demos, launch with documentation and training, then ongoing support.",
+    "title": "How We Work and What It Costs | AISRTIX",
+    "description": "How a project runs and what it costs: a one-week audit or scope at a fixed price, a small first milestone, regular demos, launch and support.",
     "og": {
-      "title": "How We Work & Pricing — Aisrtix",
-      "description": "A short call, a fixed plan, a small first milestone, regular demos, launch with documentation and training, then ongoing support.",
-      "type": "website"
+      "title": "How We Work and What It Costs | AISRTIX",
+      "description": "How a project runs and what it costs: a one-week audit or scope at a fixed price, a small first milestone, regular demos, launch and support.",
+      "type": "website",
+      "siteName": "AISRTIX",
+      "url": "https://aisrtix.com/how-we-work",
+      "images": [
+        {
+          "url": "https://aisrtix.com/opengraph-image",
+          "width": 1200,
+          "height": 630,
+          "alt": "AISRTIX: web development and AI agents"
+        }
+      ]
     },
     "canonical": "https://aisrtix.com/how-we-work",
     "hreflang": [
@@ -111,16 +159,26 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Aisrtix\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://aisrtix.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Process\",\"item\":\"https://aisrtix.com/how-we-work\"}]}"
     ]
   },
   "index": {
-    "title": "Web Development & AI Agent Development — Aisrtix",
+    "title": "Web Development & AI Agent Development | AISRTIX",
     "description": "We build custom web apps and AI agents that connect to your CRM, calendar and business tools, and we stay to keep them running.",
     "og": {
-      "title": "Web Development & AI Agent Development — Aisrtix",
+      "title": "Web Development & AI Agent Development | AISRTIX",
       "description": "We build custom web apps and AI agents that connect to your CRM, calendar and business tools, and we stay to keep them running.",
-      "type": "website"
+      "type": "website",
+      "siteName": "AISRTIX",
+      "url": "https://aisrtix.com",
+      "images": [
+        {
+          "url": "https://aisrtix.com/opengraph-image",
+          "width": 1200,
+          "height": 630,
+          "alt": "AISRTIX: web development and AI agents"
+        }
+      ]
     },
     "canonical": "https://aisrtix.com/",
     "hreflang": [
@@ -133,17 +191,25 @@
         "href": "https://aisrtix.com/"
       }
     ],
-    "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
-    ]
+    "jsonLd": []
   },
   "privacy": {
-    "title": "Privacy — Aisrtix",
-    "description": "What the Aisrtix website collects, where it goes, how long it is kept and how to ask about your details.",
+    "title": "Privacy | AISRTIX",
+    "description": "What the AISRTIX website collects, where it goes, how long it is kept and how to ask about your details.",
     "og": {
-      "title": "Privacy — Aisrtix",
-      "description": "What the Aisrtix website collects, where it goes, how long it is kept and how to ask about your details.",
-      "type": "website"
+      "title": "Privacy | AISRTIX",
+      "description": "What the AISRTIX website collects, where it goes, how long it is kept and how to ask about your details.",
+      "type": "website",
+      "siteName": "AISRTIX",
+      "url": "https://aisrtix.com/privacy",
+      "images": [
+        {
+          "url": "https://aisrtix.com/opengraph-image",
+          "width": 1200,
+          "height": 630,
+          "alt": "AISRTIX: web development and AI agents"
+        }
+      ]
     },
     "canonical": "https://aisrtix.com/privacy",
     "hreflang": [
@@ -157,16 +223,26 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://aisrtix.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Privacy\",\"item\":\"https://aisrtix.com/privacy\"}]}"
     ]
   },
   "services": {
-    "title": "Custom Web App Development, Integrations & Website Maintenance — Aisrtix",
-    "description": "Custom web app, SaaS and MVP development, CRM and API integration, fixing or finishing existing web apps, portals, business websites and ongoing maintenance.",
+    "title": "Custom Web Apps, Integrations & Website Care | AISRTIX",
+    "description": "Custom web apps, SaaS products and MVPs, CRM and API integrations, portals, business websites, rescue of unfinished projects and ongoing care.",
     "og": {
-      "title": "Custom Web App Development, Integrations & Website Maintenance — Aisrtix",
-      "description": "Custom web app, SaaS and MVP development, CRM and API integration, fixing or finishing existing web apps, portals, business websites and ongoing maintenance.",
-      "type": "website"
+      "title": "Custom Web Apps, Integrations & Website Care | AISRTIX",
+      "description": "Custom web apps, SaaS products and MVPs, CRM and API integrations, portals, business websites, rescue of unfinished projects and ongoing care.",
+      "type": "website",
+      "siteName": "AISRTIX",
+      "url": "https://aisrtix.com/services",
+      "images": [
+        {
+          "url": "https://aisrtix.com/opengraph-image",
+          "width": 1200,
+          "height": 630,
+          "alt": "AISRTIX: web development and AI agents"
+        }
+      ]
     },
     "canonical": "https://aisrtix.com/services",
     "hreflang": [
@@ -180,16 +256,26 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://aisrtix.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Services\",\"item\":\"https://aisrtix.com/services\"}]}"
     ]
   },
   "work": {
-    "title": "Our Work — Aisrtix",
-    "description": "Selected web and AI projects by Aisrtix. Ask us for examples close to your own project.",
+    "title": "Our Work | AISRTIX",
+    "description": "Selected projects by AISRTIX. Ask us for examples close to your own project.",
     "og": {
-      "title": "Our Work — Aisrtix",
-      "description": "Selected web and AI projects by Aisrtix. Ask us for examples close to your own project.",
-      "type": "website"
+      "title": "Our Work | AISRTIX",
+      "description": "Selected projects by AISRTIX. Ask us for examples close to your own project.",
+      "type": "website",
+      "siteName": "AISRTIX",
+      "url": "https://aisrtix.com/work",
+      "images": [
+        {
+          "url": "https://aisrtix.com/opengraph-image",
+          "width": 1200,
+          "height": 630,
+          "alt": "AISRTIX: web development and AI agents"
+        }
+      ]
     },
     "canonical": "https://aisrtix.com/work",
     "hreflang": [
@@ -203,7 +289,7 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://aisrtix.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Work\",\"item\":\"https://aisrtix.com/work\"}]}"
     ]
   }
 }

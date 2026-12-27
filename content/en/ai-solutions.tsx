@@ -1,5 +1,7 @@
 import { PageHero, Pills, ServiceBlock, ServiceSchema, Section, Grid, Card, Flow, Closing, Button } from '../../components/blocks';
 import { aiServices, bridge } from '../../lib/services';
+import { aiPath } from '../../lib/aiPages';
+import { SITE } from '../../lib/seo';
 
 const safeguards: [string, string][] = [
   ['People approve what matters', 'Sending a quote, changing a booking or updating money-related records waits for a person to approve.'],
@@ -25,7 +27,7 @@ export default function PageContent(){return <>
   ]}/>
 </Section>
 
-{aiServices.map((s, i) => <ServiceBlock key={s.id} s={s} n={i + 1} tone={i % 2 ? 'neutral' : 'white'}/>)}
+{aiServices.map((s, i) => <ServiceBlock key={s.id} s={s} n={i + 1} tone={i % 2 ? 'neutral' : 'white'} more={aiPath(s.id)}/>)}
 
 <Section id="add-ai" tone="neutral" title={bridge.title} intro={bridge.text} aside={<Button>Add AI to my product</Button>}>
   <Grid min={220}>{bridge.items.map(x => <Card key={x} title={x}/>)}</Grid>
@@ -36,5 +38,5 @@ export default function PageContent(){return <>
 </Section>
 
 <Closing title="Which work could AI take off your plate?" accent="Bring us the process." text="We will tell you what AI can realistically handle, what should stay with a person, and what it would take."/>
-<ServiceSchema services={aiServices} url="https://aisrtix.com/ai-solutions"/>
+<ServiceSchema services={aiServices} url={(id) => `${SITE}${aiPath(id)}`}/>
 </>; }
