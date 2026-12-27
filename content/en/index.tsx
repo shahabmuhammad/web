@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { Section, Grid, Card, Flow, Faq, FaqSchema, Closing, Button } from '../../components/blocks';
 import { webServices, aiServices, bridge, homeFaq } from '../../lib/services';
+import { aiPath } from '../../lib/aiPages';
 
 const problems: [string, string, string][] = [
   ['Leads slip away', 'Enquiries arrive at night or at weekends, and by the time someone replies the customer has gone elsewhere.', 'M12 8v4l3 2M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z'],
@@ -56,7 +57,7 @@ export default function PageContent(){return <>
     ['CRM updated', 'Contact and notes saved.'],
     ['Person approves', 'Your team checks the follow-up before it goes.'],
   ]}/>
-  <Grid min={260}>{aiServices.map(s => <Card key={s.id} title={s.name} href={`/ai-solutions#${s.id}`} link="See what is included">{s.outcome}</Card>)}</Grid>
+  <Grid min={260}>{aiServices.map(s => <Card key={s.id} title={s.name} href={aiPath(s.id)} link="See what is included">{s.outcome}</Card>)}</Grid>
 </Section>
 
 <Section id="add-ai" title={bridge.title} intro={bridge.text} aside={<Button>Add AI to my product</Button>}>
