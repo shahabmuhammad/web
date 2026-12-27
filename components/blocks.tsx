@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
+import { ORG_ID } from '../lib/seo';
 
 // Shared building blocks. Styles copy the site's existing inline patterns so new copy keeps the current look.
 type S = CSSProperties;
@@ -63,12 +64,12 @@ export function Card({ title, children, href, link, tone = 'white', icon }: { ti
 export type Service = { id: string; name: string; outcome: string; forWho: string[]; includes: string[]; example: string; cta: string };
 
 /** One full service: outcome and fit on the left, what is included on the right. Same structure for every service. */
-export function ServiceBlock({ s, n, tone }: { s: Service; n: number; tone: 'white' | 'neutral' }) {
+export function ServiceBlock({ s, n, tone, more }: { s: Service; n?: number; tone: 'white' | 'neutral'; more?: string }) {
   const card = tone === 'white' ? 'var(--neutral)' : 'var(--white)';
   return <section id={s.id} aria-labelledby={`${s.id}-title`} style={{ background: tone === 'white' ? 'var(--white)' : 'var(--neutral)', padding: 'clamp(64px, 8vw, 96px) 0' }} data-reveal="">
     <div style={{ ...width, display: 'flex', flexWrap: 'wrap', gap: '40px 64px' }} className="dc-row">
       <div style={{ flex: '1 1 340px', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }} className="dc-row">
-        <span style={{ fontSize: '40px', lineHeight: '1', fontWeight: 600, letterSpacing: '-0.04em', color: 'var(--ac-display)' }} aria-hidden="true">{String(n).padStart(2, '0')}</span>
+        {n ? <span style={{ fontSize: '40px', lineHeight: '1', fontWeight: 600, letterSpacing: '-0.04em', color: 'var(--ac-display)' }} aria-hidden="true">{String(n).padStart(2, '0')}</span> : null}
         <h2 id={`${s.id}-title`} style={{ margin: 0, fontSize: 'clamp(30px, 3.2vw, 44px)', lineHeight: '1.05', fontWeight: 600, letterSpacing: '-0.03em' }}>{s.name}</h2>
         <p style={{ ...muted, maxWidth: '46ch' }}>{s.outcome}</p>
         <div style={{ width: '100%', padding: '22px', borderRadius: '22px', background: 'var(--ac-soft)', display: 'flex', flexDirection: 'column', gap: '10px' }} className="dc-row">
@@ -76,6 +77,7 @@ export function ServiceBlock({ s, n, tone }: { s: Service; n: number; tone: 'whi
           <ul style={{ margin: 0, padding: '0 0 0 18px', display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '15px', lineHeight: '1.5', color: 'var(--color-2a2a2a)' }} className="dc-row">{s.forWho.map(x => <li key={x}>{x}</li>)}</ul>
         </div>
         <Button>{s.cta}</Button>
+        {more ? <Link href={more} style={{ fontSize: '15px', fontWeight: 600 }}>More about {s.name}</Link> : null}
       </div>
       <div style={{ flex: '2 1 520px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '12px' }} className="dc-row">
         <h3 style={{ margin: 0, fontSize: '13px', fontWeight: 600, letterSpacing: '.14em', color: 'var(--muted)' }}>WHAT IS INCLUDED</h3>
@@ -115,14 +117,17 @@ export function Faq({ id = 'faq', items, intro }: { id?: string; items: QA[]; in
   </section>;
 }
 
-export function FaqSchema({ items }: { items: QA[] }) {
-  const data = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+export function JsonLd({ data }: { data: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
 }
 
-export function ServiceSchema({ services, url }: { services: Service[]; url: string }) {
-  const data = services.map(s => ({ '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.outcome, url: `${url}#${s.id}`, provider: { '@type': 'Organization', name: 'Aisrtix', url: 'https://aisrtix.com' } }));
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+export function FaqSchema({ items }: { items: QA[] }) {
+  return <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }} />;
+}
+
+/** Pass a page address, or a function when each service has its own page. */
+export function ServiceSchema({ services, url }: { services: Service[]; url: string | ((id: string) => string) }) {
+  return <JsonLd data={services.map(s => ({ '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.outcome, url: typeof url === 'string' ? `${url}#${s.id}` : url(s.id), provider: { '@id': ORG_ID } }))} />;
 }
 
 export function Closing({ title, accent, text, children }: { title: ReactNode; accent: ReactNode; text: ReactNode; children?: ReactNode }) {

@@ -3,12 +3,13 @@ import Headline from './Headline';
 import HeroFlow from './HeroFlow';
 import s from './HomeStudio.module.css';
 import { CTA_LABEL } from './blocks';
+import { aiPath } from '../lib/aiPages';
 
 const paths: [string, string, string, string, [string, string][]][] = [
  ['Build or fix a web product','/services','Web apps, SaaS, portals, websites and stores. New builds, or finishing one that stalled.','M3 4h18v16H3zM3 9h18M7 6v1',
   [['Custom web apps, SaaS and MVPs','/services#web-apps'],['Integrations and APIs','/services#integrations'],['Rescue, fix and finish','/services#rescue']]],
  ['Automate work with AI','/ai-solutions','AI assistants and agents that answer, qualify, book and update your systems, with a person approving what matters.','M3 8h16l-5-5M21 16H5l5 5',
-  [['AI chat assistants','/ai-solutions#chat-assistants'],['Workflow automation','/ai-solutions#workflow-automation'],['AI sales and CRM agents','/ai-solutions#sales-agents']]],
+  [['AI chat assistants',aiPath('chat-assistants')],['Workflow automation',aiPath('workflow-automation')],['AI sales and CRM agents',aiPath('sales-agents')]]],
 ];
 
 const projects=[['Water Me Right','/images/project-water-me-right'],['StatClash','/images/project-statclash']];
