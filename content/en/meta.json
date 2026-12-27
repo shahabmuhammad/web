@@ -19,7 +19,7 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Aisrtix\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Aisrtix\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
     ]
   },
   "about": {
@@ -42,7 +42,7 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
     ]
   },
   "ai-solutions": {
@@ -65,7 +65,7 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
     ]
   },
   "contact": {
@@ -88,7 +88,7 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
     ]
   },
   "how-we-work": {
@@ -111,7 +111,7 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Aisrtix\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Aisrtix\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
     ]
   },
   "index": {
@@ -134,7 +134,7 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
     ]
   },
   "privacy": {
@@ -157,7 +157,7 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
     ]
   },
   "services": {
@@ -180,7 +180,7 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
     ]
   },
   "work": {
@@ -203,7 +203,7 @@
       }
     ],
     "jsonLd": [
-      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"hello@aisrtix.com\"}"
+      "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"AISRTIX\",\"url\":\"https://aisrtix.com\",\"email\":\"aisrtix@gmail.com\"}"
     ]
   }
 }
