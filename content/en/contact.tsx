@@ -1,4 +1,5 @@
 import ContactForm from '../../components/ContactForm';
+import { FALLBACK_EMAIL } from '../../lib/contact';
 export default function PageContent(){return <>
 <section aria-labelledby="page-title" style={{position: "relative", overflow: "hidden", backgroundColor: "var(--neutral)", backgroundImage: "linear-gradient(180deg, transparent 40%, var(--neutral) 100%), repeating-linear-gradient(90deg, var(--color-rgba-255-255-255-0) 0 92px, var(--color-rgba-255-255-255-3) 92px 184px), linear-gradient(90deg, var(--s1) 0%, var(--s2) 22%, var(--s3) 42%, var(--s4) 60%, var(--s5) 67%, var(--s6) 79%, var(--s7) 90%, var(--s1) 100%)", padding: "168px 0 72px"} as import('react').CSSProperties} data-reveal="">
 <div style={{maxWidth: "1272px", margin: "0 auto", padding: "0 24px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "22px"} as import('react').CSSProperties} className="dc-row">
@@ -19,7 +20,7 @@ export default function PageContent(){return <>
 <li style={{display: "flex", gap: "14px"} as import('react').CSSProperties} className="dc-row"><span style={{flex: "none", display: "inline-flex", width: "32px", height: "32px", borderRadius: "50%", background: "var(--ac)", color: "var(--ac-on)", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: "600"} as import('react').CSSProperties}>3</span><div style={{display: "flex", flexDirection: "column", gap: "4px"} as import('react').CSSProperties} className="dc-row"><strong style={{fontSize: "16px"} as import('react').CSSProperties}>A written plan</strong><span style={{fontSize: "15px", lineHeight: "1.55", color: "var(--muted)"} as import('react').CSSProperties}>Scope, first milestone and a fixed price for the first stage.</span></div></li>
 </ol>
 </div>
-<a id="schedule" href="mailto:hello@aisrtix.com" dir="ltr">hello@aisrtix.com</a></aside>
+<a id="schedule" href={`mailto:${FALLBACK_EMAIL}`} dir="ltr">{FALLBACK_EMAIL}</a></aside>
 
 <div style={{flex: "1.5 1 560px", minWidth: "0", background: "var(--white)", borderRadius: "28px", padding: "clamp(24px, 4vw, 48px)", boxShadow: "0 30px 60px -30px var(--color-rgba-17-17-17-18)"} as import('react').CSSProperties}>
 
