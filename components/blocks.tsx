@@ -37,7 +37,7 @@ export function Section({ id, title, accent, intro, tone = 'white', children, as
   return <section id={id} aria-labelledby={`${id}-title`} style={{ background: tone === 'white' ? 'var(--white)' : 'var(--neutral)', padding: 'clamp(72px, 9vw, 112px) 0' }} data-reveal="">
     <div style={{ ...width, display: 'flex', flexDirection: 'column', gap: '40px' }} className="dc-row">
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '24px' }} className="dc-row">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '760px' }} className="dc-row">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '760px', marginRight: 'auto' }} className="dc-row">
           <h2 id={`${id}-title`} style={{ margin: 0, fontSize: 'clamp(34px, 4.2vw, 60px)', lineHeight: '1.05', fontWeight: 600, letterSpacing: '-0.03em', textWrap: 'balance' } as S}>{title}{accent ? <> <span className="it">{accent}</span></> : null}</h2>
           {intro ? <p style={muted}>{intro}</p> : null}
         </div>
