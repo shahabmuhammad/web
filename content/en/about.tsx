@@ -15,14 +15,14 @@ const principles: [string, string][] = [
 ];
 
 const skills: [string, string][] = [
-  ['7+ years of experience', 'Professional software development across frontend, backend, mobile, AI and cloud.'],
-  ['Web development', 'Web apps, SaaS products, portals, websites and integrations.'],
   ['AI agents and automation', 'Assistants, agents and workflows connected to real business tools.'],
+  ['Web development', 'Web apps, SaaS products, portals, websites and integrations.'],
   ['Cloud', 'Hosting and monitoring on Azure, AWS and Google Cloud.'],
+  ['7+ years of experience', 'Professional software development across AI, frontend, backend, mobile and cloud.'],
 ];
 
 export default function PageContent(){return <>
-<PageHero title="Web and AI engineering" accent="that lasts." intro="AISRTIX builds web products and AI agents for growing businesses, connects them to the tools those businesses already use, and stays to keep them running.">
+<PageHero title="AI and web engineering" accent="that lasts." intro="AISRTIX builds AI agents, automation and web products for growing businesses, connects them to the tools those businesses already use, and stays to keep them running.">
   <Button/>
 </PageHero>
 
@@ -30,7 +30,7 @@ export default function PageContent(){return <>
   <Grid min={250}>{facts.map(([t, d]) => <Card key={t} title={t}>{d}</Card>)}</Grid>
 </Section>
 
-<Section id="story" title="Neither a traditional agency" accent="nor an AI-only shop." intro="AI is only useful when the software around it is solid: reliable connections, clean data, secure hosting and screens people can use. That is why we do both web development and AI. We can take an idea from the first conversation to production, and keep improving it after launch.">
+<Section id="story" title="Neither a traditional agency" accent="nor an AI-only shop." intro="AI is only useful when the software around it is solid: reliable connections, clean data, secure hosting and screens people can use. That is why we do both AI and web development. We can take an idea from the first conversation to production, and keep improving it after launch.">
   <div/>
 </Section>
 

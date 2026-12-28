@@ -12,7 +12,7 @@ function Arrow(){
 }
 
 const links = [
-  ['/work','Work'], ['/services','Services'], ['/ai-solutions','AI solutions'],
+  ['/ai-solutions','AI solutions'], ['/services','Services'], ['/work','Work'],
   ['/how-we-work','Process'], ['/about','About']
 ]
 

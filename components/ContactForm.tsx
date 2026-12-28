@@ -70,7 +70,7 @@ export default function ContactForm(){
 
   return <form ref={form} onSubmit={submit} aria-labelledby="form-title" style={{display: "flex", flexDirection: "column", gap: "22px"}} className="dc-row">
 <div style={{display: "flex", flexDirection: "column", gap: "6px"}} className="dc-row">
-<h2 id="form-title" style={{margin: "0", fontSize: "28.84px", lineHeight: "1.3", fontWeight: "600", letterSpacing: "-0.025em"}}>Project inquiry</h2>
+<h2 id="form-title" style={{margin: "0", fontSize: "28.84px", lineHeight: "1.3", fontWeight: "600"}}>Project inquiry</h2>
 <p style={{margin: "0", fontSize: "14px", color: "var(--muted)"}}>Fields marked * are required.</p>
 </div>
 

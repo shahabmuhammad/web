@@ -111,10 +111,10 @@ export const bridge = {
 };
 
 export const homeFaq: QA[] = [
-  ['Can you take over an existing or half-finished project?', 'Yes. We start with an audit of the code and the setup, then give you a written list of what works, what is broken and what it will take to finish. You decide whether to continue.'],
   ['Can you add AI to our current website or software?', 'Yes. We connect AI features to your existing product through its backend, such as an assistant, smart search or document reading. In most cases nothing needs to be rebuilt.'],
-  ['Which tools can you connect to?', 'Most tools that offer an API (a way for software to talk to other software). That includes CRMs, payment providers, email, calendars, messaging apps, spreadsheets and accounting tools. If we are unsure about a tool, we check before we quote.'],
   ['How do you stop an AI agent from giving wrong answers or acting on its own?', 'An AI agent is software that can take steps for you, such as replying or updating a record. We limit what it can do, make it answer from your own content, test it on real examples, and require a person to approve important actions. Every action is logged.'],
+  ['Which tools can you connect to?', 'Most tools that offer an API (a way for software to talk to other software). That includes CRMs, payment providers, email, calendars, messaging apps, spreadsheets and accounting tools. If we are unsure about a tool, we check before we quote.'],
+  ['Can you take over an existing or half-finished project?', 'Yes. We start with an audit of the code and the setup, then give you a written list of what works, what is broken and what it will take to finish. You decide whether to continue.'],
   ['What happens to our data?', 'We work in your accounts where possible, give the system access only to the data it needs and can sign an NDA before you share details. We agree how data is stored and used before work starts.'],
   ['Do we own the code?', 'Yes. Your contract assigns the project code and intellectual property to you after payment, and the work happens in your repository from day one.'],
   ['Can we start small?', 'Yes. Most projects start with a short audit or scope, then one small milestone. You see it working before you commit to more.'],

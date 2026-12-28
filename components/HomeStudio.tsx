@@ -6,10 +6,10 @@ import { CTA_LABEL } from './blocks';
 import { aiPath } from '../lib/aiPages';
 
 const paths: [string, string, string, string, [string, string][]][] = [
- ['Build or fix a web product','/services','Web apps, SaaS, portals, websites and stores. New builds, or finishing one that stalled.','M3 4h18v16H3zM3 9h18M7 6v1',
-  [['Custom web apps, SaaS and MVPs','/services#web-apps'],['Integrations and APIs','/services#integrations'],['Rescue, fix and finish','/services#rescue']]],
  ['Automate work with AI','/ai-solutions','AI assistants and agents that answer, qualify, book and update your systems, with a person approving what matters.','M3 8h16l-5-5M21 16H5l5 5',
   [['AI chat assistants',aiPath('chat-assistants')],['Workflow automation',aiPath('workflow-automation')],['AI sales and CRM agents',aiPath('sales-agents')]]],
+ ['Build or fix a web product','/services','Web apps, SaaS, portals, websites and stores. New builds, or finishing one that stalled.','M3 4h18v16H3zM3 9h18M7 6v1',
+  [['Custom web apps, SaaS and MVPs','/services#web-apps'],['Integrations and APIs','/services#integrations'],['Rescue, fix and finish','/services#rescue']]],
 ];
 
 const projects=[['Water Me Right','/images/project-water-me-right'],['StatClash','/images/project-statclash']];
@@ -21,7 +21,7 @@ export default function Studio(){
     <div className={s.hero}>
       <div>
         <Headline/>
-        <p>We build web apps and AI agents that connect to the systems your business already uses. After launch, we stay to keep them running.</p>
+        <p>We build AI agents, automation and web apps that connect to the systems your business already uses. After launch, we stay to keep them running.</p>
         <div className={s.links}><Link href="/contact">{CTA_LABEL} {arrow}</Link><Link href="#paths">See what we build {arrow}</Link></div>
       </div>
       <HeroFlow/>
