@@ -1,8 +1,8 @@
 // Shared by the contact form and its API route.
 export const SERVICES: Record<string, string> = {
+  ai: 'An AI agent or automation',
   'new-build': 'A new build',
   fix: 'Fix or finish an existing project',
-  ai: 'An AI agent or automation',
   support: 'Ongoing support',
   unsure: 'Not sure yet',
 };
