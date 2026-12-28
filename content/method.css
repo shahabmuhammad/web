@@ -18,7 +18,7 @@
 .method .currency-label{display:flex;gap:14px;align-items:center;font-size:15px;margin-bottom:24px}
 .method select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;padding:10px;min-height:44px}
 .method .price-lines p,.method summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:21px 0;margin:0;border-top:1px solid var(--line);font-size:clamp(17px,1.55vw,22px);line-height:1.35}
-.method [data-price]{font-variant-numeric:tabular-nums;color:var(--ac-text);white-space:nowrap;font-weight:600}
+.method [data-price]{color:var(--ac-text);white-space:nowrap;font-weight:600}
 .method .price-lines{margin-bottom:24px;border-bottom:1px solid var(--line)}
 .method summary{list-style:none;cursor:pointer}
 .method summary::-webkit-details-marker{display:none}
