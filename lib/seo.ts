@@ -23,6 +23,10 @@ export function seo(path: string, { title, description }: { title: string; descr
 // Who AISRTIX is. The About page shows the same facts, so change them here and both stay in step.
 export const CITY = 'Islamabad';
 export const LEAD = { name: 'Muhammad Shahab', role: 'co-founder and senior AI engineer' };
+export const PARTNERS = [
+  { name: 'Hushaam Shah', role: 'senior software engineer' },
+  { name: 'Muhammad Suleman Khan', role: 'AI engineer' },
+];
 
 // Only facts that the site also shows. City only: no street address, phone, rating or founding date.
 export const siteGraph = {
@@ -39,6 +43,7 @@ export const siteGraph = {
       email: FALLBACK_EMAIL,
       address: { '@type': 'PostalAddress', addressLocality: CITY, addressCountry: 'PK' },
       founder: { '@type': 'Person', name: LEAD.name, jobTitle: LEAD.role },
+      member: PARTNERS.map(({ name, role }) => ({ '@type': 'Person', name, jobTitle: role })),
       sameAs: PROFILES,
     },
     { '@type': 'WebSite', '@id': `${SITE}/#website`, name: BRAND, alternateName: ['Aisrtix', 'aisrtix.com'], url: SITE, inLanguage: 'en', publisher: { '@id': ORG_ID } },
