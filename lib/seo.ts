@@ -20,7 +20,11 @@ export function seo(path: string, { title, description }: { title: string; descr
   return { title, description, alternates: { canonical: url }, openGraph: { type: 'website', siteName: BRAND, url, title, description, images: copy.index.og.images } };
 }
 
-// Only facts that the site also shows. No address, phone, rating or founding date, because the site states none.
+// Who AISRTIX is. The About page shows the same facts, so change them here and both stay in step.
+export const CITY = 'Islamabad';
+export const LEAD = { name: 'Muhammad Shahab', role: 'co-founder and senior AI engineer' };
+
+// Only facts that the site also shows. City only: no street address, phone, rating or founding date.
 export const siteGraph = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -30,9 +34,11 @@ export const siteGraph = {
       name: BRAND,
       alternateName: 'Aisrtix',
       url: SITE,
-      logo: `${SITE}/apple-icon.png`,
+      logo: `${SITE}/icon.png`,
       description: copy.about.description,
       email: FALLBACK_EMAIL,
+      address: { '@type': 'PostalAddress', addressLocality: CITY, addressCountry: 'PK' },
+      founder: { '@type': 'Person', name: LEAD.name, jobTitle: LEAD.role },
       sameAs: PROFILES,
     },
     { '@type': 'WebSite', '@id': `${SITE}/#website`, name: BRAND, alternateName: ['Aisrtix', 'aisrtix.com'], url: SITE, inLanguage: 'en', publisher: { '@id': ORG_ID } },
