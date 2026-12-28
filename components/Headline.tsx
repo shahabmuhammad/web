@@ -3,14 +3,15 @@ import {useEffect,useRef} from 'react';
 import s from './HomeStudio.module.css';
 
 // The main headline deletes itself and types the next line, on a loop. Each line has three short rows,
-// at most 5.5em wide, so it fits a phone and never changes the height of the page.
+// at most 7.2em wide, so it fits a phone and never changes the height of the page.
 const LINES=[
-  'Software that\nworks with\nyour tools',
-  'Software that\nbrings your\nidea to life',
   'AI agents that\nanswer your\ncustomers',
   'Workflows that\nclear your\nadmin work',
+  'Software that\nworks with\nyour tools',
+  'Software that\nbrings your\nidea to life',
   'Web apps that\nfit the way\nyou work',
 ];
+const ROW=1.04; // the line height of the headline in HomeStudio.module.css
 const TYPE=42,ERASE=18,HOLD=2400; // milliseconds a letter, and how long a finished line stays
 
 export default function Headline(){
@@ -26,7 +27,7 @@ export default function Headline(){
         letter.setStart(out.firstChild!,value.length-1);letter.setEnd(out.firstChild!,value.length);
         x=(letter.getBoundingClientRect().right-live.getBoundingClientRect().left)/parseFloat(getComputedStyle(live).fontSize);
       }
-      end.style.transform=`translate(${x.toFixed(3)}em,${(value.split('\n').length-1)*.93}em)`;
+      end.style.transform=`translate(${x.toFixed(3)}em,${(value.split('\n').length-1)*ROW}em)`;
     };
     const wait=(ms:number)=>{clearTimeout(timer);if(playing&&visible&&loaded)timer=window.setTimeout(step,ms)};
     function step(){
@@ -62,7 +63,7 @@ export default function Headline(){
     return ()=>{clearTimeout(timer);removeEventListener('load',ready);removeEventListener('hero-motion',pressed);watch.disconnect()};
   },[]);
   return <div className={s.headline}>
-    <h1 id="hero-title">Software that<br/>works with<br/>your tools<b>.</b></h1>
+    <h1 id="hero-title">AI agents that<br/>answer your<br/>customers<b>.</b></h1>
     <div ref={box} className={s.rewrite} aria-hidden="true" hidden><span ref={words}/><b ref={dot}>.</b></div>
   </div>;
 }

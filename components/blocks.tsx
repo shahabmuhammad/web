@@ -20,7 +20,7 @@ export function Button({ href = '/contact', children = CTA_LABEL, white = false 
 export function PageHero({ title, accent, intro, children }: { title: ReactNode; accent?: ReactNode; intro: ReactNode; children?: ReactNode }) {
   return <section aria-labelledby="page-title" style={{ position: 'relative', overflow: 'hidden', backgroundColor: 'var(--neutral)', backgroundImage: 'linear-gradient(180deg, transparent 40%, var(--neutral) 100%), repeating-linear-gradient(90deg, var(--color-rgba-255-255-255-0) 0 92px, var(--color-rgba-255-255-255-3) 92px 184px), linear-gradient(90deg, var(--s1) 0%, var(--s2) 22%, var(--s3) 42%, var(--s4) 60%, var(--s5) 67%, var(--s6) 79%, var(--s7) 90%, var(--s1) 100%)', padding: '168px 0 88px' }} data-reveal="">
     <div style={{ ...width, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '24px' }} className="dc-row">
-      <h1 id="page-title" style={{ margin: 0, maxWidth: '1000px', fontSize: 'clamp(40px, 5.4vw, 76px)', lineHeight: '0.98', fontWeight: 600, letterSpacing: '-0.03em', textWrap: 'balance' } as S}>{title}{accent ? <> <span className="it" style={{ color: 'var(--ac-display)', fontSize: '1.1em' }}>{accent}</span></> : null}</h1>
+      <h1 id="page-title" style={{ margin: 0, maxWidth: '1000px', fontSize: 'clamp(40px, 5.4vw, 76px)', lineHeight: '1.06', fontWeight: 600, letterSpacing: '-0.01em', textWrap: 'balance' } as S}>{title}{accent ? <> <span className="it" style={{ color: 'var(--ac-display)' }}>{accent}</span></> : null}</h1>
       <p style={{ margin: 0, maxWidth: '700px', fontSize: 'clamp(17px, 1.5vw, 20.736px)', lineHeight: '1.45', color: 'var(--muted)' }}>{intro}</p>
       {children}
     </div>
@@ -38,7 +38,7 @@ export function Section({ id, title, accent, intro, tone = 'white', children, as
     <div style={{ ...width, display: 'flex', flexDirection: 'column', gap: '40px' }} className="dc-row">
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '24px' }} className="dc-row">
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '760px', marginRight: 'auto' }} className="dc-row">
-          <h2 id={`${id}-title`} style={{ margin: 0, fontSize: 'clamp(34px, 4.2vw, 60px)', lineHeight: '1.05', fontWeight: 600, letterSpacing: '-0.03em', textWrap: 'balance' } as S}>{title}{accent ? <> <span className="it">{accent}</span></> : null}</h2>
+          <h2 id={`${id}-title`} style={{ margin: 0, fontSize: 'clamp(34px, 4.2vw, 60px)', lineHeight: '1.1', fontWeight: 600, letterSpacing: '-0.01em', textWrap: 'balance' } as S}>{title}{accent ? <> <span className="it">{accent}</span></> : null}</h2>
           {intro ? <p style={muted}>{intro}</p> : null}
         </div>
         {aside}
@@ -69,18 +69,18 @@ export function ServiceBlock({ s, n, tone, more }: { s: Service; n?: number; ton
   return <section id={s.id} aria-labelledby={`${s.id}-title`} style={{ background: tone === 'white' ? 'var(--white)' : 'var(--neutral)', padding: 'clamp(64px, 8vw, 96px) 0' }} data-reveal="">
     <div style={{ ...width, display: 'flex', flexWrap: 'wrap', gap: '40px 64px' }} className="dc-row">
       <div style={{ flex: '1 1 340px', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }} className="dc-row">
-        {n ? <span style={{ fontSize: '40px', lineHeight: '1', fontWeight: 600, letterSpacing: '-0.04em', color: 'var(--ac-display)' }} aria-hidden="true">{String(n).padStart(2, '0')}</span> : null}
-        <h2 id={`${s.id}-title`} style={{ margin: 0, fontSize: 'clamp(30px, 3.2vw, 44px)', lineHeight: '1.05', fontWeight: 600, letterSpacing: '-0.03em' }}>{s.name}</h2>
+        {n ? <span style={{ fontSize: '40px', lineHeight: '1', fontWeight: 600, letterSpacing: '-0.01em', color: 'var(--ac-display)' }} aria-hidden="true">{String(n).padStart(2, '0')}</span> : null}
+        <h2 id={`${s.id}-title`} style={{ margin: 0, fontSize: 'clamp(30px, 3.2vw, 44px)', lineHeight: '1.1', fontWeight: 600, letterSpacing: '-0.01em' }}>{s.name}</h2>
         <p style={{ ...muted, maxWidth: '46ch' }}>{s.outcome}</p>
         <div style={{ width: '100%', padding: '22px', borderRadius: '22px', background: 'var(--ac-soft)', display: 'flex', flexDirection: 'column', gap: '10px' }} className="dc-row">
-          <span style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '.14em', color: 'var(--ac-soft-text)' }}>A GOOD FIT IF YOU</span>
+          <span style={{ fontSize: '15px', fontWeight: 600, color: 'var(--ac-soft-text)' }}>A good fit if you</span>
           <ul style={{ margin: 0, padding: '0 0 0 18px', display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '15px', lineHeight: '1.5', color: 'var(--color-2a2a2a)' }} className="dc-row">{s.forWho.map(x => <li key={x}>{x}</li>)}</ul>
         </div>
         <Button>{s.cta}</Button>
         {more ? <Link href={more} style={{ fontSize: '15px', fontWeight: 600 }}>More about {s.name}</Link> : null}
       </div>
       <div style={{ flex: '2 1 520px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '12px' }} className="dc-row">
-        <h3 style={{ margin: 0, fontSize: '13px', fontWeight: 600, letterSpacing: '.14em', color: 'var(--muted)' }}>WHAT IS INCLUDED</h3>
+        <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 600 }}>What is included</h3>
         <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '12px' }} className="dc-grid">
           {s.includes.map(x => <li key={x} style={{ background: card, borderRadius: '20px', padding: '20px 22px', fontSize: '16px', lineHeight: '1.5' }}>{x}</li>)}
         </ul>
@@ -106,12 +106,12 @@ export function Faq({ id = 'faq', items, intro }: { id?: string; items: QA[]; in
   return <section id={id} aria-labelledby={`${id}-title`} style={{ background: 'var(--neutral)', padding: 'clamp(72px, 9vw, 120px) 0' }} data-reveal="">
     <div style={{ ...width, display: 'flex', flexWrap: 'wrap', gap: '48px 72px' }} className="dc-row">
       <div style={{ flex: '1 1 320px', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }} className="dc-row">
-        <h2 id={`${id}-title`} style={{ margin: 0, fontSize: 'clamp(36px, 3.4vw, 48px)', lineHeight: '1', fontWeight: 650, letterSpacing: '-0.045em' }}>Questions?<br /><span className="it" style={{ color: 'var(--ac-display)' }}>Straight answers.</span></h2>
+        <h2 id={`${id}-title`} style={{ margin: 0, fontSize: 'clamp(36px, 3.4vw, 48px)', lineHeight: '1.1', fontWeight: 600, letterSpacing: '-0.01em' }}>Questions?<br /><span className="it" style={{ color: 'var(--ac-display)' }}>Straight answers.</span></h2>
         <p style={{ margin: 0, fontSize: '16px', lineHeight: '1.6', color: 'var(--muted)' }}>{intro || 'What owners usually ask before they hire us.'}</p>
         <p style={{ margin: 0, fontSize: '15px', color: 'var(--muted)' }}>Something else? <Link href="/contact" style={{ fontWeight: 600, textDecoration: 'none' }}>Ask us directly ↗</Link></p>
       </div>
       <div style={{ flex: '2 1 560px', minWidth: 0 }}>
-        {items.map(([q, a]) => <details key={q} style={{ borderBottom: '1px solid var(--color-e5e1dd)' }}><summary style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px', minHeight: '76px', padding: '18px 0', fontSize: '18px', fontWeight: 600, letterSpacing: '-0.01em' }} className="dc-row">{q}<span className="faq-icon" aria-hidden="true" style={{ flex: 'none', display: 'inline-flex', width: '36px', height: '36px', borderRadius: '50%', border: '1px solid var(--color-d9d3ce)', background: 'var(--white)', alignItems: 'center', justifyContent: 'center', fontSize: '20px', fontWeight: 400 }}>+</span></summary><p style={{ margin: '0 0 24px', maxWidth: '700px', fontSize: '16px', lineHeight: '1.65', color: 'var(--muted)' }}>{a}</p></details>)}
+        {items.map(([q, a]) => <details key={q} style={{ borderBottom: '1px solid var(--color-e5e1dd)' }}><summary style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px', minHeight: '76px', padding: '18px 0', fontSize: '18px', fontWeight: 600 }} className="dc-row">{q}<span className="faq-icon" aria-hidden="true" style={{ flex: 'none', display: 'inline-flex', width: '36px', height: '36px', borderRadius: '50%', border: '1px solid var(--color-d9d3ce)', background: 'var(--white)', alignItems: 'center', justifyContent: 'center', fontSize: '20px', fontWeight: 400 }}>+</span></summary><p style={{ margin: '0 0 24px', maxWidth: '700px', fontSize: '16px', lineHeight: '1.65', color: 'var(--muted)' }}>{a}</p></details>)}
       </div>
     </div>
   </section>;
@@ -134,7 +134,7 @@ export function Closing({ title, accent, text, children }: { title: ReactNode; a
   return <section id="cta" aria-labelledby="cta-title" style={{ background: 'var(--white)', padding: 'clamp(56px, 8vw, 104px) 0' }} data-reveal="">
     <div style={width}>
       <div style={{ borderRadius: '32px', background: 'color-mix(in srgb, var(--ac) 4%, var(--white))', backgroundImage: 'radial-gradient(ellipse 80% 90% at 50% 110%, color-mix(in srgb, var(--ac) 30%, var(--white)) 0%, color-mix(in srgb, var(--ac) 10%, transparent) 45%, transparent 75%), radial-gradient(color-mix(in srgb, var(--ac) 12%, transparent) 1px, transparent 1px)', backgroundSize: '100% 100%, 22px 22px', padding: 'clamp(48px, 7vw, 96px) clamp(20px, 5vw, 72px)', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '24px' }} className="dc-row">
-        <h2 id="cta-title" style={{ margin: 0, maxWidth: '1000px', fontSize: 'clamp(38px, 5.6vw, 80px)', lineHeight: '0.95', fontWeight: 650, letterSpacing: '-0.055em', textWrap: 'balance' } as S}>{title}<br /><span className="it" style={{ color: 'var(--ac-display)', letterSpacing: '-0.03em' }}>{accent}</span></h2>
+        <h2 id="cta-title" style={{ margin: 0, maxWidth: '1000px', fontSize: 'clamp(38px, 5.6vw, 80px)', lineHeight: '1.06', fontWeight: 600, letterSpacing: '-0.01em', textWrap: 'balance' } as S}>{title}<br /><span className="it" style={{ color: 'var(--ac-display)' }}>{accent}</span></h2>
         <p style={{ margin: 0, maxWidth: '640px', fontSize: '18px', lineHeight: '1.6', color: 'var(--muted)' }}>{text}</p>
         {children || <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '12px' }} className="dc-row"><Button /></div>}
       </div>

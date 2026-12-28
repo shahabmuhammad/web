@@ -11,7 +11,8 @@ const WORDS={
   flow:['It runs your','workflow'],steps:['New order','Check stock','Send invoice','Update CRM'],
   build:['We build it into your','website, app or CRM'],
 };
-const font=(size:number,weight:number)=>`${weight} ${size}px Arial,sans-serif`;
+let family='Arial,sans-serif'; // run() swaps in the site's own typeface
+const font=(size:number,weight:number)=>`${weight} ${size}px ${family}`;
 
 type Point=[number,number];
 type Box=[x:number,y:number,w:number,h:number,hot:number]; // from the left edge, centred vertically
@@ -150,7 +151,7 @@ export function draw(c:CanvasRenderingContext2D,time:number){
     });
   }
   if(scene===1){
-    say(WORDS.chat,-198,-114,32,700,INK,title);
+    say(WORDS.chat,-198,-114,31,700,INK,title);
     say(WORDS.ask,-198,-42,31,400,INK,step(u,1.8,2.2));
     const all=width+4;
     reveal(ANSWER[0]-10,ANSWER[1],all*answered(u),()=>say(WORDS.answer,ANSWER[0]-8,ANSWER[1],34,700,WORD,1));
@@ -170,6 +171,7 @@ export function draw(c:CanvasRenderingContext2D,time:number){
 /** Runs the animation on a canvas. */
 export function run(canvas:HTMLCanvasElement){
   const c=canvas.getContext('2d');
+  family=getComputedStyle(canvas).fontFamily;
   let time=FIRST,last=0,frame=0,timer=0,playing=true,visible=true,ready=document.readyState==='complete';
   const paint=()=>{
     const width=Math.min(1400,Math.round(canvas.clientWidth*devicePixelRatio)),height=Math.round(width*.8);
@@ -187,6 +189,8 @@ export function run(canvas:HTMLCanvasElement){
     cancelAnimationFrame(frame);
     if(playing&&visible&&ready){last=performance.now();frame=requestAnimationFrame(tick)}else paint();
   };
+  // Words drawn before the typeface has arrived are measured and drawn again.
+  Promise.all([400,700].map(weight=>document.fonts.load(font(30,weight)))).then(()=>{answerWidth=0;paint()},()=>{});
   const resize=new ResizeObserver(paint);resize.observe(canvas);
   // Changes can arrive together, so only the last one says whether the canvas is in view now.
   const watch=new IntersectionObserver(entries=>{visible=entries[entries.length-1].isIntersecting;sync()});watch.observe(canvas);
