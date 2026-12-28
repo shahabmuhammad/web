@@ -1,9 +1,9 @@
 import { PageHero, Section, Grid, Card, Closing, Button } from '../../components/blocks';
-import { BRAND, CITY, LEAD } from '../../lib/seo';
+import { BRAND, CITY, LEAD, PARTNERS } from '../../lib/seo';
 
 const facts: [string, string][] = [
   ['Where we are', `${CITY}, Pakistan. We work with clients online, and in person in ${CITY}.`],
-  ['Who leads it', `${LEAD.name}, ${LEAD.role}, leads it with two partners.`],
+  ['Who leads it', `${LEAD.name}, ${LEAD.role}, leads it with ${PARTNERS.map((p) => `${p.name}, ${p.role}`).join(', and ')}.`],
   ['The name', `One word, spelled ${BRAND.split('').join('-')}. The website is aisrtix.com.`],
 ];
 
