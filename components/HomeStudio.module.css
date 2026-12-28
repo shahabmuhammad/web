@@ -30,7 +30,7 @@
 .photos img{width:100%;height:auto;aspect-ratio:1.6;object-fit:cover}
 @media(max-width:800px){
 .hero,.split,.photos{grid-template-columns:100%;gap:24px}
-.hero{padding-top:38px}.studio h1,.studio .rewrite{font-size:clamp(36px,12.2vw,88px)}.studio h1{margin:24px 0}
+.hero{padding-top:38px}.studio h1,.studio .rewrite{font-size:clamp(36px,12vw,88px)}.studio h1{margin:24px 0}
 .figure{width:min(100%,470px);margin:auto}
 .links{gap:14px}.links a{font-size:14px;gap:6px}.links a:first-child{padding:14px}
 .split h2{margin-bottom:0}.offer{gap:12px}
