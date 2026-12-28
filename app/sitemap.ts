@@ -4,14 +4,14 @@ import { aiPages } from '../lib/aiPages';
 
 // Change a page's date when its wording changes. Google reads this date and ignores priority and change frequency.
 const pages: [string, string][] = [
-  ['', '2026-12-27'],
-  ['/services', '2026-12-27'],
+  ['', '2026-12-29'],
+  ['/services', '2026-12-29'],
   ['/ai-solutions', '2026-12-27'],
   ...aiPages.map((p): [string, string] => [`/ai-solutions/${p.slug}`, '2026-12-27']),
-  ['/work', '2026-12-27'],
-  ['/how-we-work', '2026-12-27'],
-  ['/about', '2026-12-27'],
-  ['/contact', '2026-12-27'],
+  ['/work', '2026-12-29'],
+  ['/how-we-work', '2026-12-29'],
+  ['/about', '2026-12-29'],
+  ['/contact', '2026-12-29'],
   ['/privacy', '2026-12-25'],
 ];
 
