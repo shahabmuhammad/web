@@ -25,9 +25,9 @@ export default function PageContent(){return <div className="method">
 <h2>Ways to<br />start.</h2><div>
 <label className="currency-label" htmlFor="currency">Display currency <select id="currency"><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option><option>SAR</option><option>PKR</option></select></label><div className="price-lines">
 <p><span>Audit or scope · fixed, 1 week</span><span dir="ltr" data-price="discovery">{formatPrice(PRICES.discovery, "USD")}</span></p>
+<p><span>AI assistant proof of value · from</span><span dir="ltr" data-price="ragPoc">{formatPrice(PRICES.ragPoc, "USD")}</span></p>
 <p><span>Product MVP · from</span><span dir="ltr" data-price="mvp">{formatPrice(PRICES.mvp, "USD")}</span></p>
 <p><span>Ongoing development · per month, from</span><span dir="ltr" data-price="dedicated">{formatPrice(PRICES.dedicated, "USD")}</span></p>
-<p><span>AI assistant proof of value · from</span><span dir="ltr" data-price="ragPoc">{formatPrice(PRICES.ragPoc, "USD")}</span></p>
 <p><span>WordPress site · from</span><span dir="ltr" data-price="wordpress">{formatPrice(PRICES.wordpress, "USD")}</span></p>
 <p><span>Advisory · per hour, from</span><span dir="ltr" data-price="hourly">{formatPrice(PRICES.hourly, "USD")}</span></p></div>
 <p>Invoices follow agreed milestones. Currency and payment method are set in the proposal.</p></div></section>

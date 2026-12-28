@@ -15,11 +15,11 @@ const problems: [string, string, string][] = [
 
 const industries: [string, string][] = [
   ['E-commerce', 'An assistant that answers order and returns questions and updates the support inbox.'],
-  ['Healthcare and clinics', 'Online booking with reminders, and intake forms that go straight into your system.'],
   ['Real estate', 'An agent that replies to property enquiries, qualifies buyers and books viewings into the calendar.'],
-  ['Restaurants and hospitality', 'Table booking and online ordering on your site, with orders sent to the kitchen and accounts.'],
+  ['Professional services', 'An assistant that answers from your own policies, and a client portal for documents and deadlines.'],
   ['Home services and trades', 'Quote requests captured from your site, jobs scheduled and customers sent updates automatically.'],
-  ['Professional services', 'A client portal for documents and deadlines, and an assistant that answers from your own policies.'],
+  ['Healthcare and clinics', 'Online booking with reminders, and intake forms that go straight into your system.'],
+  ['Restaurants and hospitality', 'Table booking and online ordering on your site, with orders sent to the kitchen and accounts.'],
 ];
 
 const steps: [string, string][] = [
@@ -45,11 +45,7 @@ export default function PageContent(){return <>
   <Grid>{problems.map(([t, d, icon]) => <Card key={t} title={t} icon={icon}>{d}</Card>)}</Grid>
 </Section>
 
-<Section id="web" title="Web" accent="development." intro="New products, connected tools, and projects that need finishing." aside={<Button href="/services" white>All web services</Button>}>
-  <Grid min={260}>{webServices.map(s => <Card key={s.id} title={s.name} tone="neutral" href={`/services#${s.id}`} link="See what is included">{s.outcome}</Card>)}</Grid>
-</Section>
-
-<Section id="ai" tone="neutral" title="Agentic AI and" accent="automation." intro="An AI agent is software that can take steps for you, such as replying, booking or updating a record. Ours work within limits you set, and people approve the important actions." aside={<Button href="/ai-solutions" white>All AI services</Button>}>
+<Section id="ai" title="Agentic AI and" accent="automation." intro="An AI agent is software that can take steps for you, such as replying, booking or updating a record. Ours work within limits you set, and people approve the important actions." aside={<Button href="/ai-solutions" white>All AI services</Button>}>
   <Flow label="Example: how an AI sales agent handles a new enquiry" steps={[
     ['Enquiry arrives', 'From your website, email or WhatsApp.'],
     ['Agent qualifies', 'Asks the questions you set.'],
@@ -57,11 +53,15 @@ export default function PageContent(){return <>
     ['CRM updated', 'Contact and notes saved.'],
     ['Person approves', 'Your team checks the follow-up before it goes.'],
   ]}/>
-  <Grid min={260}>{aiServices.map(s => <Card key={s.id} title={s.name} href={aiPath(s.id)} link="See what is included">{s.outcome}</Card>)}</Grid>
+  <Grid min={260}>{aiServices.map(s => <Card key={s.id} title={s.name} tone="neutral" href={aiPath(s.id)} link="See what is included">{s.outcome}</Card>)}</Grid>
 </Section>
 
-<Section id="add-ai" title={bridge.title} intro={bridge.text} aside={<Button>Add AI to my product</Button>}>
-  <Grid min={220}>{bridge.items.map(x => <Card key={x} title={x} tone="neutral" />)}</Grid>
+<Section id="add-ai" tone="neutral" title={bridge.title} intro={bridge.text} aside={<Button>Add AI to my product</Button>}>
+  <Grid min={220}>{bridge.items.map(x => <Card key={x} title={x}/>)}</Grid>
+</Section>
+
+<Section id="web" title="Web" accent="development." intro="New products, connected tools, and projects that need finishing." aside={<Button href="/services" white>All web services</Button>}>
+  <Grid min={260}>{webServices.map(s => <Card key={s.id} title={s.name} tone="neutral" href={`/services#${s.id}`} link="See what is included">{s.outcome}</Card>)}</Grid>
 </Section>
 
 <Section id="process" tone="neutral" title="How we" accent="work." intro="Small steps, a fixed plan and working software early." aside={<Button href="/how-we-work" white>Our process in detail</Button>}>
