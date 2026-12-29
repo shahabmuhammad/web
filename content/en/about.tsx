@@ -9,10 +9,10 @@ const facts: [string, string][] = [
 
 // The engineers' own experience, not client projects.
 const experience: [string, string][] = [
-  ['AI that answers from your documents (RAG)', 'The assistant looks up the answer in your own files, such as manuals, policies or price lists, so people get your information instead of a guess.'],
-  ['AI trained on your examples (fine-tuning)', 'When a general model is not close enough, we train it on your own examples, so it follows your wording, your format and your way of working.'],
-  ['AI connected to your tools (MCP)', 'MCP servers and other tool connections let an agent look things up and take steps in the apps you already use, such as your email, calendar or CRM.'],
-  ['The software around it', 'Web apps, APIs and databases, so the AI works inside a product your team can use every day.'],
+  ['AI that answers from documents (RAG)', 'They have worked on assistants that look up the answer in a company’s own documents and data, instead of guessing.'],
+  ['AI trained on your own examples (fine-tuning)', 'They have built tools that let people fine-tune their own AI model, so it follows their wording, their format and their way of working.'],
+  ['AI connected to everyday tools (MCP)', 'They have used MCP servers and other tool connections to let AI agents look things up and take steps in the apps a business already uses.'],
+  ['The software around it', 'They have built web apps, APIs and databases, so AI can work inside a product people use every day.'],
 ];
 
 const principles: [string, string][] = [
@@ -38,7 +38,7 @@ export default function PageContent(){return <>
   <Grid min={250}>{facts.map(([t, d]) => <Card key={t} title={t}>{d}</Card>)}</Grid>
 </Section>
 
-<Section id="experience" title="The engineers" accent="behind AISRTIX." intro="Our team has hands-on experience with the technology behind useful AI, and with building the software it runs in. Here is what that means for your business.">
+<Section id="experience" title="The engineers" accent="behind AISRTIX." intro="In their careers, our engineers have worked with the technology behind useful AI and built the software it runs in. Here is what that experience covers.">
   <Grid min={250}>{experience.map(([t, d]) => <Card key={t} title={t} tone="neutral">{d}</Card>)}</Grid>
 </Section>
 
