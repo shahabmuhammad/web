@@ -7,6 +7,14 @@ const facts: [string, string][] = [
   ['The name', `One word, spelled ${BRAND.split('').join('-')}. The website is aisrtix.com.`],
 ];
 
+// The engineers' own experience, not client projects.
+const experience: [string, string][] = [
+  ['AI that answers from documents (RAG)', 'They have worked on assistants that look up the answer in a company’s own documents and data, instead of guessing.'],
+  ['AI trained on your own examples (fine-tuning)', 'They have built tools that let people fine-tune their own AI model, so it follows their wording, their format and their way of working.'],
+  ['AI connected to everyday tools (MCP)', 'They have used MCP servers and other tool connections to let AI agents look things up and take steps in the apps a business already uses.'],
+  ['The software around it', 'They have built web apps, APIs and databases, so AI can work inside a product people use every day.'],
+];
+
 const principles: [string, string][] = [
   ['Practical first', 'We suggest AI only where it saves real time or money, and say so when a simpler fix is better.'],
   ['Understand before building', 'We learn how your business and tools work today before proposing anything.'],
@@ -30,16 +38,20 @@ export default function PageContent(){return <>
   <Grid min={250}>{facts.map(([t, d]) => <Card key={t} title={t}>{d}</Card>)}</Grid>
 </Section>
 
-<Section id="story" title="Neither a traditional agency" accent="nor an AI-only shop." intro="AI is only useful when the software around it is solid: reliable connections, clean data, secure hosting and screens people can use. That is why we do both AI and web development. We can take an idea from the first conversation to production, and keep improving it after launch.">
+<Section id="experience" title="The engineers" accent="behind AISRTIX." intro="In their careers, our engineers have worked with the technology behind useful AI and built the software it runs in. Here is what that experience covers.">
+  <Grid min={250}>{experience.map(([t, d]) => <Card key={t} title={t} tone="neutral">{d}</Card>)}</Grid>
+</Section>
+
+<Section id="story" tone="neutral" title="Neither a traditional agency" accent="nor an AI-only shop." intro="AI is only useful when the software around it is solid: reliable connections, clean data, secure hosting and screens people can use. That is why we do both AI and web development. We can take an idea from the first conversation to production, and keep improving it after launch.">
   <div/>
 </Section>
 
-<Section id="principles" tone="neutral" title="How we" accent="work.">
-  <Grid min={250}>{principles.map(([t, d], i) => <Card key={t} title={`${String(i + 1).padStart(2, '0')} · ${t}`}>{d}</Card>)}</Grid>
+<Section id="principles" title="How we" accent="work.">
+  <Grid min={250}>{principles.map(([t, d], i) => <Card key={t} title={`${String(i + 1).padStart(2, '0')} · ${t}`} tone="neutral">{d}</Card>)}</Grid>
 </Section>
 
-<Section id="skills" title="What we" accent="bring.">
-  <Grid min={250}>{skills.map(([t, d]) => <Card key={t} title={t} tone="neutral">{d}</Card>)}</Grid>
+<Section id="skills" tone="neutral" title="What we" accent="bring.">
+  <Grid min={250}>{skills.map(([t, d]) => <Card key={t} title={t}>{d}</Card>)}</Grid>
 </Section>
 
 <Closing title="Let's talk about what you need." accent="A short call is usually enough." text="We will tell you quickly whether we are the right fit."/>
