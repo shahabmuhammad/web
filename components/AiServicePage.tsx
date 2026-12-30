@@ -31,7 +31,7 @@ export default function AiServicePage({ page, service }: { page: AiPage; service
       <div/>
     </Section>
 
-    <Faq items={page.faq} intro="What owners usually ask about this."/>
+    <Faq items={page.faq} intro="What owners usually ask about this." sources={page.sources}/>
 
     <Section id="other" title="Other AI" accent="services.">
       <Pills label="Other AI services" items={others}/>
