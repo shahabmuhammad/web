@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { CSSProperties, ReactNode } from 'react';
+import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import { ORG_ID } from '../lib/seo';
 
 // Shared building blocks. Styles copy the site's existing inline patterns so new copy keeps the current look.
@@ -102,7 +102,7 @@ export function Flow({ label, steps }: { label: string; steps: [string, string][
 }
 
 export type QA = [string, string];
-export function Faq({ id = 'faq', items, intro }: { id?: string; items: QA[]; intro?: ReactNode }) {
+export function Faq({ id = 'faq', items, intro, sources }: { id?: string; items: QA[]; intro?: ReactNode; sources?: [string, string][] }) {
   return <section id={id} aria-labelledby={`${id}-title`} style={{ background: 'var(--neutral)', padding: 'clamp(72px, 9vw, 120px) 0' }} data-reveal="">
     <div style={{ ...width, display: 'flex', flexWrap: 'wrap', gap: '48px 72px' }} className="dc-row">
       <div style={{ flex: '1 1 320px', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'flex-start' }} className="dc-row">
@@ -112,6 +112,7 @@ export function Faq({ id = 'faq', items, intro }: { id?: string; items: QA[]; in
       </div>
       <div style={{ flex: '2 1 560px', minWidth: 0 }}>
         {items.map(([q, a]) => <details key={q} style={{ borderBottom: '1px solid var(--color-e5e1dd)' }}><summary style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px', minHeight: '76px', padding: '18px 0', fontSize: '18px', fontWeight: 600 }} className="dc-row">{q}<span className="faq-icon" aria-hidden="true" style={{ flex: 'none', display: 'inline-flex', width: '36px', height: '36px', borderRadius: '50%', border: '1px solid var(--color-d9d3ce)', background: 'var(--white)', alignItems: 'center', justifyContent: 'center', fontSize: '20px', fontWeight: 400 }}>+</span></summary><p style={{ margin: '0 0 24px', maxWidth: '700px', fontSize: '16px', lineHeight: '1.65', color: 'var(--muted)' }}>{a}</p></details>)}
+        {sources && <p style={{ margin: '24px 0 0', fontSize: '15px', lineHeight: '1.7', color: 'var(--muted)' }}>Sources, checked December 2026: {sources.map(([name, url], i) => <Fragment key={url}>{i > 0 && ' · '}<a href={url} className="text-link">{name}</a></Fragment>)}</p>}
       </div>
     </div>
   </section>;
