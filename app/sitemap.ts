@@ -7,7 +7,7 @@ const pages: [string, string][] = [
   ['', '2026-12-29'],
   ['/services', '2026-12-29'],
   ['/ai-solutions', '2026-12-27'],
-  ...aiPages.map((p): [string, string] => [`/ai-solutions/${p.slug}`, '2026-12-27']),
+  ...aiPages.map((p): [string, string] => [`/ai-solutions/${p.slug}`, p.updated || '2026-12-27']),
   ['/work', '2026-12-29'],
   ['/how-we-work', '2026-12-29'],
   ['/about', '2026-12-29'],
