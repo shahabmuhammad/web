@@ -10,6 +10,8 @@ export type AiPage = {
   flowLabel: string; flow: [string, string][];
   needs: string[]; simpler: [string, string][];
   cost: string; faq: QA[];
+  /** Pages the answers rely on, as [name, address], and the day the page last changed. */
+  sources?: [string, string][]; updated?: string;
 };
 
 const audit = formatPrice(PRICES.discovery), assistant = formatPrice(PRICES.ragPoc), monthly = formatPrice(PRICES.dedicated);
@@ -43,8 +45,16 @@ export const aiPages: AiPage[] = [
       ['How much does an AI chat assistant cost?', assistantCost],
       ['Can the assistant make things up?', 'AI can be wrong, so we design for it. The assistant answers from your content, says so when it does not know, and is tested on real questions before launch. Anything it should not handle goes to a person.'],
       ['Does it work on WhatsApp?', 'Yes. WhatsApp has its own rules and charges for businesses that message customers through software, and we check how they apply to you before we quote.'],
+      ['What does WhatsApp charge for replies?', 'WhatsApp bills this separately from our work. Replies sent through its business platform are charged per message after the first 1,000 a month for each phone number, and the rate depends on the country. Meta publishes the current rates.'],
+      ['Should we use WhatsApp’s own AI agent instead?', 'For simple questions, try it first. Meta Business Agent learns from your website, Facebook Page and past chats. It is not offered in every country, and Meta leaves out some industries, such as health and finance. A custom assistant makes sense when you also need it on your website, or when it has to follow your own approval steps.'],
       ['Will it replace our support team?', 'No. It takes the repeated questions, so your team has time for the conversations that need judgement.'],
     ],
+    sources: [
+      ['WhatsApp pricing, Meta', 'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing'],
+      ['Meta Business Agent, WhatsApp', 'https://whatsappbusiness.com/products/business-app-ai-agent/'],
+      ['Who can use Meta Business Agent, Meta', 'https://developers.facebook.com/documentation/meta-business-agent/overview'],
+    ],
+    updated: '2026-12-29',
   },
   {
     id: 'workflow-automation', slug: 'workflow-automation',
@@ -71,9 +81,12 @@ export const aiPages: AiPage[] = [
       ['Which jobs should we automate first?', 'Look for a job that happens often, follows clear rules, starts from something digital and is easy to check. Copying details from emails into a spreadsheet is a common first one.'],
       ['How do we work out what we would save?', 'Multiply how often the job is done by how long it takes. A six minute job done 40 times a week is four hours a week. Compare the cost of those hours with the cost of building and running the automation, and allow for the time people still spend checking.'],
       ['How much does workflow automation cost?', projectCost],
+      ['Could we build it ourselves in Zapier or Make?', 'Often, yes. If they cover your tools and the steps are simple, that is a good first try. Check the running cost too: Zapier counts most actions as a task, and each plan includes a set number a month. Bring us in when a step needs judgement, a tool has no ready connection, or a missed step would cost you.'],
       ['What is the difference between workflow automation and an AI agent?', 'A workflow follows the same steps every time. An AI agent decides which step to take next, within limits you set. If the steps are always the same, a workflow is usually simpler and cheaper to run.'],
       ['What happens when a step fails?', 'Your team gets an alert. We build in retries and error handling, so a failed step is noticed and fixed instead of being found weeks later.'],
     ],
+    sources: [['What counts as a task, Zapier', 'https://zapier.com/blog/what-is-a-task-in-zapier/']],
+    updated: '2026-12-29',
   },
   {
     id: 'sales-agents', slug: 'ai-sales-agents',
@@ -98,10 +111,13 @@ export const aiPages: AiPage[] = [
     cost: projectCost,
     faq: [
       ['Which CRMs can it work with?', 'CRMs that offer an API, which is a way for software to talk to other software. HubSpot, Salesforce and Zoho all do. If yours is less common, we check it before we quote.'],
+      ['Can our CRM’s own AI do this?', 'Perhaps, so check there first. HubSpot, for example, sells AI agents that answer customers and qualify prospects, and charges by result. A custom agent makes more sense when an enquiry has to pass through several tools, or when your CRM has no such feature.'],
       ['Does it send messages without us?', 'Not unless you decide it should. By default a person approves follow-up messages, and you choose which ones, if any, can go out on their own.'],
       ['Should customers know they are talking to AI?', 'We suggest saying so at the start of the conversation. It is honest, some places require it, and people can still ask for a person.'],
       ['How much does an AI sales agent cost?', projectCost],
     ],
+    sources: [['How HubSpot charges for its AI agents, HubSpot', 'https://www.hubspot.com/company-news/hubspots-customer-agent-and-prospecting-agent-now-you-pay-when-the-task-is-complete']],
+    updated: '2026-12-29',
   },
   {
     id: 'knowledge-assistants', slug: 'document-and-knowledge-assistants',
@@ -125,10 +141,13 @@ export const aiPages: AiPage[] = [
     cost: assistantCost,
     faq: [
       ['Who can see our documents?', 'Only the people you allow. We set access rules, work in your accounts where possible and agree how data is stored and used before work starts. We can sign an NDA before you share anything.'],
+      ['Can we use ChatGPT for this instead?', 'If your files are in tools it connects to, such as Google Drive or SharePoint, try that first. ChatGPT’s business plans can answer from company files, show the source and respect who may see what. A custom assistant makes sense when your files are in other systems, when it should enter details into your software, or when customers will use it too.'],
       ['Can it read scanned invoices?', 'Often, if the scan is clear. We test it on your own samples, and anything it cannot read with confidence goes to a person.'],
       ['What happens when a document changes?', 'The assistant is updated when your documents change, so it does not keep answering from the old version.'],
       ['How much does a knowledge assistant cost?', assistantCost],
     ],
+    sources: [['Company knowledge in ChatGPT, OpenAI', 'https://openai.com/index/introducing-company-knowledge/']],
+    updated: '2026-12-29',
   },
   {
     id: 'multi-agent', slug: 'multi-agent-systems',
